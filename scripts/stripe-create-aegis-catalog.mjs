@@ -33,7 +33,7 @@ const CATALOG = [
     description:
       "AEGIS Solo + agent vocal IA LOGOS (débriefing oral, Vault, historique décisionnel, 24/7).",
     statement_descriptor: "AEGIS LOGOS",
-    unit_amount: 11000,
+    unit_amount: 13000,
     recurring: { interval: "month" },
   },
   {

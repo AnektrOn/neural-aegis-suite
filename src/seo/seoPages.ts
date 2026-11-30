@@ -177,7 +177,7 @@ export const PRICING_SEO = {
   route: "/pricing",
   title: "Forfaits AEGIS — Tarifs Solo, LOGOS et Fondateurs",
   description:
-    "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 110 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
+    "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 130 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
   h1: "Forfaits AEGIS",
   body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a></p></main>`,
 } as const;

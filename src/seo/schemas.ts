@@ -94,11 +94,11 @@ export function softwareApplicationJsonLd() {
       {
         "@type": "Offer",
         name: "AEGIS + LOGOS Solo",
-        price: "110",
+        price: "130",
         priceCurrency: "EUR",
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: "110",
+          price: "130",
           priceCurrency: "EUR",
           unitText: "MONTH",
         },

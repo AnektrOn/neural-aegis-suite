@@ -114,7 +114,7 @@ export default function Pricing() {
       soloLogos: {
         name: "AEGIS + LOGOS Solo",
         note: isFR ? "Plateforme + sparring vocal 24/7" : "Platform + 24/7 voice sparring",
-        price: "110 €",
+        price: "130 €",
         cta: isFR ? "Activer Solo + LOGOS" : "Activate Solo + LOGOS",
         features: isFR
           ? [

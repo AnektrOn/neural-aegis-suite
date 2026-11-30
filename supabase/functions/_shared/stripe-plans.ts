@@ -47,7 +47,7 @@ export const PLANS: Record<PlanKey, PlanDef> = {
   aegis_solo_logos_monthly: {
     productId: 'aegis_solo_logos',
     label: 'AEGIS + LOGOS Solo — mensuel',
-    amount: 11000,
+    amount: 13000,
     currency: 'eur',
     interval: 'month',
     stripePriceIdTest: 'price_1Ubz2dA6HEQaWZImFPwAf04p',

@@ -170,7 +170,7 @@ export const PRICING_TIERS: {
   {
     id: "aegis_solo_logos_monthly",
     name: { fr: "AEGIS + LOGOS", en: "AEGIS + LOGOS" },
-    price: "110 €",
+    price: "130 €",
     period: { fr: "/ mois", en: "/ month" },
     recommended: true,
     voiceBadge: {
