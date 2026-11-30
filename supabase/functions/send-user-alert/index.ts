@@ -139,7 +139,9 @@ serve(async (req) => {
       }
     } else {
       // Automatic mode is reserved for the scheduler, internal calls and operators.
-      const cronOk = authenticateCronRequest(req.clone()) === null;
+      // The request body was already consumed above; authenticateCronRequest only
+      // reads headers, so pass req directly instead of cloning it.
+      const cronOk = authenticateCronRequest(req) === null;
       if (!cronOk && !(await isInternalRequest(req, supabase)) && !(await getCallerRoles(req, supabase)).isOperator) {
         return new Response(JSON.stringify({ error: "Unauthorized" }), {
           status: 401,
