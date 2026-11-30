@@ -7,22 +7,3 @@ export function getAppBaseUrl(): string {
   }
   return "";
 }
-
-export function newsletterHubPath(): string {
-  return "/newsletter";
-}
-
-export function newsletterEditionPath(slug: string): string {
-  return `/newsletter/${encodeURIComponent(slug)}`;
-}
-
-export function newsletterHubUrl(): string {
-  const base = getAppBaseUrl();
-  return base ? `${base}${newsletterHubPath()}` : newsletterHubPath();
-}
-
-export function newsletterEditionUrl(slug: string): string {
-  const base = getAppBaseUrl();
-  const path = newsletterEditionPath(slug);
-  return base ? `${base}${path}` : path;
-}

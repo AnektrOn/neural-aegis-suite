@@ -6,6 +6,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { useToast } from "@/hooks/use-toast";
 import type { QuantumNebulaHandle, QuantumNebulaState } from "@/components/ui/quantum-nebula";
 import { grantMeditationPlaybackUrl } from "../lib/playback";
+import { PrivateAppSeoRobots } from "@/seo/PrivateAppSeoRobots";
 
 const MeditationNebula = lazy(() =>
   import("../components/MeditationNebula").then((mod) => ({ default: mod.MeditationNebula })),
@@ -101,6 +102,7 @@ export default function MeditationSessionPage() {
 
   return (
     <div className="relative min-h-screen">
+      <PrivateAppSeoRobots area="member" />
       {audioSrc ? (
         <Suspense fallback={null}>
           <MeditationNebula

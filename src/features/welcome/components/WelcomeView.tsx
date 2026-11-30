@@ -567,9 +567,6 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
             <Link to="/pricing" className="text-[#D1D5DB]/80 no-underline hover:text-white">
               {isFR ? "Tarifs" : "Pricing"}
             </Link>
-            <Link to="/newsletter" className="text-[#D1D5DB]/80 no-underline hover:text-white">
-              Newsletter
-            </Link>
             <Link to="/entreprise" className="text-[#D1D5DB]/80 no-underline hover:text-white">
               {isFR ? "Entreprise" : "Enterprise"}
             </Link>

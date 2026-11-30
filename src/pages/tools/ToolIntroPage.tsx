@@ -1,5 +1,4 @@
 import { Link, Navigate, useParams } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight, ChevronRight, Play } from "lucide-react";
 import AegisLogo from "@/components/AegisLogo";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -13,7 +12,6 @@ import {
   getToolRunPath,
   isToolId,
 } from "@/components/tools/toolsRegistry";
-import { toolsCanonicalPath } from "@/lib/toolsSite";
 import {
   toolsBento,
   toolsHeaderShell,
@@ -37,7 +35,6 @@ export default function ToolIntroPage() {
   const tool = getToolById(toolId);
   const runPath = getToolRunPath(toolId);
   const others = getOtherTools(toolId);
-  const canonical = toolsCanonicalPath(tool.path);
 
   return (
     <div className={toolsPageShell}>
@@ -47,9 +44,6 @@ export default function ToolIntroPage() {
         webAppName={tool.webAppName}
         faq={tool.faq}
       />
-      <Helmet>
-        <link rel="canonical" href={canonical} />
-      </Helmet>
 
       <div
         className="pointer-events-none absolute top-1/4 left-1/2 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-primary/6 blur-3xl"

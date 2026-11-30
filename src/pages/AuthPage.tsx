@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { SeoHelmet } from "@/seo/SeoHelmet";
 import { seoCanonical } from "@/seo/site";
 import { supabase } from "@/integrations/supabase/client";
-import { ArrowRight, Eye, EyeOff, Mail, Sparkles } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Sparkles } from "lucide-react";
 import AegisLogo from "@/components/AegisLogo";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -15,10 +15,7 @@ import PublicFooter from "@/components/public/PublicFooter";
 import BackendHealthBanner from "@/components/BackendHealthBanner";
 import { signUpGuest, upgradeGuestToMember } from "@/lib/guestAuth";
 import { isAnonymousUser, isGuestUser } from "@/lib/authVisitor";
-import {
-  isNewsletterRedirect,
-  resolveGuestRedirect,
-} from "@/lib/authRedirect";
+import { resolveGuestRedirect } from "@/lib/authRedirect";
 import { withAuthTimeout } from "@/lib/authResilience";
 import { GUARDIAN_ONBOARDING_PATH, postLoginPath } from "@/lib/welcomeHud";
 import { formatAuthError } from "@/lib/authErrorMessage";
@@ -61,8 +58,6 @@ export default function AuthPage() {
   const { user, isGuest, loading: authLoading } = useAuth();
 
   const redirectParam = searchParams.get("redirect");
-  const redirectTo = resolveGuestRedirect(redirectParam);
-  const newsletterIntent = isNewsletterRedirect(redirectParam);
   const guestFromUrl = searchParams.get("guest") === "1";
   const upgradeFromUrl = searchParams.get("upgrade") === "1";
   const signupFromUrl =
@@ -235,18 +230,12 @@ export default function AuthPage() {
 
     setLoading(true);
     try {
-      const session = await signUpGuest({
-        email,
-        ...(newsletterIntent && firstName.trim() ? { firstName: firstName.trim() } : {}),
-      });
+      await signUpGuest({ email });
       toast({
         title: t("auth.guest.successTitle"),
-        description: newsletterIntent
-          ? t("auth.guest.successDescNewsletter")
-          : t("auth.guest.successDesc"),
+        description: t("auth.guest.successDesc"),
       });
-      // Guests go to the quiz (Guardian onboarding is for real accounts only).
-      navigate(newsletterIntent ? redirectTo : "/quiz", { replace: true });
+      navigate(resolveGuestRedirect(redirectParam), { replace: true });
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : String(err);
       if (message === "EMAIL_ALREADY_REGISTERED") {
@@ -372,26 +361,12 @@ export default function AuthPage() {
               {mode === "guest" && (
                 <div className="mb-4 text-center space-y-3">
                   <div className="flex items-center justify-center gap-2 text-primary">
-                    {newsletterIntent ? (
-                      <Mail size={16} aria-hidden />
-                    ) : (
-                      <Sparkles size={16} aria-hidden />
-                    )}
+                    <Sparkles size={16} aria-hidden />
                     <span className="text-xs uppercase tracking-[0.2em] font-display">
-                      {newsletterIntent ? t("auth.newsletter.badge") : t("auth.guest.badge")}
+                      {t("auth.guest.badge")}
                     </span>
                   </div>
-                  <p className="text-sm text-text-secondary">
-                    {newsletterIntent ? t("auth.newsletter.intro") : t("auth.guest.intro")}
-                  </p>
-                  {newsletterIntent && (
-                    <Link
-                      to="/newsletter"
-                      className="inline-flex min-h-[44px] items-center justify-center text-xs uppercase tracking-wider font-display text-accent-primary hover:text-accent-primary/80 transition-colors duration-200"
-                    >
-                      {t("auth.newsletter.skipAccount")}
-                    </Link>
-                  )}
+                  <p className="text-sm text-text-secondary">{t("auth.guest.intro")}</p>
                 </div>
               )}
 
@@ -411,19 +386,6 @@ export default function AuthPage() {
               )}
 
               <form onSubmit={submitHandler} className="space-y-3">
-                {(mode === "signup" || (mode === "guest" && newsletterIntent)) && (
-                  <div className="space-y-1">
-                    <label className={labelCls}>{t("auth.guest.firstName")}</label>
-                    <input
-                      type="text"
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      autoComplete="given-name"
-                      className={inputCls}
-                    />
-                  </div>
-                )}
-
                 {showEmailField && (
                   <div className="space-y-1">
                     <label className={labelCls}>
@@ -440,7 +402,7 @@ export default function AuthPage() {
                       readOnly={emailReadOnly}
                       className={inputCls}
                     />
-                    {mode === "guest" && !newsletterIntent ? (
+                    {mode === "guest" ? (
                       <p className="text-[11px] leading-relaxed text-text-tertiary pt-1">
                         {t("auth.guest.privacyNote")}{" "}
                         <Link
@@ -524,9 +486,7 @@ export default function AuthPage() {
                   ) : (
                     <>
                       {mode === "guest"
-                        ? newsletterIntent
-                          ? t("auth.newsletter.submit")
-                          : t("auth.guest.submit")
+                        ? t("auth.guest.submit")
                         : mode === "upgrade"
                           ? t("visitor.upgrade.submit")
                           : mode === "signup"

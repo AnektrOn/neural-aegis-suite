@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { useSyncPrerenderMetaDescription } from "@/seo/syncPrerenderDescription";
 import PublicFooter from "@/components/public/PublicFooter";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
@@ -11,11 +12,13 @@ type Props = {
 };
 
 export default function LegalPageShell({ title, description, updated, children }: Props) {
+  const hasPrerenderDescription = useSyncPrerenderMetaDescription(description);
+
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
         <title>{`${title} | Protocole Nomos`}</title>
-        <meta name="description" content={description} />
+        {hasPrerenderDescription ? null : <meta name="description" content={description} />}
         <meta name="robots" content="noindex" />
         <meta property="og:title" content={`${title} | Protocole Nomos`} />
         <meta property="og:description" content={description} />

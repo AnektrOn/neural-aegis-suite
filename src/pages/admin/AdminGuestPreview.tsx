@@ -531,12 +531,6 @@ export default function AdminGuestPreview() {
             href="/visitor"
           />
           <ShortcutCard
-            icon={<Mail size={18} />}
-            title={t("admin.guest.link.newsletter")}
-            description={t("admin.guest.link.newsletterDesc")}
-            href="/newsletter"
-          />
-          <ShortcutCard
             icon={<UserPlus size={18} />}
             title={t("admin.guest.link.guestAuth")}
             description={t("admin.guest.link.guestAuthDesc")}

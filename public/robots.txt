@@ -16,8 +16,8 @@ Allow: /
 User-agent: *
 Allow: /
 
-# Private, utility and test areas (HTML prerender also sets noindex where needed).
-# /quiz is crawlable (noindex, follow) so internal links pass equity context.
+# Private, member, admin and auth areas (also noindex in prerender where applicable).
+# /quiz is public but noindex, follow — not listed here so crawlers may fetch it.
 Disallow: /admin
 Disallow: /dev
 Disallow: /auth
@@ -34,6 +34,30 @@ Disallow: /account-deleted
 Disallow: /checkout/
 Disallow: /invite/
 Disallow: /tools/profile
+Disallow: /capture
+Disallow: /persona
+Disallow: /mood
+Disallow: /decisions
+Disallow: /habits
+Disallow: /journal
+Disallow: /toolbox
+Disallow: /pratiques
+Disallow: /pulse
+Disallow: /bibliotheque
+Disallow: /meditation
+Disallow: /people
+Disallow: /analytics
+Disallow: /profile
+Disallow: /settings
+Disallow: /messages
+Disallow: /install
+Disallow: /ambassadeur
+Disallow: /calendar
+Disallow: /onboarding/assessment
+Disallow: /onboarding/results
+Disallow: /assessment/maisons
+Disallow: /deep-dive
+Disallow: /cartographie
 Disallow: /*/run
 
 Sitemap: https://aegis.humancatalystbeacon.com/sitemap.xml

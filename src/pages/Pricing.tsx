@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, Crown, Loader2, Mic, Sparkles, X } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { SeoHelmet } from "@/seo/SeoHelmet";
+import { PRICING_SEO } from "@/seo/seoPages";
+import { seoCanonical } from "@/seo/site";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -324,18 +326,13 @@ export default function Pricing() {
 
   return (
     <div className="aegis-landing aegis-pricing min-h-screen">
-      <Helmet>
-        <title>{isFR ? "Forfaits AEGIS — Tarifs" : "AEGIS Plans — Pricing"}</title>
-        <meta
-          name="description"
-          content={
-            isFR
-              ? "AEGIS Solo, AEGIS + LOGOS et offre Fondateurs — tarifs HT pour dirigeants solo."
-              : "AEGIS Solo, AEGIS + LOGOS, and Founders lifetime — ex-tax pricing for solo leaders."
-          }
-        />
-        <link rel="canonical" href="https://aegis.humancatalystbeacon.com/pricing" />
-      </Helmet>
+      <SeoHelmet
+        variant="page"
+        title={PRICING_SEO.title}
+        description={PRICING_SEO.description}
+        canonical={seoCanonical(PRICING_SEO.route)}
+        pageName={PRICING_SEO.h1}
+      />
 
       <PaymentTestModeBanner />
       <AppSumoDealBar />

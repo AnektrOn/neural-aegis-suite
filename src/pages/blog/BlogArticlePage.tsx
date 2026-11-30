@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { useSyncPrerenderMetaDescription } from "@/seo/syncPrerenderDescription";
 import { Calendar, ChevronLeft, Clock } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
@@ -23,6 +24,8 @@ export default function BlogArticlePage() {
   }
 
   const seo = article.seo[locale];
+  const seoFr = article.seo.fr;
+  const hasPrerenderDescription = useSyncPrerenderMetaDescription(seoFr.description);
   const canonical = `${AEGIS_TOOLS_SITE_URL}${article.path}`;
   const dateLabel = new Date(article.publishedAt).toLocaleDateString(
     locale === "en" ? "en-US" : "fr-FR",
@@ -32,8 +35,10 @@ export default function BlogArticlePage() {
   return (
     <BlogLayout>
       <Helmet>
-        <title>{`${seo.title} | AEGIS`}</title>
-        <meta name="description" content={seo.description} />
+        <title>{`${seoFr.title} | AEGIS`}</title>
+        {hasPrerenderDescription ? null : (
+          <meta name="description" content={seoFr.description} />
+        )}
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonical} />

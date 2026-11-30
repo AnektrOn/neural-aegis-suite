@@ -51,7 +51,6 @@ export const translations = {
   "settings.sidebarSavedTitle": { fr: "Barre latérale mise à jour", en: "Sidebar updated" },
   "settings.sidebarSavedDesc": { fr: "Vos rubriques préférées sont enregistrées.", en: "Your preferred entries have been saved." },
 
-  "nav.newsletter": { fr: "Newsletter", en: "Newsletter" },
   "nav.deepDiveScores": { fr: "Scores Deep Dive", en: "Deep Dive scores" },
   "nav.deepDive": { fr: "Deep Dive", en: "Deep Dive" },
   "nav.pulse": { fr: "Pulse", en: "Pulse" },
@@ -793,8 +792,8 @@ export const translations = {
   "admin.nav.guestPreview": { fr: "Vue Guest", en: "Guest View" },
   "admin.guest.title": { fr: "Vue Guest", en: "Guest View" },
   "admin.guest.description": {
-    fr: "Raccourcis vers le parcours guest (quiz V4, rapport Deep Dive, newsletter) + Fast Quiz pour tester sans refaire les 30 questions.",
-    en: "Shortcuts to the guest journey (V4 quiz, Deep Dive report, newsletter) + Fast Quiz to test without redoing all 30 questions.",
+    fr: "Raccourcis vers le parcours guest (quiz V4, rapport Deep Dive) + Fast Quiz pour tester sans refaire les 30 questions.",
+    en: "Shortcuts to the guest journey (V4 quiz, Deep Dive report) + Fast Quiz to test without redoing all 30 questions.",
   },
   "admin.guest.quizStatus": { fr: "Statut du quiz (votre compte)", en: "Quiz status (your account)" },
   "admin.guest.quizDone": { fr: "Quiz complété", en: "Quiz completed" },
@@ -902,8 +901,6 @@ export const translations = {
   "admin.guest.link.reportDesc": { fr: "Rapport visiteur — /visitor/report", en: "Visitor report — /visitor/report" },
   "admin.guest.link.dashboard": { fr: "Dashboard visiteur", en: "Visitor dashboard" },
   "admin.guest.link.dashboardDesc": { fr: "Espace visiteur — /visitor", en: "Visitor space — /visitor" },
-  "admin.guest.link.newsletter": { fr: "Newsletter", en: "Newsletter" },
-  "admin.guest.link.newsletterDesc": { fr: "Page publique newsletter — /newsletter", en: "Public newsletter page — /newsletter" },
   "admin.guest.link.guestAuth": { fr: "Inscription guest", en: "Guest signup" },
   "admin.guest.link.guestAuthDesc": { fr: "Formulaire d'inscription guest — /auth?guest=1", en: "Guest signup form — /auth?guest=1" },
 
@@ -936,8 +933,8 @@ export const translations = {
   },
   "admin.overview.card.engagement": { fr: "Engagement", en: "Engagement" },
   "admin.overview.card.engagementDesc": {
-    fr: "Décisions, messagerie, newsletter et scoreboard.",
-    en: "Decisions, messaging, newsletter, and scoreboard.",
+    fr: "Décisions, messagerie et scoreboard.",
+    en: "Decisions, messaging, and scoreboard.",
   },
   "admin.overview.card.insights": { fr: "Insights", en: "Insights" },
   "admin.overview.card.insightsDesc": {
@@ -1158,32 +1155,6 @@ export const translations = {
   "auth.guest.emailExists": {
     fr: "Cet e-mail est déjà utilisé. Connectez-vous avec votre mot de passe.",
     en: "This email is already registered. Sign in with your password.",
-  },
-  "auth.guest.successDescNewsletter": {
-    fr: "Vous pouvez vous inscrire à la newsletter et lire les éditions dans l'app.",
-    en: "You can subscribe to the newsletter and read editions in the app.",
-  },
-  "auth.newsletter.badge": { fr: "Newsletter", en: "Newsletter" },
-  "auth.newsletter.intro": {
-    fr: "Inscription à la Lettre Neural — pas besoin de passer le quiz. Email et prénom suffisent.",
-    en: "Neural Letter signup — no quiz required. Email and first name are enough.",
-  },
-  "auth.newsletter.skipAccount": {
-    fr: "Voir la newsletter sans créer de compte",
-    en: "View newsletter without an account",
-  },
-  "auth.newsletter.submit": {
-    fr: "Continuer vers la newsletter",
-    en: "Continue to newsletter",
-  },
-  "auth.newsletter.cta": {
-    fr: "Lettre Neural — sans quiz",
-    en: "Neural Letter — no quiz",
-  },
-  "auth.newsletter.cardTitle": { fr: "Lettre Neural", en: "Neural Letter" },
-  "auth.newsletter.cardDesc": {
-    fr: "Articles et inscription — indépendant du quiz archétypes.",
-    en: "Articles and signup — separate from the archetype quiz.",
   },
 
   // Visitor funnel
@@ -2901,12 +2872,12 @@ export const translations = {
   },
   "onboarding.tour.9.title": { fr: "Compte et installation", en: "Account and install" },
   "onboarding.tour.9.description": {
-    fr: "Réglages, PWA / APK, Newsletter et Ambassadeur.",
-    en: "Settings, PWA / APK, Newsletter, and Ambassador.",
+    fr: "Réglages, PWA / APK et Ambassadeur.",
+    en: "Settings, PWA / APK, and Ambassador.",
   },
   "onboarding.tour.9.detail": {
-    fr: "Settings : thème, menu radial, sidebar. Installez l’app (PWA ou APK Android). Newsletter et Ambassador complètent le compte.",
-    en: "Settings: theme, radial menu, sidebar. Install the app (PWA or Android APK). Newsletter and Ambassador round out the account.",
+    fr: "Settings : thème, menu radial, sidebar. Installez l’app (PWA ou APK Android). Ambassadeur complète le compte.",
+    en: "Settings: theme, radial menu, sidebar. Install the app (PWA or Android APK). Ambassador rounds out the account.",
   },
 
   // Habits mini card (dashboard)
@@ -4317,258 +4288,6 @@ export const translations = {
   "admin.analytics.barAvgMs": { fr: "Moy. ms", en: "Avg ms" },
   "admin.analytics.lineAverage": { fr: "Moyenne", en: "Average" },
 
-  // Newsletter
-  "newsletter.badge": { fr: "Lettre Neural", en: "Neural Letter" },
-  "newsletter.title": {
-    fr: "Restez connecté à votre évolution",
-    en: "Stay connected to your evolution",
-  },
-  "newsletter.subtitle": {
-    fr: "Insights archétypaux, rituels d'intégration et annonces exclusives — une fois par mois, sans bruit.",
-    en: "Archetypal insights, integration rituals, and exclusive updates — once a month, no noise.",
-  },
-  "newsletter.blogTitle": {
-    fr: "Lettre Neural",
-    en: "Neural Letter",
-  },
-  "newsletter.blogSubtitle": {
-    fr: "Articles importés depuis l'admin (Markdown). Les e-mails ne contiennent qu'un brief.",
-    en: "Articles imported from admin (Markdown). Emails only include a brief.",
-  },
-  "newsletter.blogArticles": { fr: "Articles", en: "Articles" },
-  "newsletter.readArticle": { fr: "Lire l'article", en: "Read article" },
-  "newsletter.readingTime": { fr: "{min} min de lecture", en: "{min} min read" },
-  "newsletter.adminHint": {
-    fr: "En tant qu'admin, vous recevez les mêmes contenus que la communauté.",
-    en: "As an admin, you receive the same content as the community.",
-  },
-  "newsletter.benefitsAria": {
-    fr: "Avantages de l'abonnement",
-    en: "Subscription benefits",
-  },
-  "newsletter.benefit1Title": { fr: "Clarté archétypale", en: "Archetypal clarity" },
-  "newsletter.benefit1Desc": {
-    fr: "Synthèses et micro-pratiques alignées sur votre pôle dominant.",
-    en: "Syntheses and micro-practices aligned with your dominant pole.",
-  },
-  "newsletter.benefit2Title": { fr: "Neuro-rituels", en: "Neuro-rituals" },
-  "newsletter.benefit2Desc": {
-    fr: "Exercices courts pour ancrer vos décisions et votre humeur.",
-    en: "Short exercises to anchor your decisions and mood.",
-  },
-  "newsletter.benefit3Title": { fr: "Agenda Nomos", en: "Nomos agenda" },
-  "newsletter.benefit3Desc": {
-    fr: "Sessions live, ateliers et fenêtres d'audit en avant-première.",
-    en: "Live sessions, workshops, and audit windows shared early.",
-  },
-  "newsletter.benefit4Title": { fr: "Protocole discret", en: "Quiet protocol" },
-  "newsletter.benefit4Desc": {
-    fr: "Une édition mensuelle. Désabonnement en un clic.",
-    en: "One monthly edition. One-click unsubscribe.",
-  },
-  "newsletter.formLabel": { fr: "Inscription", en: "Subscribe" },
-  "newsletter.email": { fr: "Adresse e-mail", en: "Email address" },
-  "newsletter.emailPlaceholder": {
-    fr: "vous@exemple.com",
-    en: "you@example.com",
-  },
-  "newsletter.consent": {
-    fr: "J'accepte de recevoir la newsletter Neural Aegis et je peux me désabonner à tout moment.",
-    en: "I agree to receive the Neural Aegis newsletter and can unsubscribe at any time.",
-  },
-  "newsletter.consentRequired": {
-    fr: "Veuillez accepter pour vous inscrire.",
-    en: "Please accept to subscribe.",
-  },
-  "newsletter.submit": { fr: "S'inscrire", en: "Subscribe" },
-  "newsletter.submitting": { fr: "Inscription…", en: "Subscribing…" },
-  "newsletter.invalidEmail": {
-    fr: "Adresse e-mail invalide.",
-    en: "Invalid email address.",
-  },
-  "newsletter.successTitle": { fr: "Bienvenue", en: "Welcome" },
-  "newsletter.successDesc": {
-    fr: "Vous êtes inscrit·e. La prochaine édition arrive bientôt.",
-    en: "You're subscribed. The next edition is on its way.",
-  },
-  "newsletter.alreadyTitle": { fr: "Déjà inscrit·e", en: "Already subscribed" },
-  "newsletter.alreadyDesc": {
-    fr: "Vous recevrez la prochaine édition à cette adresse.",
-    en: "You'll receive the next edition at this address.",
-  },
-  "newsletter.unsubscribe": { fr: "Se désabonner", en: "Unsubscribe" },
-  "newsletter.unsubscribeAria": {
-    fr: "Se désabonner de la newsletter",
-    en: "Unsubscribe from the newsletter",
-  },
-  "newsletter.unsubscribedTitle": { fr: "Désabonné", en: "Unsubscribed" },
-  "newsletter.unsubscribedDesc": {
-    fr: "Vous ne recevrez plus d'e-mails de notre part.",
-    en: "You will no longer receive emails from us.",
-  },
-  "newsletter.unsubscribeFailed": {
-    fr: "Impossible de se désabonner. Réessayez.",
-    en: "Could not unsubscribe. Please try again.",
-  },
-  "newsletter.resubscribeHint": {
-    fr: "Vous vous étiez désabonné·e — réinscrivez-vous ci-dessus.",
-    en: "You had unsubscribed — resubscribe above.",
-  },
-  "newsletter.privacy": {
-    fr: "Données utilisées uniquement pour l'envoi. Jamais revendues.",
-    en: "Data used only for delivery. Never resold.",
-  },
-  "newsletter.nav.aria": { fr: "Navigation newsletter", en: "Newsletter navigation" },
-  "newsletter.nav.signIn": { fr: "Connexion", en: "Sign in" },
-  "newsletter.nav.visitor": { fr: "Espace visiteur", en: "Visitor space" },
-  "newsletter.nav.app": { fr: "Application", en: "App" },
-  "newsletter.successDescEmail": {
-    fr: "Une notification e-mail de confirmation vous a été envoyée. Les éditions complètes sont dans l'app.",
-    en: "A confirmation email notification was sent. Full editions are in the app.",
-  },
-  "newsletter.inAppHint": {
-    fr: "Les éditions complètes sont lues ici, dans l'application. Les e-mails ne contiennent qu'un bref résumé.",
-    en: "Full editions are read here in the app. Emails only contain a short brief.",
-  },
-  "newsletter.editionsAria": { fr: "Éditions publiées", en: "Published editions" },
-  "newsletter.editionsTitle": { fr: "Éditions", en: "Editions" },
-  "newsletter.backToHub": { fr: "Espace newsletter", en: "Newsletter hub" },
-  "newsletter.editionNotFound": {
-    fr: "Cette édition n'existe pas ou n'est pas encore publiée.",
-    en: "This edition does not exist or is not published yet.",
-  },
-  "newsletter.publishedOn": {
-    fr: "Publié le {date}",
-    en: "Published on {date}",
-  },
-  "newsletter.editionEmpty": {
-    fr: "Contenu à venir.",
-    en: "Content coming soon.",
-  },
-  "newsletter.editionCtaTitle": {
-    fr: "Recevoir les prochaines lettres",
-    en: "Get the next editions",
-  },
-  "newsletter.editionCtaDesc": {
-    fr: "L'e-mail ne contient qu'un brief — l'article complet reste ici, dans Neural Aegis.",
-    en: "Email sends only a brief — the full article stays here in Neural Aegis.",
-  },
-  "newsletter.editionCtaButton": {
-    fr: "S'abonner à la lettre",
-    en: "Subscribe to the letter",
-  },
-  "newsletter.adminManage": { fr: "Gérer les éditions", en: "Manage editions" },
-  "admin.nav.newsletter": { fr: "Newsletter", en: "Newsletter" },
-  "newsletter.admin.kicker": { fr: "Administration", en: "Administration" },
-  "newsletter.admin.title": { fr: "Éditions newsletter", en: "Newsletter editions" },
-  "newsletter.admin.subtitle": {
-    fr: "Importez des fichiers .md (blog). Publiez : l'article s'affiche dans l'app, l'e-mail envoie uniquement le brief.",
-    en: "Import .md files (blog). Publish: article shows in the app, email sends only the brief.",
-  },
-  "newsletter.admin.importTitle": { fr: "Importer Markdown", en: "Import Markdown" },
-  "newsletter.admin.importDesc": {
-    fr: "Collez votre article, importez un .md, un dossier ou un ZIP. Sans frontmatter : titre (#), accroche (>) et slug sont déduits automatiquement.",
-    en: "Paste your article, or import a .md file, folder, or ZIP. Without frontmatter: title (#), hook (>), and slug are inferred automatically.",
-  },
-  "newsletter.admin.importFormat": {
-    fr: `Option A — article brut :
-# Titre
-> **Accroche :** Brief e-mail
-Corps…
-
-Option B — frontmatter :
----
-slug: mon-article
-excerpt_fr: brief e-mail
----`,
-    en: `Option A — raw article:
-# Title
-> **Hook:** Email brief
-Body…
-
-Option B — frontmatter:
----
-slug: my-article
-excerpt_fr: email brief
----`,
-  },
-  "newsletter.admin.importPaste": { fr: "Coller le Markdown", en: "Paste Markdown" },
-  "newsletter.admin.importPastePlaceholder": {
-    fr: "# Titre de l'article\n\n> **Accroche :** …\n\nCorps…",
-    en: "# Article title\n\n> **Hook:** …\n\nBody…",
-  },
-  "newsletter.admin.importPasteEmpty": {
-    fr: "Collez du Markdown avant d'analyser.",
-    en: "Paste Markdown before parsing.",
-  },
-  "newsletter.admin.importPastePreview": { fr: "Analyser", en: "Parse preview" },
-  "newsletter.admin.importFile": { fr: "Fichier .md", en: ".md file" },
-  "newsletter.admin.importFolder": { fr: "Dossier", en: "Folder" },
-  "newsletter.admin.importZip": { fr: "Archive .zip", en: ".zip archive" },
-  "newsletter.admin.downloadTemplate": { fr: "Modèle .md", en: ".md template" },
-  "newsletter.admin.importLoading": { fr: "Analyse…", en: "Parsing…" },
-  "newsletter.admin.importNoMd": { fr: "Aucun fichier .md trouvé.", en: "No .md files found." },
-  "newsletter.admin.importInvalid": {
-    fr: "Import invalide (slug, titre ou corps manquant).",
-    en: "Invalid import (missing slug, title, or body).",
-  },
-  "newsletter.admin.importSaved": {
-    fr: "Article importé en brouillon.",
-    en: "Article imported as draft.",
-  },
-  "newsletter.admin.importSaveDraft": { fr: "Enregistrer le brouillon", en: "Save draft" },
-  "newsletter.admin.importSaving": { fr: "Enregistrement…", en: "Saving…" },
-  "newsletter.admin.importBodyStats": {
-    fr: "Corps MD — FR : {fr} car. · EN : {en} car.",
-    en: "MD body — FR: {fr} chars · EN: {en} chars",
-  },
-  "newsletter.admin.publishPanel": { fr: "Publication", en: "Publish" },
-  "newsletter.admin.selectEdition": {
-    fr: "Sélectionnez un article importé.",
-    en: "Select an imported article.",
-  },
-  "newsletter.admin.alreadyPublished": {
-    fr: "Déjà publié. Réimportez une nouvelle édition pour un nouvel envoi.",
-    en: "Already published. Import a new edition for another send.",
-  },
-  "newsletter.admin.excerptHint": {
-    fr: "Brief — notification e-mail & cloche (max. ~280 car.)",
-    en: "Brief — email notification & bell (max. ~280 chars)",
-  },
-  "newsletter.admin.bodyHint": {
-    fr: "Contenu complet — visible uniquement dans l'app",
-    en: "Full content — app only",
-  },
-  "newsletter.admin.publishedDesc": {
-    fr: "{count} notification(s) e-mail en file · les comptes avec l'app reçoivent aussi une alerte in-app.",
-    en: "{count} email notification(s) queued · accounts with the app also get an in-app alert.",
-  },
-  "newsletter.admin.hubLink": { fr: "Lien public", en: "Public link" },
-  "newsletter.admin.publishSend": { fr: "Publier et envoyer", en: "Publish & send" },
-  "newsletter.admin.publishing": { fr: "Envoi…", en: "Sending…" },
-  "newsletter.admin.preview": { fr: "Aperçu", en: "Preview" },
-  "newsletter.admin.new": { fr: "Nouvelle édition", en: "New edition" },
-  "newsletter.admin.list": { fr: "Éditions existantes", en: "Existing editions" },
-  "newsletter.admin.empty": { fr: "Aucune édition pour l'instant.", en: "No editions yet." },
-  "newsletter.admin.required": {
-    fr: "Slug et titres FR/EN requis.",
-    en: "Slug and FR/EN titles are required.",
-  },
-  "newsletter.admin.saveFailed": {
-    fr: "Enregistrement impossible.",
-    en: "Could not save.",
-  },
-  "newsletter.admin.saved": { fr: "Enregistré", en: "Saved" },
-  "newsletter.admin.publishFailed": {
-    fr: "Publication impossible.",
-    en: "Could not publish.",
-  },
-  "newsletter.admin.published": { fr: "Publié", en: "Published" },
-  "newsletter.admin.emailNote": {
-    fr: "E-mails via SMTP de votre hébergeur (contact@protocolenomos.com) : secrets SMTP_HOST, SMTP_USER, SMTP_PASSWORD + APP_BASE_URL. Pas de Resend. Sans SMTP, seules les notifications in-app partent.",
-    en: "Emails via your host SMTP (contact@protocolenomos.com): SMTP_HOST, SMTP_USER, SMTP_PASSWORD + APP_BASE_URL secrets. No Resend. Without SMTP, only in-app notifications are sent.",
-  },
-
   // Welcome page (premium HUD)
   "welcome.hud.eyebrow": { fr: "Exocortex", en: "Exocortex" },
   "welcome.hud.title": { fr: "Bonjour, {name}.", en: "Hello, {name}." },
@@ -5662,9 +5381,6 @@ excerpt_fr: email brief
   "resetPassword.backToLogin": { fr: "Retour à la connexion", en: "Back to login" },
   "resetPassword.requestHint": { fr: "Saisissez votre adresse e-mail : un lien de réinitialisation vous sera envoyé.", en: "Enter your email address: a reset link will be sent to you." },
   "resetPassword.sendLinkBtn": { fr: "Envoyer le lien", en: "Send link" },
-
-  // Newsletter additions
-  "newsletter.checkMailConfirm": { fr: "Vérifiez votre boîte mail pour confirmer l'inscription.", en: "Check your inbox to confirm your subscription." },
 
   // Ambassador additions
   "ambassador.headerKicker": { fr: "PROGRAMME AFFILIATION · SOUVERAINETÉ", en: "AFFILIATE PROGRAM · SOVEREIGNTY" },

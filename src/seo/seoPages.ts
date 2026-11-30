@@ -3,6 +3,7 @@
  * FR is the primary metadata language (V1: one URL, toggle EN in-app — no hreflang).
  */
 
+import { CRAWLER_DISALLOW_PREFIXES } from "./crawlerPrivatePaths";
 import { SEO_DEFAULT_LOCALE, SEO_OG_IMAGE, seoCanonical } from "./site";
 
 export type SeoFaqItem = { question: string; answer: string };
@@ -90,7 +91,7 @@ function buildHomePrerenderBody(): string {
 <p>CEO, fondateurs, dirigeants et équipes de direction.</p>
 </section>
 <section><h2>Liens utiles</h2>
-<p><a href="/tools">Outils décisionnels</a> · <a href="/pricing">Tarifs</a> · <a href="/newsletter">Newsletter</a> · <a href="/entreprise">AEGIS Entreprise</a> · <a href="/quiz">Diagnostic</a></p>
+<p><a href="/tools">Outils décisionnels</a> · <a href="/pricing">Tarifs</a> · <a href="/entreprise">AEGIS Entreprise</a> · <a href="/quiz">Diagnostic</a></p>
 </section>
 <section><h2>Questions fréquentes</h2>
 ${HOME_FAQ.map((f) => `<h3>${f.question}</h3><p>${f.answer}</p>`).join("")}
@@ -164,7 +165,7 @@ function buildEntreprisePrerenderBody(): string {
   return `<main>
 <h1>${ENTREPRISE_SEO_COPY.h1}</h1>
 <p>${ENTREPRISE_SEO_COPY.heroSubtitle}</p>
-<p><a href="/auth?signup=1">Demander un accès</a> · <a href="/">Offre individuelle</a> · <a href="/tools">Outils gratuits</a> · <a href="/newsletter">Newsletter</a></p>
+<p><a href="/auth?signup=1">Demander un accès</a> · <a href="/">Offre individuelle</a> · <a href="/tools">Outils gratuits</a></p>
 </main>`;
 }
 
@@ -174,16 +175,15 @@ export const PRICING_SEO = {
   description:
     "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 110 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
   h1: "Forfaits AEGIS",
-  body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a> · <a href="/newsletter">Newsletter</a></p></main>`,
+  body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a></p></main>`,
 } as const;
 
-export const NEWSLETTER_SEO = {
-  route: "/newsletter",
-  title: "Newsletter AEGIS — Archétypes, forme mentale et leadership",
+export const BLOG_HUB_SEO_COPY = {
+  title: "Blog AEGIS — Décision et leadership",
   description:
-    "Éditions hebdomadaires sur les archétypes personnels, la forme mentale, la prise de décision et le leadership, par la plateforme de coaching AEGIS.",
-  h1: "La newsletter AEGIS",
-  body: `<main><h1>La newsletter AEGIS</h1><p>Chaque semaine : archétypes, forme mentale, décision et leadership pour dirigeants.</p><p><a href="/">Accueil</a> · <a href="/pricing">Tarifs</a></p></main>`,
+    "Articles AEGIS sur la décision en solitaire, les archétypes et le leadership des dirigeants.",
+  ogTitle: "Blog AEGIS — Décision et leadership",
+  h1: "Blog AEGIS",
 } as const;
 
 /** Draft pilier — not indexed until content is finalized (no route in V1). */
@@ -293,18 +293,6 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       ogImage: SEO_OG_IMAGE,
       prerenderBody: PRICING_SEO.body,
     },
-    {
-      route: NEWSLETTER_SEO.route,
-      indexable: true,
-      title: NEWSLETTER_SEO.title,
-      description: NEWSLETTER_SEO.description,
-      ogTitle: NEWSLETTER_SEO.title,
-      h1: NEWSLETTER_SEO.h1,
-      canonical: seoCanonical(NEWSLETTER_SEO.route),
-      ogLocale: SEO_DEFAULT_LOCALE,
-      ogImage: SEO_OG_IMAGE,
-      prerenderBody: NEWSLETTER_SEO.body,
-    },
   ];
 }
 
@@ -331,6 +319,29 @@ ${TOOLS_HUB_FAQ.map((f) => `<h3>${f.question}</h3><p>${f.answer}</p>`).join("")}
 </section>
 </main>`,
   };
+}
+
+/** Prerender noindex for login-required prefixes not already in NOINDEX_STATIC_ROUTES. */
+const NOINDEX_PRERENDER_SKIP = new Set<string>(["/checkout/", "/invite/"]);
+
+export function buildLoginRequiredNoindexRecords(): SeoPageRecord[] {
+  const covered = new Set(NOINDEX_STATIC_ROUTES.map((p) => p.route));
+  return CRAWLER_DISALLOW_PREFIXES.filter(
+    (route) => !NOINDEX_PRERENDER_SKIP.has(route) && !covered.has(route),
+  ).map((route) => ({
+    route,
+    indexable: false,
+    noindex: true,
+    robots: "noindex, nofollow" as const,
+    title: "Espace privé AEGIS",
+    description: "Contenu réservé aux utilisateurs connectés.",
+    ogTitle: "Espace privé AEGIS",
+    h1: "Espace privé",
+    canonical: seoCanonical(route),
+    ogLocale: SEO_DEFAULT_LOCALE,
+    ogImage: SEO_OG_IMAGE,
+    prerenderBody: buildNoindexPrerenderBody(route, "Espace privé AEGIS"),
+  }));
 }
 
 export function buildNoindexPageRecords(toolRunRoutes: string[]): SeoPageRecord[] {

@@ -1,6 +1,6 @@
-/** Résolution des redirections post-auth / guest (quiz vs newsletter). */
+/** Résolution des redirections post-auth / guest (quiz, redeem, etc.). */
 
-const NEWSLETTER_PREFIX = "/newsletter";
+const RETIRED_REDIRECT_PREFIXES = ["/newsletter"] as const;
 
 export function normalizeRedirectPath(raw: string | null): string | null {
   if (!raw?.trim()) return null;
@@ -10,9 +10,10 @@ export function normalizeRedirectPath(raw: string | null): string | null {
   return path.split("?")[0];
 }
 
-export function isNewsletterRedirect(raw: string | null): boolean {
-  const path = normalizeRedirectPath(raw);
-  return path === NEWSLETTER_PREFIX || path?.startsWith(`${NEWSLETTER_PREFIX}/`) === true;
+function isRetiredRedirectPath(path: string): boolean {
+  return RETIRED_REDIRECT_PREFIXES.some(
+    (prefix) => path === prefix || path.startsWith(`${prefix}/`),
+  );
 }
 
 /** Destination par défaut après inscription guest si aucun ?redirect= */
@@ -20,9 +21,8 @@ export function defaultGuestRedirect(): string {
   return "/quiz";
 }
 
-
 export function resolveGuestRedirect(raw: string | null): string {
   const path = normalizeRedirectPath(raw);
-  if (path) return path;
+  if (path && !isRetiredRedirectPath(path)) return path;
   return defaultGuestRedirect();
 }

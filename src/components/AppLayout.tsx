@@ -40,6 +40,7 @@ import { cn } from "@/lib/utils";
 import { usePushKeepAlive } from "@/hooks/usePushKeepAlive";
 import { Z_INDEX } from "@/lib/zIndex";
 import { MEMBER_SHELL_V2 } from "@/layouts/memberShellConfig";
+import { PrivateAppSeoRobots } from "@/seo/PrivateAppSeoRobots";
 import { MemberAppShell } from "@/layouts/MemberAppShell";
 import { LogosToolHostProvider } from "@/features/logos/LogosToolHostContext";
 import {
@@ -247,6 +248,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return (
       <ToolboxExerciseSessionProvider userId={user?.id}>
       <LogosToolHostProvider>
+        <PrivateAppSeoRobots area="member" />
         <PopupAnnouncement />
         <AccountPausedModal />
         {!online ? (

@@ -1,7 +1,8 @@
-import { Helmet } from "react-helmet-async";
 import { BookOpen } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
+import { SeoHelmet } from "@/seo/SeoHelmet";
+import { BLOG_HUB_SEO_COPY } from "@/seo/seoPages";
+import { seoCanonical } from "@/seo/site";
 import { toolsKicker, toolsLead, toolsTitle } from "@/components/tools/toolsDesign";
 import { BlogLayout } from "./components/BlogLayout";
 import { BlogPostCard } from "./components/BlogPostCard";
@@ -12,16 +13,10 @@ const hubCopy = {
   fr: {
     title: "Blog",
     lead: "Articles courts sur la décision, le design des outils et ce que nous apprenons en construisant AEGIS.",
-    seoTitle: "Blog AEGIS — design, décision et outils dirigeant",
-    seoDescription:
-      "Notes et articles pour CEOs et fondateurs : interface, clarté, parcours produit et outils gratuits.",
   },
   en: {
     title: "Blog",
     lead: "Short reads on decision-making, tool design, and what we learn building AEGIS.",
-    seoTitle: "AEGIS Blog — design, decisions, and executive tools",
-    seoDescription:
-      "Notes and articles for CEOs and founders: interface, clarity, product journeys, and free tools.",
   },
 } as const;
 
@@ -34,18 +29,18 @@ export default function BlogHubPage() {
   const locale = localeFromApp(appLocale);
   const copy = hubCopy[locale];
   const posts = listBlogArticles();
-  const canonical = `${AEGIS_TOOLS_SITE_URL}/blog`;
+  const canonical = seoCanonical("/blog");
 
   return (
     <BlogLayout>
-      <Helmet>
-        <title>{`${copy.seoTitle} | AEGIS`}</title>
-        <meta name="description" content={copy.seoDescription} />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content={copy.seoTitle} />
-        <meta property="og:description" content={copy.seoDescription} />
-        <meta property="og:url" content={canonical} />
-      </Helmet>
+      <SeoHelmet
+        variant="page"
+        title={BLOG_HUB_SEO_COPY.title}
+        description={BLOG_HUB_SEO_COPY.description}
+        canonical={canonical}
+        ogTitle={BLOG_HUB_SEO_COPY.ogTitle}
+        pageName={BLOG_HUB_SEO_COPY.h1}
+      />
 
       <main className="relative mx-auto max-w-5xl px-4 py-12 pb-20 md:px-6">
         <div className="flex items-center gap-3 text-primary">

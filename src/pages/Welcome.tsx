@@ -18,6 +18,7 @@ import {
 import { isProductTourDone, markProductTourDone } from "@/lib/productTour";
 import { useSubscription } from "@/hooks/useSubscription";
 import { LogosAmbassadorOfferDialog } from "@/features/logos/LogosAmbassadorOfferDialog";
+import { PrivateAppSeoRobots } from "@/seo/PrivateAppSeoRobots";
 
 export default function Welcome() {
   const { user } = useAuth();
@@ -104,6 +105,8 @@ export default function Welcome() {
 
   if (guardianPending) {
     return (
+      <>
+        <PrivateAppSeoRobots area="member" />
       <div className="welcome-hud flex min-h-[100dvh] flex-col items-center justify-center gap-6 px-6">
         <WelcomeQuantumNebula />
         <div className="welcome-hud-bg fixed inset-0" aria-hidden />
@@ -120,21 +123,26 @@ export default function Welcome() {
           {t("welcome.skipToDashboard")}
         </button>
       </div>
+      </>
     );
   }
 
   if (!tourDone) {
     return (
+      <>
+        <PrivateAppSeoRobots area="member" />
       <div className="welcome-hud min-h-[100dvh]">
         <WelcomeQuantumNebula />
         <div className="welcome-hud-bg fixed inset-0" aria-hidden />
         <OnboardingFlow onComplete={completeProductTour} />
       </div>
+      </>
     );
   }
 
   return (
     <>
+      <PrivateAppSeoRobots area="member" />
       <WelcomeHudScreen
         firstName={firstName}
         t={t}

@@ -14,7 +14,6 @@ import {
   UserCircle,
   Settings2,
   Sparkles,
-  Mail,
   Handshake,
   MessageSquare,
   Compass,
@@ -49,7 +48,6 @@ export const MENU_PANEL_ORDER = [
   "dien_chan",
   "messages_hub",
   "messages",
-  "newsletter",
   "ambassadeur",
   "install",
   "settings",
@@ -289,17 +287,6 @@ const PANELS: Record<MenuPanelId, MenuPanelDef> = {
     hideable: true,
     commandPaletteEligible: true,
   },
-  newsletter: {
-    id: "newsletter",
-    to: "/newsletter",
-    icon: Mail,
-    labelKey: "nav.newsletter",
-    hub: "messages",
-    dockEligible: true,
-    overflowEligible: true,
-    hideable: true,
-    commandPaletteEligible: true,
-  },
   ambassadeur: {
     id: "ambassadeur",
     to: "/ambassadeur",
@@ -406,9 +393,6 @@ export function panelPathIsActive(pathname: string, to: string): boolean {
   }
   if (to === "/pratiques") {
     return pathname === "/pratiques" || pathname.startsWith("/pratiques/");
-  }
-  if (to === "/newsletter") {
-    return pathname === "/newsletter" || pathname.startsWith("/newsletter/");
   }
   if (to === "/persona") {
     return pathname === "/persona" || pathname.startsWith("/persona/");

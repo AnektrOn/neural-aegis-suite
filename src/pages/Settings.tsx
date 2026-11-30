@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import {
   Settings2,
-  Mail,
   Download,
   FileText,
   LayoutGrid,
@@ -453,24 +452,6 @@ export default function Settings() {
         </button>
       </div>
 
-      {/* Newsletter */}
-      <div className="aegis-dock-tile flex items-center justify-between gap-4 rounded-2xl p-5 shadow-sm">
-        <div className="flex items-start gap-3">
-          <Mail size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-info" />
-          <div>
-            <h3 className="font-cinzel text-xs font-semibold uppercase tracking-wider text-foreground">
-              {t("nav.newsletter")}
-            </h3>
-            <p className="mt-0.5 text-xs text-muted-foreground">{t("newsletter.subtitle")}</p>
-          </div>
-        </div>
-        <Link
-          to="/newsletter"
-          className="shrink-0 rounded-xl border border-border bg-muted/40 px-4 py-2 font-cinzel text-xs uppercase tracking-wider text-muted-foreground transition-all hover:border-[color:var(--aegis-gold)]/30 hover:text-foreground dark:border-white/10 dark:bg-black/30"
-        >
-          {t("newsletter.submit")}
-        </Link>
-      </div>
     </div>
   );
 

@@ -2683,134 +2683,6 @@ export type Database = {
         }
         Relationships: []
       }
-      newsletter_editions: {
-        Row: {
-          body_en: string
-          body_fr: string
-          created_at: string
-          created_by: string | null
-          email_sent_at: string | null
-          excerpt_en: string
-          excerpt_fr: string
-          id: string
-          published_at: string | null
-          slug: string
-          status: string
-          title_en: string
-          title_fr: string
-          updated_at: string
-        }
-        Insert: {
-          body_en?: string
-          body_fr?: string
-          created_at?: string
-          created_by?: string | null
-          email_sent_at?: string | null
-          excerpt_en?: string
-          excerpt_fr?: string
-          id?: string
-          published_at?: string | null
-          slug: string
-          status?: string
-          title_en: string
-          title_fr: string
-          updated_at?: string
-        }
-        Update: {
-          body_en?: string
-          body_fr?: string
-          created_at?: string
-          created_by?: string | null
-          email_sent_at?: string | null
-          excerpt_en?: string
-          excerpt_fr?: string
-          id?: string
-          published_at?: string | null
-          slug?: string
-          status?: string
-          title_en?: string
-          title_fr?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      newsletter_email_queue: {
-        Row: {
-          created_at: string
-          edition_id: string | null
-          error_message: string | null
-          id: string
-          kind: string
-          locale: string
-          recipient_email: string
-          sent_at: string | null
-          status: string
-        }
-        Insert: {
-          created_at?: string
-          edition_id?: string | null
-          error_message?: string | null
-          id?: string
-          kind: string
-          locale?: string
-          recipient_email: string
-          sent_at?: string | null
-          status?: string
-        }
-        Update: {
-          created_at?: string
-          edition_id?: string | null
-          error_message?: string | null
-          id?: string
-          kind?: string
-          locale?: string
-          recipient_email?: string
-          sent_at?: string | null
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "newsletter_email_queue_edition_id_fkey"
-            columns: ["edition_id"]
-            isOneToOne: false
-            referencedRelation: "newsletter_editions"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      newsletter_subscribers: {
-        Row: {
-          created_at: string
-          email: string
-          id: string
-          locale: string
-          source: string | null
-          status: string
-          updated_at: string
-          user_id: string | null
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          id?: string
-          locale?: string
-          source?: string | null
-          status?: string
-          updated_at?: string
-          user_id?: string | null
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          id?: string
-          locale?: string
-          source?: string | null
-          status?: string
-          updated_at?: string
-          user_id?: string | null
-        }
-        Relationships: []
-      }
       notifications: {
         Row: {
           created_at: string
@@ -4590,18 +4462,6 @@ export type Database = {
         Args: { p_user_id: string }
         Returns: Json
       }
-      dispatch_newsletter_email_queue: {
-        Args: { p_limit?: number }
-        Returns: undefined
-      }
-      enqueue_newsletter_edition_emails: {
-        Args: { p_edition_id: string }
-        Returns: number
-      }
-      enqueue_newsletter_welcome_email: {
-        Args: { p_email: string; p_locale?: string }
-        Returns: undefined
-      }
       export_activity_row_to_drive: {
         Args: {
           p_category: string
@@ -4758,14 +4618,6 @@ export type Database = {
         Args: { p_user_id: string }
         Returns: undefined
       }
-      notify_newsletter_edition_in_app: {
-        Args: { p_edition_id: string }
-        Returns: number
-      }
-      notify_newsletter_welcome_in_app: {
-        Args: { p_locale?: string; p_user_id: string }
-        Returns: undefined
-      }
       notify_operators_for_user: {
         Args: {
           p_link?: string
@@ -4811,10 +4663,6 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
-      }
-      publish_newsletter_edition: {
-        Args: { p_edition_id: string }
-        Returns: Json
       }
       record_aegis_synapse_swipe: {
         Args: {
@@ -4893,10 +4741,6 @@ export type Database = {
         Args: { p_assignment_id: string; p_duration_min: number }
         Returns: Json
       }
-      subscribe_newsletter: {
-        Args: { p_email: string; p_locale?: string; p_source?: string }
-        Returns: Json
-      }
       sum_voice_month_used_seconds: {
         Args: {
           p_period_end: string
@@ -4908,59 +4752,6 @@ export type Database = {
       track_affiliate_click: {
         Args: { p_code: string; p_path?: string }
         Returns: undefined
-      }
-      unsubscribe_newsletter: { Args: { p_email: string }; Returns: Json }
-    }
-    Enums: {
-      aegis_swipe_action: "assimilated" | "ignored"
-      app_role: "admin" | "user" | "superadmin" | "company_admin"
-      assessment_question_type:
-        | "single_choice"
-        | "multiple_choice"
-        | "likert_scale"
-        | "ranking"
-        | "short_text"
-      assessment_session_status: "in_progress" | "submitted" | "archived"
-      assessment_tool_type:
-        | "meditation"
-        | "breathwork"
-        | "journal_prompt"
-        | "micro_practice"
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
-}
-
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
-
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
-
-export type Tables<
-  DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    | { schema: keyof DatabaseWithoutInternals },
-  TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals
-  }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never) = never,
-> = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals
-}
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R
-    }
-    ? R
-    : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] &
-        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R
       }
       ? R
       : never

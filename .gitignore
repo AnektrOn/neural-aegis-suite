@@ -19,6 +19,8 @@ dist-ssr
 !.env.*.example
 !.env.production.example
 !.env.staging.example
+scripts/.supabase-access-token
+scripts/supabase-edge-secrets.env
 
 # Local secret dumps / AppSumo codes / scratch
 .tmp-appsumo/

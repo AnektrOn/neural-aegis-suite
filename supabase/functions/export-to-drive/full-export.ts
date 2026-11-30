@@ -9,7 +9,7 @@ export const USER_EXPORT_TABLES = [
   "daily_scoreboards", "daily_voice_prompts", "voice_session_feedbacks", "decisions", "deepdive_responses", "elevenlabs_documents", "elevenlabs_drive_folders",
   "employer_data_consent", "guardian_onboarding", "habit_completions", "houses72_responses",
   "input_hesitations", "journal_entries", "journal_prompts", "library_video_assignments",
-  "meditation_assignments", "mood_entries", "newsletter_subscribers", "notifications", "people_contacts",
+  "meditation_assignments", "mood_entries", "notifications", "people_contacts",
   "program_events", "recommendation_tools", "relation_quality_history", "scoreboard_criteria",
   "subscriptions", "sync_jobs", "toolbox_assignment_stats", "toolbox_assignments", "toolbox_completions",
   "tracking_daily_batches", "tracking_daily_responses", "tracking_progress_snapshots", "tracking_questions",
@@ -41,7 +41,7 @@ const CATEGORY_TABLES: Record<string, readonly string[]> = {
   Journal: ["journal_entries", "journal_prompts"],
   People: ["people_contacts", "relation_quality_history", "user_places", "user_place_contact_links"],
   Profil: ["profiles", "subscriptions", "account_pauses", "company_memberships", "user_roles", "affiliates",
-    "employer_data_consent", "user_location_admin_consent", "newsletter_subscribers", "guardian_onboarding",
+    "employer_data_consent", "user_location_admin_consent", "guardian_onboarding",
     "audit_calls", "program_events", "user_badges", "admin_messages"],
 };
 

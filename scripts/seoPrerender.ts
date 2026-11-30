@@ -4,11 +4,14 @@ import { createServer, type Plugin } from "vite";
 import type { ReactNode } from "react";
 import {
   buildHttp404PageRecords,
+  buildLoginRequiredNoindexRecords,
   buildNoindexPageRecords,
+  BLOG_HUB_SEO_COPY,
   buildToolsHubPageRecord,
   getStaticIndexablePages,
   type SeoPageRecord,
 } from "../src/seo/seoPages";
+import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -123,11 +126,10 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
       pages.push({
         route: "/blog",
         indexable: true,
-        title: "Blog AEGIS — Décision et leadership",
-        description:
-          "Articles AEGIS sur la décision en solitaire, les archétypes et le leadership des dirigeants.",
-        ogTitle: "Blog AEGIS — Décision et leadership",
-        h1: "Blog AEGIS",
+        title: BLOG_HUB_SEO_COPY.title,
+        description: BLOG_HUB_SEO_COPY.description,
+        ogTitle: BLOG_HUB_SEO_COPY.ogTitle,
+        h1: BLOG_HUB_SEO_COPY.h1,
         canonical: "https://aegis.humancatalystbeacon.com/blog",
         ogLocale: "fr_FR",
         ogImage: "https://aegis.humancatalystbeacon.com/aegis-landing/hero-scene-1440.jpg",
@@ -193,14 +195,17 @@ export function seoPrerender(): Plugin {
       const noindexFromDynamic = dynamic.filter((p) => !p.indexable);
       const indexableDynamic = dynamic.filter((p) => p.indexable);
       const http404Pages = buildHttp404PageRecords();
+      const loginRequiredNoindex = buildLoginRequiredNoindexRecords();
       const allPages: SeoPageRecord[] = [
         ...indexableStatic,
         ...indexableDynamic,
         ...noindexFromDynamic,
+        ...loginRequiredNoindex,
         ...http404Pages,
       ];
 
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), buildSitemap(allPages));
+      fs.writeFileSync(path.join(outDir, "robots.txt"), buildRobotsTxtBody());
 
       for (const page of allPages) {
         const target =

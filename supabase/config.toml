@@ -1,4 +1,4 @@
-project_id = "REDACTED"
+project_id = "snexvoxguqtokyjascyv"
 
 [functions]
   [functions.agent-session]
@@ -15,8 +15,6 @@ project_id = "REDACTED"
     verify_jwt = true
   [functions.scan-alerts]
     verify_jwt = true
-  [functions.send-newsletter-email]
-    verify_jwt = false
   [functions.stream-meditation-audio]
     verify_jwt = false
   [functions.stripe-checkout]

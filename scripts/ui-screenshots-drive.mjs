@@ -48,7 +48,6 @@ const ROUTES = [
   { slug: "auth", path: "/auth" },
   { slug: "pricing", path: "/pricing" },
   { slug: "entreprise", path: "/entreprise" },
-  { slug: "newsletter", path: "/newsletter" },
   { slug: "quiz", path: "/quiz" },
   { slug: "legal-privacy", path: "/legal/privacy" },
   { slug: "legal-terms", path: "/legal/terms" },

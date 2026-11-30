@@ -32,7 +32,6 @@ const MOBILE_RADIAL_CATALOG_ORDER_ALL = [
   "dien_chan",
   "messages_hub",
   "messages",
-  "newsletter",
   "ambassadeur",
   "install",
   "settings",

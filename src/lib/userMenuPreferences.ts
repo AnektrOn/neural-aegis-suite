@@ -176,7 +176,7 @@ const LEGACY_SIDEBAR_PATHS = [
   "/dashboard", "/mood", "/habits", "/journal", "/decisions", "/persona",
   "/analytics", "/pulse", "/deep-dive", "/deep-dive/scores", "/people",
   "/calendar", "/pratiques", "/toolbox", "/meditation", "/bibliotheque",
-  "/messages", "/newsletter", "/install-android", "/settings", "/ambassadeur", "/profile",
+  "/messages", "/install-android", "/settings", "/ambassadeur", "/profile",
 ];
 
 /** V2 is authoritative; legacy exclusions are applied only during migration. */
@@ -231,7 +231,6 @@ function pathToPanelId(path: string): MenuPanelId | null {
     "/bibliotheque": "bibliotheque",
     "/pratiques/dien-chan": "dien_chan",
     "/messages": "messages",
-    "/newsletter": "newsletter",
     "/ambassadeur": "ambassadeur",
     "/install-android": "install",
   };

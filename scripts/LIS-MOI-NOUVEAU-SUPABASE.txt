@@ -1,0 +1,27 @@
+NOUVEAU SUPABASE — 3 étapes (l'app locale n'est pas branchée)
+
+DÉJÀ FAIT POUR TOI
+  • Base de données restaurée + migrations à jour
+
+CE QU'IL TE RESTE
+
+1) TOKEN (tu l'as)
+   Option A — une fois dans le Terminal :
+     export SUPABASE_ACCESS_TOKEN='sbp_ton_token'
+   Option B — fichier (plus simple) :
+     echo 'sbp_ton_token' > scripts/.supabase-access-token
+
+2) SECRETS (mots de passe Stripe, SMTP, ElevenLabs, Google…)
+   • Ancien projet Lovable → Settings ou Edge Functions → Secrets
+   • Copie le modèle :
+     cp scripts/supabase-edge-secrets.env.example scripts/supabase-edge-secrets.env
+   • Ouvre supabase-edge-secrets.env et colle les valeurs
+
+3) UNE COMMANDE
+     cd /Users/conesaleo/AEGIS/neural-aegis-suite
+     bash scripts/setup-new-supabase.sh
+
+C'EST TOUT.
+
+Après : Dashboard → ton projet → Edge Functions (tu dois en voir ~31).
+Sans l'étape 2, les functions sont là mais paiements/mails/voice peuvent échouer.

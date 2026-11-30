@@ -110,10 +110,6 @@ const DeepDiveScores = lazy(() => import("./pages/DeepDiveScores"));
 const PulsePage = lazy(() => import("./features/aegis-pulse/pages/PulsePage"));
 const ArchetypeCartographyReport = lazy(() => import("./pages/ArchetypeCartographyReport"));
 const CartographyManagement = lazy(() => import("./pages/admin/CartographyManagement"));
-const Newsletter = lazy(() => import("./pages/Newsletter"));
-const NewsletterEditionPage = lazy(() => import("./pages/NewsletterEdition"));
-const NewsletterLayout = lazy(() => import("./layouts/NewsletterLayout"));
-const NewsletterManagement = lazy(() => import("./pages/admin/NewsletterManagement"));
 const AdminOverview = lazy(() => import("./pages/admin/AdminOverview"));
 const AdminToolboxHub = lazy(() => import("./pages/admin/AdminToolboxHub"));
 const AdminPlacesHub = lazy(() => import("./pages/admin/AdminPlacesHub"));
@@ -259,7 +255,6 @@ function isBootGateSkippedPath(pathname: string): boolean {
     pathname === "/privacy" ||
     pathname === "/terms" ||
     pathname === "/refund" ||
-    pathname.startsWith("/newsletter") ||
     pathname === "/dev" ||
     pathname.startsWith("/dev/") ||
     pathname === "/entreprise"
@@ -488,10 +483,7 @@ const App = () => (
                 />
                 <Route path="/checkout/success" element={<CheckoutSuccess />} />
                 <Route path="/install-android" element={<InstallAndroid />} />
-                <Route path="/newsletter" element={<NewsletterLayout />}>
-                  <Route index element={<Newsletter />} />
-                  <Route path=":slug" element={<NewsletterEditionPage />} />
-                </Route>
+                <Route path="/newsletter/*" element={<Navigate to="/" replace />} />
                 <Route
                   path="/quiz"
                   element={
@@ -577,7 +569,10 @@ const App = () => (
                                 element={<AdminLegacyRedirect from="/admin/deep-dive-v2" />}
                               />
                               <Route path="/cartography" element={<CartographyManagement />} />
-                              <Route path="/newsletter" element={<NewsletterManagement />} />
+                              <Route
+                                path="/newsletter"
+                                element={<Navigate to="/admin" replace />}
+                              />
                               <Route path="/guest-preview" element={<AdminGuestPreview />} />
                               <Route path="/mobile-releases" element={<MobileReleases />} />
                               <Route path="/affiliates" element={<AffiliateManagement />} />

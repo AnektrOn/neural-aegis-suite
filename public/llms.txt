@@ -2,7 +2,7 @@
 
 > Suite cognitive et décisionnelle pour dirigeants, fondateurs et équipes de direction.
 > Questionnaire public gratuit (30 questions), dix outils décisionnels gratuits sans compte,
-> fonctionnalité produit LOGOS (miroir d'arbitrage vocal), option Lecture Neural (lecture humaine du profil), newsletter.
+> fonctionnalité produit LOGOS (miroir d'arbitrage vocal), option Lecture Neural (lecture humaine du profil).
 
 AEGIS aide les personnes qui décident sous pression à clarifier leurs arbitrages : quiz public
 gratuit, calculateurs pour dirigeants (fatigue, biais, coût du coaching, priorisation), synthèses
@@ -14,7 +14,6 @@ et suivi pour les membres connectés. Interface bilingue français / anglais (m�
 - [Diagnostic — 30 questions](https://aegis.humancatalystbeacon.com/quiz) (public, gratuit, non indexé SEO)
 - [Tarifs](https://aegis.humancatalystbeacon.com/pricing)
 - [Blog](https://aegis.humancatalystbeacon.com/blog)
-- [Newsletter](https://aegis.humancatalystbeacon.com/newsletter)
 - [Entreprise](https://aegis.humancatalystbeacon.com/entreprise)
 
 ## Ce qu'AEGIS n'est pas

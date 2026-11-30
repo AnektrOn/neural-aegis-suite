@@ -21,6 +21,7 @@ import { useNetwork } from "@/hooks/use-network";
 import AdminSidebarNav from "@/components/admin/AdminSidebarNav";
 import { getAdminPageMeta } from "@/lib/adminNavConfig";
 import { usePushKeepAlive } from "@/hooks/usePushKeepAlive";
+import { PrivateAppSeoRobots } from "@/seo/PrivateAppSeoRobots";
 
 function AdminSidebarContent({
   collapsed,
@@ -108,6 +109,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (isMobile) {
     return (
       <div className="relative z-10 min-h-screen w-full bg-bg-base">
+        <PrivateAppSeoRobots area="admin" />
         <div
           className="fixed left-0 right-0 top-0 z-50 flex flex-col border-b border-border-subtle bg-bg-surface/90 backdrop-blur-xl"
           style={{ paddingTop: "var(--safe-top)" }}
@@ -173,6 +175,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <div className="relative z-10 flex min-h-screen w-full bg-bg-base">
+      <PrivateAppSeoRobots area="admin" />
       {!online && (
         <div
           className="fixed left-0 right-0 top-0 z-[60] bg-warning px-2 py-1.5 text-center text-xs font-medium text-warning-foreground"

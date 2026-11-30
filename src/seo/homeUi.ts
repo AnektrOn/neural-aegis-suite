@@ -126,7 +126,6 @@ export const homeFaqUi: { q: Bi; a: Bi }[] = [
 export const homeDiscoverLinks: { to: string; label: Bi }[] = [
   { to: "/tools", label: { fr: "Outils décisionnels", en: "Decision tools" } },
   { to: "/pricing", label: { fr: "Tarifs", en: "Pricing" } },
-  { to: "/newsletter", label: { fr: "Newsletter", en: "Newsletter" } },
   { to: "/entreprise", label: { fr: "AEGIS Entreprise", en: "AEGIS Enterprise" } },
   { to: "/blog", label: { fr: "Blog", en: "Blog" } },
 ];
