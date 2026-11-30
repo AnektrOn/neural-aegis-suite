@@ -1,7 +1,13 @@
 import { Helmet } from "react-helmet-async";
 import type { SeoFaqItem } from "./seoPages";
 import { SEO_OG_IMAGE } from "./site";
-import { faqPageJsonLd, organizationJsonLd, webPageJsonLd, webSiteJsonLd } from "./schemas";
+import {
+  faqPageJsonLd,
+  organizationJsonLd,
+  softwareApplicationJsonLd,
+  webPageJsonLd,
+  webSiteJsonLd,
+} from "./schemas";
 import { useSyncPrerenderMetaDescription } from "./syncPrerenderDescription";
 
 export type SeoHelmetProps = {
@@ -36,7 +42,12 @@ export function SeoHelmet({
   const ogT = ogTitle ?? title;
   const jsonLd: object[] =
     variant === "home"
-      ? [organizationJsonLd(), webSiteJsonLd(), webPageJsonLd({ name: title, description, url: canonical })]
+      ? [
+          organizationJsonLd(),
+          webSiteJsonLd(),
+          webPageJsonLd({ name: title, description, url: canonical }),
+          softwareApplicationJsonLd(),
+        ]
       : [webPageJsonLd({ name: pageName ?? title, description, url: canonical })];
   if (faq?.length) {
     jsonLd.push(faqPageJsonLd(faq));
@@ -48,6 +59,13 @@ export function SeoHelmet({
       {hasPrerenderDescription ? null : <meta name="description" content={description} />}
       {noindex ? <meta name="robots" content={robots} /> : null}
       <link rel="canonical" href={canonical} />
+      {variant === "home" ? (
+        <>
+          <link rel="alternate" hrefLang="fr" href={canonical} />
+          <link rel="alternate" hrefLang="en" href={canonical} />
+          <link rel="alternate" hrefLang="x-default" href={canonical} />
+        </>
+      ) : null}
       <meta property="og:type" content="website" />
       <meta property="og:locale" content={ogLocale} />
       <meta property="og:locale:alternate" content="en_US" />

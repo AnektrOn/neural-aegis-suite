@@ -140,6 +140,7 @@ export const PRICING_TIERS: {
   price: string;
   period: Bilingual;
   recommended?: boolean;
+  voiceBadge?: Bilingual;
   features: Bilingual[];
   cta: Bilingual;
 }[] = [
@@ -148,6 +149,10 @@ export const PRICING_TIERS: {
     name: { fr: "AEGIS Solo", en: "AEGIS Solo" },
     price: "35 €",
     period: { fr: "/ mois", en: "/ month" },
+    voiceBadge: {
+      fr: "Cockpit & registre écrit — sans canal vocal LOGOS",
+      en: "Cockpit & written registry — no LOGOS voice channel",
+    },
     features: [
       {
         fr: "Dashboard exécutif & People Board 3D",
@@ -168,6 +173,10 @@ export const PRICING_TIERS: {
     price: "110 €",
     period: { fr: "/ mois", en: "/ month" },
     recommended: true,
+    voiceBadge: {
+      fr: "Inclut LOGOS : sparring vocal illimité 24/7",
+      en: "Includes LOGOS: unlimited 24/7 voice sparring",
+    },
     features: [
       { fr: "Tout le cockpit AEGIS Solo", en: "Full AEGIS Solo cockpit" },
       { fr: "Sparring vocal illimité avec LOGOS (sub-seconde)", en: "Unlimited LOGOS vocal sparring (sub-second)" },

@@ -79,10 +79,44 @@ export interface QuantumNebulaHeroV3Props {
   flowTuning?: Partial<ViewportFlowTuning>;
   antiParticleColor?: string;
   passBehindWord?: boolean;
+  /** Tint for the word plane (alpha mask). Defaults to contrast with scene background. */
+  wordOverlayColor?: string;
+  /** Soft dark halo behind the word (0 = off). Separates AEGIS/LOGOS from busy particles. */
+  wordBackdropOpacity?: number;
   /** Empty text → circular pupil */
   word?: QuantumNebulaWordConfig | null;
   wordDriveRef?: MutableRefObject<QuantumNebulaHeroWordDrive | null>;
   children?: ReactNode;
+}
+
+const WORD_BACKDROP_PAD = 1.48;
+
+function createWordSoftBackdropTexture(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  if (ctx) {
+    const grd = ctx.createRadialGradient(
+      size * 0.5,
+      size * 0.5,
+      size * 0.08,
+      size * 0.5,
+      size * 0.5,
+      size * 0.5,
+    );
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.45, "rgba(255,255,255,0.72)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.minFilter = THREE.LinearFilter;
+  texture.magFilter = THREE.LinearFilter;
+  texture.generateMipmaps = false;
+  return texture;
 }
 
 function resolveTheme(theme: QuantumNebulaHeroTheme): "dark" | "light" {
@@ -105,6 +139,8 @@ export function QuantumNebulaHeroV3({
   flowTuning,
   antiParticleColor = "#e0dfb1",
   passBehindWord = true,
+  wordOverlayColor,
+  wordBackdropOpacity = 0,
   word = null,
   wordDriveRef,
   children,
@@ -134,6 +170,10 @@ export function QuantumNebulaHeroV3({
     const resolved = themeRef.current;
     const isLight = resolved === "light";
     const bgHex = isLight ? 0xffffff : 0x000000;
+    const defaultWordOverlayHex = isLight ? 0x000000 : 0xffffff;
+    const wordOverlayHex = wordOverlayColor
+      ? new THREE.Color(wordOverlayColor).getHex()
+      : defaultWordOverlayHex;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(bgHex);
@@ -275,8 +315,30 @@ export function QuantumNebulaHeroV3({
     pupilOverlayMesh.visible = !wordMask.active;
     pupilOverlayScene.add(pupilOverlayMesh);
 
+    const wordBackdropTexture = createWordSoftBackdropTexture();
+    const wordBackdropMaterial = new THREE.MeshBasicMaterial({
+      map: wordBackdropTexture,
+      color: 0x000000,
+      transparent: true,
+      opacity: wordBackdropOpacity,
+      toneMapped: false,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const wordBackdropMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), wordBackdropMaterial);
+    wordBackdropMesh.position.set(wordOffsetX, wordOffsetY, 0.008);
+    wordBackdropMesh.visible = wordMask.active && wordBackdropOpacity > 0;
+    if (wordMask.active) {
+      wordBackdropMesh.scale.set(
+        wordMask.planeW * WORD_BACKDROP_PAD,
+        wordMask.planeH * WORD_BACKDROP_PAD,
+        1,
+      );
+    }
+    pupilOverlayScene.add(wordBackdropMesh);
+
     const wordOverlayMaterial = new THREE.MeshBasicMaterial({
-      color: bgHex,
+      color: wordOverlayHex,
       transparent: true,
       opacity: 1,
       alphaTest: 0.22,
@@ -322,11 +384,17 @@ export function QuantumNebulaHeroV3({
           wordOverlayMesh.scale.set(wordMask.planeW, wordMask.planeH, 1);
           wordOverlayMaterial.alphaMap = wordMask.texture;
           wordOverlayMaterial.needsUpdate = true;
+          wordBackdropMesh.scale.set(
+            wordMask.planeW * WORD_BACKDROP_PAD,
+            wordMask.planeH * WORD_BACKDROP_PAD,
+            1,
+          );
         }
         particleMaterial.uniforms.u_wordActive.value = wordMask.active ? 1 : 0;
         pupilMesh.visible = !wordMask.active;
         pupilOverlayMesh.visible = !wordMask.active;
         wordOverlayMesh.visible = wordMask.active;
+        wordBackdropMesh.visible = wordMask.active && wordBackdropOpacity > 0;
       }
 
       wordOffsetLiveX = ox;
@@ -337,6 +405,10 @@ export function QuantumNebulaHeroV3({
       wordOverlayMesh.position.set(ox, oy, 0.01);
       wordOverlayMaterial.opacity = wordMask.active ? reveal : 0;
       wordOverlayMesh.visible = wordMask.active && reveal > 0.03;
+      wordBackdropMesh.position.set(ox, oy, 0.008);
+      wordBackdropMaterial.opacity = wordMask.active ? reveal * wordBackdropOpacity : 0;
+      wordBackdropMesh.visible =
+        wordMask.active && wordBackdropOpacity > 0 && reveal > 0.03;
     };
 
     const clock = new THREE.Clock();
@@ -347,9 +419,30 @@ export function QuantumNebulaHeroV3({
     const colorsDirtyRef = { current: true };
     let bassLevel = 0;
     let animId = 0;
+    let idleFrameSkip = 0;
+    const IDLE_REVEAL_THRESHOLD = 0.03;
+    const IDLE_FRAME_STRIDE = 18;
 
     const animate = () => {
       animId = requestAnimationFrame(animate);
+      if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+        return;
+      }
+
+      if (wordDriveRefStable.current) {
+        applyWordLive(wordDriveRefStable.current.current);
+      }
+
+      const wordQuiet = liveReveal <= IDLE_REVEAL_THRESHOLD;
+      if (wordQuiet) {
+        idleFrameSkip += 1;
+        if (idleFrameSkip % IDLE_FRAME_STRIDE !== 0) {
+          return;
+        }
+      } else {
+        idleFrameSkip = 0;
+      }
+
       const elapsed = clock.getElapsedTime();
       const currentState = stateRef.current;
       const targetReflexion = currentState === "reflexion" ? 1 : 0;
@@ -359,8 +452,17 @@ export function QuantumNebulaHeroV3({
 
       bassLevel *= currentState === "mouvement" ? 0.92 : 0.94;
 
-      if (wordDriveRefStable.current) {
-        applyWordLive(wordDriveRefStable.current.current);
+      if (wordQuiet) {
+        if (composer) {
+          composer.render();
+        } else {
+          renderer.render(scene, camera);
+        }
+        renderer.autoClear = false;
+        renderer.clearDepth();
+        renderer.render(pupilOverlayScene, camera);
+        renderer.autoClear = true;
+        return;
       }
 
       stepViewportFlow({
@@ -433,6 +535,11 @@ export function QuantumNebulaHeroV3({
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", onResize);
       if (wordMask.texture) wordMask.texture.dispose();
+      wordBackdropTexture.dispose();
+      wordBackdropMaterial.dispose();
+      wordBackdropMesh.geometry.dispose();
+      wordOverlayMesh.geometry.dispose();
+      wordOverlayMaterial.dispose();
       particleGeometry.dispose();
       particleMaterial.dispose();
       pupilGeom.dispose();
@@ -440,7 +547,16 @@ export function QuantumNebulaHeroV3({
       renderer.dispose();
       mount.removeChild(renderer.domElement);
     };
-  }, [antiParticleColor, flowMode, passBehindWord, theme, word, wordDriveRef]);
+  }, [
+    antiParticleColor,
+    flowMode,
+    passBehindWord,
+    theme,
+    word,
+    wordDriveRef,
+    wordOverlayColor,
+    wordBackdropOpacity,
+  ]);
 
   return (
     <div

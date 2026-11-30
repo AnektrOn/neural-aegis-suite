@@ -63,13 +63,18 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
   } as const;
 
   return (
-    <div className="welcome-hud relative flex min-h-[100dvh] flex-col overflow-x-hidden pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-foreground selection:bg-primary/25 sm:pb-0">
+    <div className="welcome-hud welcome-hud--landing relative flex min-h-[100dvh] flex-col overflow-x-hidden pb-[calc(4.5rem+env(safe-area-inset-bottom))] text-foreground selection:bg-primary/25 sm:pb-0">
       <SeoHelmet
         variant="home"
-        title={HOME_SEO_COPY.title}
-        description={HOME_SEO_COPY.description}
+        title={isFR ? HOME_SEO_COPY.title : "Executive coaching alternative | AEGIS"}
+        description={
+          isFR
+            ? HOME_SEO_COPY.description
+            : "Executive coaching alternative: free 30-question diagnostic, ten CEO calculators, and LOGOS voice sparring — no documents to upload."
+        }
         canonical={seoCanonical("/")}
-        ogTitle={HOME_SEO_COPY.ogTitle}
+        ogTitle={isFR ? HOME_SEO_COPY.ogTitle : "Executive coaching alternative · LOGOS | AEGIS"}
+        ogLocale={isFR ? "fr_FR" : "en_US"}
         faq={HOME_FAQ}
       />
 
@@ -82,6 +87,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
 
       <WelcomeLandingNebula />
       <div className="welcome-hud-bg" aria-hidden />
+      <div className="welcome-landing-content-scrim" aria-hidden />
 
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0A0A0B]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
@@ -172,7 +178,10 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
           aria-labelledby="welcome-hero-heading"
           className="mx-auto flex min-h-[min(85vh,720px)] max-w-7xl flex-col justify-center px-5 py-20 sm:px-8 lg:py-24"
         >
-          <motion.div {...fadeUp(0.08)} className="max-w-xl">
+          <motion.div
+            {...fadeUp(0.08)}
+            className="max-w-xl rounded-2xl border border-white/10 bg-[#0A0A0B]/55 p-6 backdrop-blur-md sm:p-8 md:max-w-lg"
+          >
               <p className="font-display text-[10px] uppercase tracking-[0.32em] text-[#BC9746]">
                 {t(homeHeroUi.chip, isFR)}
               </p>
@@ -213,10 +222,13 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
                   {t(homeHeroUi.secondaryCta, isFR)}
                   <ArrowRight size={14} aria-hidden />
                 </Link>
-                <p className="font-display text-[11px] uppercase tracking-[0.18em] text-[#D1D5DB]/70">
+                <p className="font-display text-[11px] uppercase tracking-[0.16em] leading-relaxed text-[#D1D5DB]/85">
+                  {t(homeHeroUi.ctaBridge, isFR)}
+                </p>
+                <p className="font-display text-[10px] uppercase tracking-[0.18em] text-[#D1D5DB]/60">
                   {isFR
-                    ? "Résultat immédiat • Aucune carte bancaire • Chiffrement privé étanche"
-                    : "Instant results • No card required • Private encryption"}
+                    ? "Résultat immédiat · Aucune carte · Chiffrement privé"
+                    : "Instant results · No card · Private encryption"}
                 </p>
                 <a
                   href="#demo-vocale"
@@ -447,6 +459,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
                 ))}
               </ul>
             </div>
+            <WelcomeAuditPreviewMock isFR={isFR} />
             <div className="mt-12">
               <button type="button" onClick={onStartAudit} className={primaryCtaClass} style={primaryCtaStyle}>
                 {isFR ? "Lancer l'évaluation gratuite" : "Start free evaluation"}
@@ -517,7 +530,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
 
         {/* —— FAQ —— */}
         <section id="faq" aria-labelledby="welcome-faq-heading" className="py-24">
-          <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <div className="mx-auto max-w-3xl rounded-2xl border border-white/10 bg-[#0A0A0B]/50 p-6 backdrop-blur-md sm:px-8 sm:py-8">
             <h2 id="welcome-faq-heading" className="font-cormorant-display text-3xl text-white">
               FAQ
             </h2>
@@ -599,6 +612,48 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
   );
 };
 
+function WelcomeAuditPreviewMock({ isFR }: { isFR: boolean }) {
+  const triad = [
+    { label: isFR ? "Souverain" : "Sovereign", pct: 78 },
+    { label: isFR ? "Guerrier" : "Warrior", pct: 52 },
+    { label: "Sage", pct: 41 },
+  ];
+  return (
+    <div
+      className="mt-12 rounded-2xl border border-white/10 bg-[#0A0A0B]/70 p-6 backdrop-blur-sm"
+      aria-hidden
+    >
+      <p className="font-display text-[10px] uppercase tracking-[0.28em] text-[#BC9746]">
+        {isFR ? "Aperçu livrable · post-audit" : "Deliverable preview · post-audit"}
+      </p>
+      <p className="mt-2 font-cormorant-display text-xl text-white">
+        {isFR ? "Score AEGIS 90,4 · Triade dominante" : "AEGIS score 90.4 · Dominant triad"}
+      </p>
+      <div className="mt-6 space-y-3">
+        {triad.map((row) => (
+          <div key={row.label}>
+            <div className="flex justify-between font-display text-[10px] uppercase tracking-wider text-[#D1D5DB]">
+              <span>{row.label}</span>
+              <span className="tabular-nums">{row.pct}%</span>
+            </div>
+            <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-[#BC9746]/80"
+                style={{ width: `${row.pct}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-5 font-body text-xs leading-relaxed" style={{ color: WELCOME_MUTED }}>
+        {isFR
+          ? "Illustration indicative — votre profil réel est généré après les 30 questions."
+          : "Illustrative preview — your actual profile is generated after the 30 questions."}
+      </p>
+    </div>
+  );
+}
+
 function CardGrid({
   isFR,
   onStartAudit,
@@ -627,6 +682,11 @@ function CardGrid({
             </span>
           ) : null}
           <h3 className="font-display text-lg text-white">{t(tier.name, isFR)}</h3>
+          {tier.voiceBadge ? (
+            <p className="mt-2 font-display text-[9px] uppercase leading-relaxed tracking-[0.14em] text-[#BC9746]/90">
+              {t(tier.voiceBadge, isFR)}
+            </p>
+          ) : null}
           <p className="mt-4 flex items-baseline gap-1">
             <span className="font-display text-4xl tabular-nums text-white">{tier.price}</span>
             <span className="font-display text-[11px] uppercase tracking-wider text-[#D1D5DB]/70">

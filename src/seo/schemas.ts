@@ -51,3 +51,71 @@ export function faqPageJsonLd(items: { question: string; answer: string }[]) {
     })),
   };
 }
+
+/** Public home offers — keep in sync with landing pricing summary & /pricing. */
+export function softwareApplicationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "AEGIS",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    url: SEO_SITE_URL,
+    description:
+      "Suite décisionnelle pour dirigeants : diagnostic gratuit, cockpit et sparring vocal LOGOS.",
+    offers: [
+      {
+        "@type": "Offer",
+        name: "Diagnostic 30 questions",
+        price: "0",
+        priceCurrency: "EUR",
+        url: `${SEO_SITE_URL}/quiz`,
+      },
+      {
+        "@type": "Offer",
+        name: "Grande Lecture post-quiz",
+        price: "149",
+        priceCurrency: "EUR",
+        url: `${SEO_SITE_URL}/pricing`,
+      },
+      {
+        "@type": "Offer",
+        name: "AEGIS Solo",
+        price: "35",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "35",
+          priceCurrency: "EUR",
+          unitText: "MONTH",
+        },
+        url: `${SEO_SITE_URL}/pricing`,
+      },
+      {
+        "@type": "Offer",
+        name: "AEGIS + LOGOS Solo",
+        price: "110",
+        priceCurrency: "EUR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: "110",
+          priceCurrency: "EUR",
+          unitText: "MONTH",
+        },
+        url: `${SEO_SITE_URL}/pricing`,
+      },
+      {
+        "@type": "Offer",
+        name: "Cohorte Fondateurs",
+        price: "350",
+        priceCurrency: "EUR",
+        url: `${SEO_SITE_URL}/pricing`,
+      },
+    ],
+    provider: {
+      "@type": "Organization",
+      name: "Protocole Nomos",
+      url: SEO_SITE_URL,
+    },
+  };
+}

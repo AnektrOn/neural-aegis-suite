@@ -28,14 +28,14 @@ export type SeoPageRecord = {
 };
 
 export const HOME_SEO_COPY = {
-  title: "Diagnostic décisionnel pour dirigeants & fondateurs | AEGIS",
+  title: "Alternative coaching dirigeant & diagnostic décisionnel | AEGIS",
   description:
-    "AEGIS aide les dirigeants et fondateurs à mieux décider : diagnostic décisionnel gratuit, outils pratiques et lecture de profil.",
-  ogTitle: "Diagnostic décisionnel pour dirigeants & fondateurs | AEGIS",
-  h1: "Décidez plus clairement, avec moins de bruit cognitif",
+    "Alternative au coaching exécutif : diagnostic gratuit en 30 questions, dix calculateurs décisionnels et LOGOS pour confronter vos arbitrages à voix haute — sans document à importer.",
+  ogTitle: "Alternative coaching dirigeant · exocortex vocal LOGOS | AEGIS",
+  h1: "Décidez plus clairement — avec une alternative structurée au coaching dirigeant",
   subtitle:
-    "AEGIS combine diagnostics décisionnels, outils pratiques et une lecture de profil pour dirigeants, fondateurs et équipes.",
-  primaryCta: "Passer le diagnostic gratuit",
+    "Diagnostic décisionnel, outils chiffrés pour CEO/fondateurs et sparring vocal LOGOS : comprendre comment vous arbitrez sous tension avant d'engager un coach à 18 000 €/an.",
+  primaryCta: "Passer le diagnostic gratuit (30 questions)",
   secondaryCta: "Explorer les outils décisionnels",
   tldr:
     "AEGIS est une suite cognitive pour dirigeants : un diagnostic gratuit en 30 questions, dix outils décisionnels sans compte, une lecture de profil par un humain possible, et LOGOS pour confronter vos arbitrages à voix haute.",

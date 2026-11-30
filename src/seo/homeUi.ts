@@ -11,17 +11,21 @@ export const homeHeroUi = {
   },
   h1: {
     fr: HOME_SEO_COPY.h1,
-    en: "Decide more clearly, with less cognitive noise",
+    en: "Decide more clearly — a structured alternative to executive coaching",
   },
   subtitle: {
     fr: HOME_SEO_COPY.subtitle,
-    en: "AEGIS combines decision diagnostics, practical tools, and a human profile reading for executives, founders, and leadership teams.",
+    en: "Decision diagnostic, CEO-grade calculators, and LOGOS voice sparring: map how you decide under pressure before committing to a €18k/year coach.",
   },
-  primaryCta: { fr: HOME_SEO_COPY.primaryCta, en: "Take the free diagnostic" },
+  primaryCta: { fr: HOME_SEO_COPY.primaryCta, en: "Take the free diagnostic (30 questions)" },
   secondaryCta: { fr: HOME_SEO_COPY.secondaryCta, en: "Explore decision tools" },
   tldr: {
     fr: HOME_SEO_COPY.tldr,
     en: "AEGIS is a cognitive suite for leaders: a free 30-question diagnostic, ten decision tools without an account, an optional human profile reading, and LOGOS for voice arbitration.",
+  },
+  ctaBridge: {
+    fr: "Étape 1 : calibrez vos 32 pôles décisionnels (~5 min, sans carte) → Étape 2 : parlez à LOGOS pour vos arbitrages, sans document à importer.",
+    en: "Step 1: calibrate your 32 decision poles (~5 min, no card) → Step 2: talk to LOGOS for trade-offs — no documents to upload.",
   },
 } as const;
 

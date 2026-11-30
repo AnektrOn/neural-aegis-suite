@@ -7,11 +7,12 @@ import { WELCOME_NEBULA_WORD_SCALE_DESKTOP } from "./welcomeNebulaWordLayout";
 
 /** Tuning Hero V3 — landing publique uniquement (`WelcomeLandingNebula`). */
 export const LANDING_NEBULA_VISUAL_TUNING: Partial<QuantumNebulaHeroVisualTuning> = {
-  particleCount: DEFAULT_HERO_VISUAL_TUNING.particleCount,
-  particleSize: DEFAULT_HERO_VISUAL_TUNING.particleSize,
+  particleCount: Math.floor(DEFAULT_HERO_VISUAL_TUNING.particleCount * 0.72),
+  particleSize: DEFAULT_HERO_VISUAL_TUNING.particleSize * 0.94,
   sphereRadius: DEFAULT_HERO_VISUAL_TUNING.sphereRadius,
   pupilRadius: DEFAULT_HERO_VISUAL_TUNING.pupilRadius,
   cameraDistance: DEFAULT_HERO_VISUAL_TUNING.cameraDistance,
+  bloomStrength: DEFAULT_HERO_VISUAL_TUNING.bloomStrength * 0.78,
 };
 
 export const LANDING_NEBULA_WORD_STYLE: Omit<
