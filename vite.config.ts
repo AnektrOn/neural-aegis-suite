@@ -28,7 +28,9 @@ export default defineConfig(({ mode }) => {
           if (id.includes("framer-motion")) return "vendor-motion";
           if (id.includes("@supabase")) return "vendor-supabase";
           if (id.includes("@tanstack/react-query")) return "vendor-query";
-          if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
+          // Keep recharts/d3 in vendor-react — a separate vendor-charts chunk created a
+          // circular import with vendor-react (each chunk imported the other → TDZ crash on load).
+          if (id.includes("recharts") || id.includes("d3-")) return "vendor-react";
           if (id.includes("@sentry")) return "vendor-sentry";
           if (id.includes("react-router")) return "vendor-react";
           if (id.includes("react-dom")) return "vendor-react";
