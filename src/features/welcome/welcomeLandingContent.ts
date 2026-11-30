@@ -125,6 +125,13 @@ export const QUICK_TOOLS: { label: Bilingual; href: string }[] = [
     },
     href: "/tools/executive-context-switching-calculator/run",
   },
+  {
+    label: {
+      fr: "Matrice de priorisation — dire non",
+      en: "Founder prioritization — saying no",
+    },
+    href: "/tools/founder-prioritization-matrix",
+  },
 ];
 
 export const PRICING_TIERS: {

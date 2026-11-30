@@ -87,6 +87,17 @@ async function loadDynamicIndexablePages(root: string): Promise<SeoPageRecord[]>
       .join("");
     pages.push(buildToolsHubPageRecord(toolListHtml));
 
+    const siblingToolLinksHtml = (currentPath: string, take = 4): string => {
+      const idx = all.findIndex((x) => x.path === currentPath);
+      if (idx === -1) return "";
+      const links: string[] = [];
+      for (let k = 1; k <= take; k++) {
+        const s = all[(idx + k) % all.length]!;
+        links.push(`<a href="${s.path}">${esc(s.title)}</a>`);
+      }
+      return links.join(" · ");
+    };
+
     for (const t of all) {
       pages.push({
         route: t.path,
@@ -109,6 +120,7 @@ async function loadDynamicIndexablePages(root: string): Promise<SeoPageRecord[]>
 ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join("")}
 </section>
 <p><a href="${t.path}/run">Lancer l'outil</a> · <a href="/tools">Tous les outils</a> · <a href="/quiz">Diagnostic AEGIS</a></p>
+<p>Autres outils : ${siblingToolLinksHtml(t.path)}</p>
 </main>`,
       });
     }

@@ -377,9 +377,14 @@ export function getAllTools(): ToolRegistryEntry[] {
   return TOOLS_REGISTRY.map(attachGuide);
 }
 
+/** Next tools in registry order — every intro page links to the following siblings (inbound mesh for SEO). */
 export function getOtherTools(currentId: ToolId, limit = 4): ToolRegistryEntry[] {
-  const pool = TOOLS_REGISTRY.filter((t) => t.id !== currentId);
-  const start = pool.findIndex((t) => t.id > currentId);
-  const rotated = start === -1 ? pool : [...pool.slice(start), ...pool.slice(0, start)];
-  return rotated.slice(0, limit).map(attachGuide);
+  const idx = TOOLS_REGISTRY.findIndex((t) => t.id === currentId);
+  if (idx === -1) return [];
+  const n = TOOLS_REGISTRY.length;
+  const picked: ToolRegistryCore[] = [];
+  for (let k = 1; k <= limit; k++) {
+    picked.push(TOOLS_REGISTRY[(idx + k) % n]!);
+  }
+  return picked.map(attachGuide);
 }

@@ -83,7 +83,7 @@ function buildHomePrerenderBody(): string {
 <section><h2>La solution AEGIS</h2>
 <ul>
 <li>Diagnostic gratuit (30 questions) et lecture de profil possible.</li>
-<li>10 outils décisionnels gratuits sur <a href="/tools">/tools</a>.</li>
+<li>10 outils décisionnels gratuits sur <a href="/tools">/tools</a> (ex. <a href="/tools/founder-prioritization-matrix">matrice de priorisation fondateur</a>, <a href="/tools/ceo-decision-fatigue-index">fatigue décisionnelle</a>).</li>
 <li>LOGOS : miroir d'arbitrage et sparring vocal pour les sujets critiques.</li>
 </ul>
 </section>
@@ -147,6 +147,10 @@ export const TOOL_TO_BLOG: Record<string, { path: string; label: string }> = {
   "executive-coaching-cost-calculator": {
     path: "/blog/coach-ia-dirigeants-sparring-vocal",
     label: "Lire : coach, IA et sparring vocal",
+  },
+  "founder-prioritization-matrix": {
+    path: "/blog/conflit-associes-startup-non-dits",
+    label: "Lire : conflit d'associés et priorités fondateur",
   },
 };
 
