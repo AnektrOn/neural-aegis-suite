@@ -183,11 +183,11 @@ function HomeRoute() {
   const { user, session, loading } = useAuth();
   const resolvedUser = user ?? session?.user ?? null;
 
-  if (!loading && !resolvedUser) {
-    // Native APK/iOS: pre-login /start first, then auth (skip marketing homepage).
-    if (Capacitor.isNativePlatform()) {
+  if (!resolvedUser) {
+    if (!loading && Capacitor.isNativePlatform()) {
       return <Navigate to={getNativeColdStartPath()} replace />;
     }
+  // Public marketing home for guests (and while auth is still resolving — avoid a blank gate).
     return (
       <Suspense fallback={<LandingBootFallback />}>
         <AegisLandingPage audience="individuel" />
@@ -290,12 +290,24 @@ function AuthBootGate({ children }: { children: React.ReactNode }) {
 
   // Failsafe: si l'auth bootstrap reste bloqué, libérer l'UI après 6s.
   useEffect(() => {
+    if (skipBoot) return;
     const t = setTimeout(() => {
       setAppReady(true);
       setForceShow(true);
     }, 6000);
     return () => clearTimeout(t);
-  }, []);
+  }, [skipBoot]);
+
+  if (skipBoot) {
+    return (
+      <>
+        {children}
+        <Suspense fallback={null}>
+          <CookieConsentBanner />
+        </Suspense>
+      </>
+    );
+  }
 
   if (!appReady) {
     return (

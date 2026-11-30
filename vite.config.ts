@@ -20,6 +20,24 @@ export default defineConfig(({ mode }) => {
     outDir: "dist",
     emptyOutDir: true,
     sourcemap: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("three") || id.includes("@react-three")) return "vendor-three";
+          if (id.includes("framer-motion")) return "vendor-motion";
+          if (id.includes("@supabase")) return "vendor-supabase";
+          if (id.includes("@tanstack/react-query")) return "vendor-query";
+          if (id.includes("recharts") || id.includes("d3-")) return "vendor-charts";
+          if (id.includes("@sentry")) return "vendor-sentry";
+          if (id.includes("react-router")) return "vendor-react";
+          if (id.includes("react-dom")) return "vendor-react";
+          if (id.includes("/react/") && !id.includes("react-three") && !id.includes("@react-three")) {
+            return "vendor-react";
+          }
+        },
+      },
+    },
   },
   server: {
     host: "::",

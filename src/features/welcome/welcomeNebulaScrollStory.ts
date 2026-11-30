@@ -1,11 +1,10 @@
 /**
  * Chronologie du mot sur la landing — calée sur les blocs texte de `WelcomeView`.
  *
- * Ch.1 `#welcome-hero`     → AEGIS à droite
- * Ch.2 `#demo-vocale`       → morph LOGOS à gauche
- * Ch.2→3 limite sections    → désintégration
- * Ch.3 `#rupture-vocale`    → suite masquée jusqu’à la réintégration
- * Réint. fin Ch.3 → `#faq`  → AEGIS au centre (avant-dernière section)
+ * Ch.1 `#welcome-hero`        → AEGIS à droite (tenu un peu au-delà du hero)
+ * Transition douce            → morph AEGIS → LOGOS (overlap avant la démo)
+ * Ch.2–fin `#tarifs`          → LOGOS à gauche, aussi longtemps que le chapitre AEGIS
+ * Réint. `#faq`               → dissolve LOGOS puis AEGIS au centre
  */
 
 import {
@@ -75,9 +74,10 @@ function clamp01(v: number): number {
   return Math.min(1, Math.max(0, v));
 }
 
-function smoothstep(t: number): number {
+/** Ken Perlin smootherstep — transitions section plus douces */
+function smootherstep(t: number): number {
   const x = clamp01(t);
-  return x * x * (3 - 2 * x);
+  return x * x * x * (x * (x * 6 - 15) + 10);
 }
 
 function lerp(a: number, b: number, t: number): number {
@@ -113,97 +113,73 @@ export function computeWelcomeNebulaWordState(
     reveal: 1,
   });
 
-  const { hero, demo, rupture, faq } = sections;
-  if (!hero || !demo || !rupture || !faq) return fallback;
+  const { hero, demo, faq } = sections;
+  if (!hero || !demo || !faq) return fallback;
 
   const h = measureWelcomeSection(hero);
   const d = measureWelcomeSection(demo);
-  const r = measureWelcomeSection(rupture);
   const f = measureWelcomeSection(faq);
 
   const focus = welcomeNebulaFocusY(scrollY, vh);
 
-  const hiddenLogos: WelcomeNebulaWordState = pinToCenter(
-    { text: "LOGOS", ...left, reveal: 0 },
-    center,
-    wordScale,
-  );
+  const morphStart = h.bottom - Math.min(vh * 0.14, h.height * 0.12);
+  const morphEnd = d.top + d.height * 0.72;
 
-  // —— Ch.1 : tant que la ligne de lecture est dans le hero (titre + lead). ——
-  if (focus < h.bottom) {
+  if (focus < morphStart) {
     return finalize({ text: "AEGIS", ...right, reveal: 1 });
   }
 
-  // —— Ch.2 : bloc démo vocale (#demo-vocale) — morph puis LOGOS stabilisé. ——
-  const morphZoneEnd = d.top + d.height * 0.42;
-  if (focus < d.bottom) {
-    if (focus <= morphZoneEnd) {
-      const morphT = smoothstep((focus - d.top) / Math.max(1, morphZoneEnd - d.top));
-      if (mobile) {
-        return finalize({
-          text: morphT >= 0.52 ? "LOGOS" : "AEGIS",
-          offsetX: center.offsetX,
-          offsetY: center.offsetY,
-          reveal: 1,
-        });
-      }
+  if (focus < morphEnd) {
+    const morphT = smootherstep((focus - morphStart) / Math.max(1, morphEnd - morphStart));
+    const text = morphT >= 0.48 ? "LOGOS" : "AEGIS";
+    if (mobile) {
       return finalize({
-        text: morphT >= 0.52 ? "LOGOS" : "AEGIS",
-        offsetX: lerp(right.offsetX, left.offsetX, morphT),
-        offsetY: lerp(right.offsetY, left.offsetY, morphT),
+        text,
+        offsetX: center.offsetX,
+        offsetY: center.offsetY,
         reveal: 1,
       });
     }
-    return finalize({ text: "LOGOS", ...left, reveal: 1 });
-  }
-
-  // —— Désintégration : passage contenu démo → rupture (jonction physique des sections). ——
-  const disStart = d.bottom - Math.min(vh * 0.12, d.height * 0.15);
-  const disEnd =
-    r.top +
-    Math.min(r.height * 0.22, vh * 0.28);
-
-  if (focus < disEnd) {
-    if (focus >= disStart) {
-      const disT = smoothstep((focus - disStart) / Math.max(1, disEnd - disStart));
-      return finalize({
-        text: "LOGOS",
-        offsetX: left.offsetX,
-        offsetY: left.offsetY,
-        reveal: 1 - disT,
-      });
-    }
-    return finalize({ text: "LOGOS", ...left, reveal: 1 });
-  }
-
-  // —— Réintégration : fin du ch.3 → entrée dans #faq (avant-dernière section). ——
-  const reintStart = r.bottom - Math.min(vh * 0.45, r.height * 0.35);
-  const reintEnd = f.top + Math.min(f.height * 0.38, vh * 0.42);
-
-  if (focus >= reintStart && focus < reintEnd) {
-    const reintT = smoothstep((focus - reintStart) / Math.max(1, reintEnd - reintStart));
-    if (mobile) {
-      return finalize({
-        text: "AEGIS",
-        offsetX: center.offsetX,
-        offsetY: center.offsetY,
-        reveal: reintT,
-      });
-    }
     return finalize({
-      text: "AEGIS",
-      offsetX: lerp(left.offsetX, center.offsetX, reintT),
-      offsetY: lerp(left.offsetY, center.offsetY, reintT),
-      reveal: reintT,
+      text,
+      offsetX: lerp(right.offsetX, left.offsetX, morphT),
+      offsetY: lerp(right.offsetY, left.offsetY, morphT),
+      reveal: 1,
     });
   }
 
-  if (focus >= reintEnd) {
-    return finalize({ text: "AEGIS", ...center, reveal: 1 });
+  /** LOGOS tenu jusqu’à l’entrée FAQ — équivalent « chapitre long » comme AEGIS + contenu intermédiaire */
+  const logosHoldEnd = f.top + Math.min(f.height * 0.12, vh * 0.08);
+
+  if (focus < logosHoldEnd) {
+    return finalize({ text: "LOGOS", ...left, reveal: 1 });
   }
 
-  // Milieu de page : ch.3 (rupture) après dissolve + sections intermédiaires.
-  return hiddenLogos;
+  const reintStart = logosHoldEnd;
+  const reintEnd =
+    f.top + Math.min(f.height * 0.45, vh * 0.38);
+
+  if (focus < reintEnd) {
+    const reintT = smootherstep((focus - reintStart) / Math.max(1, reintEnd - reintStart));
+    if (mobile) {
+      return finalize({
+        text: reintT >= 0.42 ? "AEGIS" : "LOGOS",
+        offsetX: center.offsetX,
+        offsetY: center.offsetY,
+        reveal: 1,
+      });
+    }
+    const text = reintT >= 0.42 ? "AEGIS" : "LOGOS";
+    const mixT = reintT >= 0.42 ? smootherstep((reintT - 0.42) / 0.58) : 0;
+    return finalize({
+      text,
+      offsetX: lerp(left.offsetX, center.offsetX, mixT),
+      offsetY: lerp(left.offsetY, center.offsetY, mixT),
+      reveal: 1,
+    });
+  }
+
+  return finalize({ text: "AEGIS", ...center, reveal: 1 });
 }
 
 export function queryWelcomeNebulaSections(): {

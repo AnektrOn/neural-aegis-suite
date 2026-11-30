@@ -1,12 +1,17 @@
-import React, { useState } from "react";
+import React, { Suspense, lazy, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown, Languages, Menu, Mic, X } from "lucide-react";
 import { useAegisMotion } from "@/hooks/useAegisMotion";
+import { useWelcomePublicLightBackdrop } from "@/features/welcome/hooks/useWelcomePublicLightBackdrop";
 import { useLanguage } from "@/i18n/LanguageContext";
 import AegisLogo from "@/components/AegisLogo";
-import { WelcomeLandingNebula } from "./WelcomeLandingNebula";
-import { SilentDemoPlayer } from "./SilentDemoPlayer";
+const WelcomeLandingNebula = lazy(() =>
+  import("./WelcomeLandingNebula").then((m) => ({ default: m.WelcomeLandingNebula })),
+);
+const SilentDemoPlayer = lazy(() =>
+  import("./SilentDemoPlayer").then((m) => ({ default: m.SilentDemoPlayer })),
+);
 import {
   PRICING_TIERS,
   QUICK_TOOLS,
@@ -47,6 +52,7 @@ function GoldMark() {
 
 export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
   const { fadeUp } = useAegisMotion();
+  const lightBackdrop = useWelcomePublicLightBackdrop();
   const { locale, setLocale } = useLanguage();
   const isFR = locale !== "en";
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -85,9 +91,12 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
         {isFR ? "Aller au contenu" : "Skip to content"}
       </a>
 
-      <WelcomeLandingNebula />
-      <div className="welcome-hud-bg" aria-hidden />
-      <div className="welcome-landing-content-scrim" aria-hidden />
+      {!lightBackdrop ? (
+        <Suspense fallback={null}>
+          <WelcomeLandingNebula />
+        </Suspense>
+      ) : null}
+      <div className="welcome-hud-bg welcome-hud-bg--landing-public" aria-hidden />
 
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0A0A0B]/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
@@ -348,7 +357,18 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
               </p>
             </div>
             <div className="mx-auto mt-12 max-w-xl">
-              <SilentDemoPlayer locale={isFR ? "fr" : "en"} />
+              <Suspense
+                fallback={
+                  <div
+                    className="flex min-h-[220px] items-center justify-center rounded-2xl border border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.2em] text-[#9CA3AF]"
+                    aria-hidden
+                  >
+                    {isFR ? "Chargement démo…" : "Loading demo…"}
+                  </div>
+                }
+              >
+                <SilentDemoPlayer locale={isFR ? "fr" : "en"} />
+              </Suspense>
             </div>
           </div>
         </section>

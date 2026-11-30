@@ -436,12 +436,11 @@ export function QuantumNebulaHeroV3({
       const wordQuiet = liveReveal <= IDLE_REVEAL_THRESHOLD;
       if (wordQuiet) {
         idleFrameSkip += 1;
-        if (idleFrameSkip % IDLE_FRAME_STRIDE !== 0) {
-          return;
-        }
       } else {
         idleFrameSkip = 0;
       }
+      const runSimulation =
+        !wordQuiet || idleFrameSkip % IDLE_FRAME_STRIDE === 0;
 
       const elapsed = clock.getElapsedTime();
       const currentState = stateRef.current;
@@ -452,55 +451,44 @@ export function QuantumNebulaHeroV3({
 
       bassLevel *= currentState === "mouvement" ? 0.92 : 0.94;
 
-      if (wordQuiet) {
-        if (composer) {
-          composer.render();
-        } else {
-          renderer.render(scene, camera);
-        }
-        renderer.autoClear = false;
-        renderer.clearDepth();
-        renderer.render(pupilOverlayScene, camera);
-        renderer.autoClear = true;
-        return;
+      if (runSimulation) {
+        stepViewportFlow({
+          count,
+          flowMix,
+          figureMix,
+          reflexionMix,
+          elapsedTime: elapsed,
+          bassLevel,
+          tuning: flowTuningRef.current,
+          flowMode,
+          positions,
+          velocities,
+          colors,
+          restColors,
+          pointSizes,
+          buffers,
+          figureTargets,
+          neural,
+          wordMask,
+          passBehindWord,
+          pupilRadius: visual.pupilRadius,
+          smoothVortexDirRef,
+          smoothDirRef,
+          vortexMixRef,
+          colorsDirtyRef,
+          reflexionPulseSpeed: 1.85,
+          reflexionWaveAmplitude: 0.042,
+          reflexionGlowBoost: 0.28,
+          reflexionSizePulse: 0.08,
+          wordOffsetX: wordOffsetLiveX,
+          wordOffsetY: wordOffsetLiveY,
+          wordReveal: liveReveal,
+        });
+
+        particleGeometry.attributes.position.needsUpdate = true;
+        particleGeometry.attributes.a_size.needsUpdate = true;
+        particleGeometry.attributes.color.needsUpdate = true;
       }
-
-      stepViewportFlow({
-        count,
-        flowMix,
-        figureMix,
-        reflexionMix,
-        elapsedTime: elapsed,
-        bassLevel,
-        tuning: flowTuningRef.current,
-        flowMode,
-        positions,
-        velocities,
-        colors,
-        restColors,
-        pointSizes,
-        buffers,
-        figureTargets,
-        neural,
-        wordMask,
-        passBehindWord,
-        pupilRadius: visual.pupilRadius,
-        smoothVortexDirRef,
-        smoothDirRef,
-        vortexMixRef,
-        colorsDirtyRef,
-        reflexionPulseSpeed: 1.85,
-        reflexionWaveAmplitude: 0.042,
-        reflexionGlowBoost: 0.28,
-        reflexionSizePulse: 0.08,
-        wordOffsetX: wordOffsetLiveX,
-        wordOffsetY: wordOffsetLiveY,
-        wordReveal: liveReveal,
-      });
-
-      particleGeometry.attributes.position.needsUpdate = true;
-      particleGeometry.attributes.a_size.needsUpdate = true;
-      particleGeometry.attributes.color.needsUpdate = true;
 
       if (bloomPass) {
         const baseBloom =

@@ -19,8 +19,6 @@ export function WelcomeLandingNebula() {
       word={LANDING_NEBULA_WORD}
       wordDriveRef={wordDriveRef}
       passBehindWord
-      wordOverlayColor="#ffffff"
-      wordBackdropOpacity={0.82}
       className="fixed inset-0 z-0"
     />
   );

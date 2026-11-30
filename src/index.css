@@ -460,61 +460,34 @@ html.light .bg-aegis-gradient {
   );
 }
 
-/* Public landing (`WelcomeView`) — scrim between nebula and copy; word zone stays brighter */
-.welcome-hud--landing .welcome-hud-bg {
-  background:
-    radial-gradient(ellipse 120% 80% at 50% 0%, hsl(var(--primary) / 0.06) 0%, transparent 50%),
-    linear-gradient(
-      180deg,
-      hsl(var(--background) / 0.38) 0%,
-      hsl(var(--background) / 0.22) 38%,
-      hsl(var(--background) / 0.32) 100%
-    );
+/* Public landing — léger voile pour la lisibilité sans écran noir */
+.welcome-hud--landing {
+  background: transparent;
 }
 
-.welcome-hud--landing .welcome-hud-bg::after {
-  background: radial-gradient(
-    ellipse 88% 72% at 62% 48%,
-    transparent 22%,
-    hsl(var(--background) / 0.35) 100%
-  );
-}
-
-.welcome-landing-content-scrim {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  /* Left column copy only — keep right ~42% clear for the scrolling AEGIS/LOGOS word */
+.welcome-hud-bg--landing-public {
   background:
     linear-gradient(
       90deg,
-      rgba(10, 10, 11, 0.9) 0%,
-      rgba(10, 10, 11, 0.74) 26%,
-      rgba(10, 10, 11, 0.38) 40%,
-      rgba(10, 10, 11, 0.1) 50%,
+      rgba(10, 10, 11, 0.55) 0%,
+      rgba(10, 10, 11, 0.28) 42%,
       transparent 58%
     ),
     linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.38) 0%,
-      transparent 20%,
+      rgba(0, 0, 0, 0.25) 0%,
+      transparent 24%,
       transparent 72%,
-      rgba(0, 0, 0, 0.42) 100%
+      rgba(0, 0, 0, 0.3) 100%
     );
 }
 
-@media (max-width: 767px) {
-  .welcome-landing-content-scrim {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(10, 10, 11, 0.78) 0%,
-        rgba(10, 10, 11, 0.52) 38%,
-        rgba(10, 10, 11, 0.28) 62%,
-        rgba(0, 0, 0, 0.45) 100%
-      );
-  }
+.welcome-hud-bg--landing-public::after {
+  background: radial-gradient(
+    ellipse 92% 80% at 58% 48%,
+    transparent 35%,
+    rgba(10, 10, 11, 0.18) 100%
+  );
 }
 
 .welcome-hud-hero-glow {
