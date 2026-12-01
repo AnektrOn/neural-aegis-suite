@@ -145,8 +145,8 @@ export const TOOL_TO_BLOG: Record<string, { path: string; label: string }> = {
     label: "Lire : conflit d'associés et non-dits",
   },
   "executive-coaching-cost-calculator": {
-    path: "/blog/coach-ia-dirigeants-sparring-vocal",
-    label: "Lire : coach, IA et sparring vocal",
+    path: "/blog/cout-coaching-dirigeant-2026-roi",
+    label: "Lire : tarifs coaching dirigeant 2026",
   },
   "founder-prioritization-matrix": {
     path: "/blog/conflit-associes-startup-non-dits",

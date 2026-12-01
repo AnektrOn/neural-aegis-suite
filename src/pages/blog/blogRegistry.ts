@@ -1,6 +1,7 @@
 import type { BlogArticleMeta } from "./types";
 import { renderCoachIaDirigeantsBody } from "./articles/coachIaDirigeants";
 import { renderConflitEntreAssociesBody } from "./articles/conflitEntreAssocies";
+import { renderCoutCoachingDirigeant2026Body } from "./articles/coutCoachingDirigeant2026";
 
 const articles: BlogArticleMeta[] = [
   {
@@ -73,6 +74,41 @@ const articles: BlogArticleMeta[] = [
       },
     },
     renderBody: renderConflitEntreAssociesBody,
+  },
+  {
+    id: "cout-coaching-dirigeant-2026-roi",
+    path: "/blog/cout-coaching-dirigeant-2026-roi",
+    publishedAt: "2026-12-01T08:00:00.000Z",
+    readingMinutes: 10,
+    category: {
+      fr: "Coûts & arbitrage",
+      en: "Costs & arbitration",
+    },
+    kicker: {
+      fr: "Coaching exécutif · ROI",
+      en: "Executive coaching · ROI",
+    },
+    title: {
+      fr: "Combien coûte un coaching de dirigeant en 2026 ? Tarifs réels, ROI et alternatives d'arbitrage",
+      en: "How much does executive coaching cost in 2026? Real rates, ROI and arbitration alternatives",
+    },
+    excerpt: {
+      fr: "Fourchettes 2026, coût horaire effectif, piège Vistage/YPO et comparatif coaching vs exocortex — avec sources et simulateur.",
+      en: "2026 ranges, effective hourly cost, peer-circle trap, coaching vs exocortex — sources and calculator.",
+    },
+    seo: {
+      fr: {
+        title: "Coût coaching dirigeant 2026 : tarifs, ROI et alternatives",
+        description:
+          "Combien coûte un coaching de dirigeant en 2026 ? Forfaits 18–60 k€, Vistage/YPO, asynchronisme et comparatif avec registre d'arbitrage. Calculateur inclus.",
+      },
+      en: {
+        title: "Executive coaching cost 2026: rates, ROI, alternatives",
+        description:
+          "Real 2026 executive coaching costs, peer networks, async gaps, and exocortex comparison. Includes AEGIS calculator.",
+      },
+    },
+    renderBody: renderCoutCoachingDirigeant2026Body,
   },
 ];
 

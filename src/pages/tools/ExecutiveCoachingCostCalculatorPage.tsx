@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { AegisConversionCard } from "@/components/tools/AegisConversionCard";
 import { ToolStepWizard, type ToolWizardStep } from "@/components/tools/ToolStepWizard";
@@ -116,6 +117,14 @@ export default function ExecutiveCoachingCostCalculatorPage() {
             Les dirigeants comparent souvent le tarif horaire affiché (500 € à 1 500 €) sans projeter la
             cadence sur douze mois. Ce calculateur intègre séniorité, fréquence et durée de séance pour
             estimer un run-rate annuel comparable à d&apos;autres investissements de gouvernance.
+          </p>
+          <p>
+            Pour les fourchettes marché, le piège asynchronisme et le tableau comparatif Vistage/YPO, voir
+            le guide{" "}
+            <Link to="/blog/cout-coaching-dirigeant-2026-roi">
+              Combien coûte un coaching de dirigeant en 2026 ?
+            </Link>
+            .
           </p>
         </>
       }

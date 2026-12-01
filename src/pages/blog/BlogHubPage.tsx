@@ -3,7 +3,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { SeoHelmet } from "@/seo/SeoHelmet";
 import { BLOG_HUB_SEO_COPY } from "@/seo/seoPages";
 import { seoCanonical } from "@/seo/site";
-import { toolsKicker, toolsLead, toolsTitle } from "@/components/tools/toolsDesign";
+import { blogKicker, blogLead, blogTitle } from "./blogDesign";
 import { BlogLayout } from "./components/BlogLayout";
 import { BlogPostCard } from "./components/BlogPostCard";
 import { listBlogArticles } from "./blogRegistry";
@@ -43,15 +43,15 @@ export default function BlogHubPage() {
       />
 
       <main className="relative mx-auto max-w-5xl px-4 py-12 pb-20 md:px-6">
-        <div className="flex items-center gap-3 text-primary">
-          <BookOpen className="h-7 w-7" aria-hidden />
-          <p className={toolsKicker}>AEGIS</p>
+        <div className="flex items-center gap-3">
+          <BookOpen className="h-7 w-7 text-[#BC9746]" aria-hidden />
+          <p className={blogKicker}>AEGIS</p>
         </div>
-        <h1 className={`${toolsTitle} mt-4`}>{copy.title}</h1>
-        <p className={`${toolsLead} mt-4 max-w-2xl`}>{copy.lead}</p>
+        <h1 className={`${blogTitle} mt-4`}>{copy.title}</h1>
+        <p className={`${blogLead} mt-4 max-w-2xl`}>{copy.lead}</p>
 
         {posts.length === 0 ? (
-          <p className="mt-12 text-sm text-muted-foreground">
+          <p className="mt-12 text-sm text-[#9CA3AF]">
             {locale === "fr"
               ? "Aucun article pour l'instant."
               : "No articles yet."}

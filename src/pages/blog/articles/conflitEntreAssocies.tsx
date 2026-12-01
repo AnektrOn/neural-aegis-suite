@@ -1,13 +1,10 @@
 import { Link } from "react-router-dom";
-import { toolsProse, toolsSectionHeading } from "@/components/tools/toolsDesign";
+import { blogCallout, blogProse, blogSectionHeading } from "../blogDesign";
 import type { BlogLocale } from "../types";
-
-const callout =
-  "not-prose my-8 rounded-xl border border-[color:var(--aegis-hairline)] bg-white/70 px-5 py-4 text-sm text-[color:var(--aegis-text-secondary)]";
 
 function ConflitAssociesFr() {
   return (
-    <div className={toolsProse}>
+    <div className={blogProse}>
       <blockquote className="border-l-4 border-[color:var(--aegis-bronze)] pl-4 text-[color:var(--aegis-text)] not-italic">
         <p>
           <strong>En bref :</strong> la majorité des startups à fort potentiel ne meurt pas du marché ni du cash — elles
@@ -35,7 +32,7 @@ function ConflitAssociesFr() {
         restait encore de la valeur à préserver.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Synthèse
         </p>
@@ -83,7 +80,7 @@ function ConflitAssociesFr() {
         </li>
       </ul>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Synthèse
         </p>
@@ -124,7 +121,7 @@ function ConflitAssociesFr() {
         l&apos;impression que l&apos;autre fondateur capte trop de mandat.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Synthèse
         </p>
@@ -184,7 +181,7 @@ function ConflitAssociesFr() {
         devienne irrevocable.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Synthèse
         </p>
@@ -214,8 +211,8 @@ function ConflitAssociesFr() {
         laissé se dégrader — pas seulement qui vous en voulez.
       </p>
 
-      <section className="not-prose mt-12 rounded-xl border border-[color:var(--aegis-hairline)] bg-white/70 p-6">
-        <h2 className={toolsSectionHeading}>Questions fréquentes</h2>
+      <section className="not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+        <h2 className={blogSectionHeading}>Questions fréquentes</h2>
         <dl className="mt-6 space-y-6">
           <div>
             <dt className="text-sm font-semibold text-[color:var(--aegis-text)]">
@@ -270,7 +267,7 @@ function ConflitAssociesFr() {
 
 function ConflitAssociesEn() {
   return (
-    <div className={toolsProse}>
+    <div className={blogProse}>
       <blockquote className="border-l-4 border-[color:var(--aegis-bronze)] pl-4 text-[color:var(--aegis-text)] not-italic">
         <p>
           <strong>In short:</strong> Most high-potential startups do not die from market or cash — they die from founder-team
@@ -295,7 +292,7 @@ function ConflitAssociesEn() {
         that could have been arbitrated earlier — while value was still worth preserving.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Takeaway
         </p>
@@ -340,7 +337,7 @@ function ConflitAssociesEn() {
         </li>
       </ul>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Takeaway
         </p>
@@ -378,7 +375,7 @@ function ConflitAssociesEn() {
         blunt bad faith — it is defense against the sense that the other founder is capturing too much mandate.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Takeaway
         </p>
@@ -430,7 +427,7 @@ function ConflitAssociesEn() {
         spot in four minutes and push arbitration into the registry before the email draft becomes irrevocable.
       </p>
 
-      <div className={callout}>
+      <div className={blogCallout}>
         <p className="mb-0 font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]">
           Takeaway
         </p>
@@ -456,8 +453,8 @@ function ConflitAssociesEn() {
         least enter the lawyer conversation knowing which system you let degrade — not only who you resent.
       </p>
 
-      <section className="not-prose mt-12 rounded-xl border border-[color:var(--aegis-hairline)] bg-white/70 p-6">
-        <h2 className={toolsSectionHeading}>Frequently asked questions</h2>
+      <section className="not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+        <h2 className={blogSectionHeading}>Frequently asked questions</h2>
         <dl className="mt-6 space-y-6">
           <div>
             <dt className="text-sm font-semibold text-[color:var(--aegis-text)]">

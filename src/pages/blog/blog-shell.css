@@ -1,0 +1,89 @@
+/* Blog routes — landing HUD; imported from BlogLayout */
+
+.blog-article-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(188, 151, 70, 0.55), transparent);
+  pointer-events: none;
+}
+
+.blog-article-hero::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  right: -20%;
+  width: min(320px, 50vw);
+  height: min(320px, 50vw);
+  background: radial-gradient(circle, rgba(188, 151, 70, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.blog-article-body::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0 auto 2.5rem;
+  background: linear-gradient(90deg, transparent, rgba(188, 151, 70, 0.5), transparent);
+}
+
+.blog-prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.blog-prose > blockquote:first-child {
+  margin-top: 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: rgba(188, 151, 70, 0.06);
+}
+
+.blog-prose blockquote {
+  border-left-color: #bc9746;
+  color: #e5e7eb;
+  font-style: normal;
+}
+
+.blog-prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  scroll-margin-top: 6rem;
+  letter-spacing: -0.01em;
+}
+
+.blog-prose h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.25rem;
+  color: #f3f4f6;
+}
+
+.blog-prose p {
+  margin-top: 0;
+  margin-bottom: 1.15rem;
+}
+
+.blog-prose ul,
+.blog-prose ol {
+  margin-bottom: 1.25rem;
+}
+
+.blog-prose li {
+  margin-top: 0.35rem;
+}
+
+.blog-prose table thead th {
+  color: #f3f4f6;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.blog-prose table tbody td {
+  border-color: rgba(255, 255, 255, 0.08);
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+}

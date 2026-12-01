@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
-import { toolsProse, toolsSectionHeading } from "@/components/tools/toolsDesign";
+import {
+  blogProse,
+  blogSectionHeading,
+  blogTableWrap,
+} from "../blogDesign";
 import type { BlogLocale } from "../types";
 
-const tableWrap =
-  "not-prose my-8 overflow-x-auto rounded-xl border border-[color:var(--aegis-hairline)]";
+const tableWrap = blogTableWrap;
 
 function CoachIaDirigeantsFr() {
   return (
-    <div className={toolsProse}>
+    <div className={blogProse}>
       <blockquote className="border-l-4 border-[color:var(--aegis-bronze)] pl-4 text-[color:var(--aegis-text)] not-italic">
         <p>
           <strong>TL;DR :</strong> un coach IA pour dirigeants utile n&apos;est ni un consultant à 500&nbsp;€/h
@@ -262,8 +265,8 @@ function CoachIaDirigeantsFr() {
         mesurer avant d&apos;acheter un accompagnement.
       </p>
 
-      <section className="not-prose mt-12 rounded-xl border border-[color:var(--aegis-hairline)] bg-white/70 p-6">
-        <h2 className={toolsSectionHeading}>Questions fréquentes</h2>
+      <section className="not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+        <h2 className={blogSectionHeading}>Questions fréquentes</h2>
         <dl className="mt-6 space-y-6">
           <div>
             <dt className="text-sm font-semibold text-[color:var(--aegis-text)]">
@@ -326,7 +329,7 @@ function CoachIaDirigeantsFr() {
 
 function CoachIaDirigeantsEn() {
   return (
-    <div className={toolsProse}>
+    <div className={blogProse}>
       <blockquote className="border-l-4 border-[color:var(--aegis-bronze)] pl-4 text-[color:var(--aegis-text)] not-italic">
         <p>
           <strong>TL;DR:</strong> A useful AI coach for executives is neither a €500/h consultant who shows up too late,
@@ -397,8 +400,8 @@ function CoachIaDirigeantsEn() {
         <Link to="/tools">executive tools vault</Link>.
       </p>
 
-      <section className="not-prose mt-12 rounded-xl border border-[color:var(--aegis-hairline)] bg-white/70 p-6">
-        <h2 className={toolsSectionHeading}>Frequently asked questions</h2>
+      <section className="not-prose mt-12 rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
+        <h2 className={blogSectionHeading}>Frequently asked questions</h2>
         <dl className="mt-6 space-y-6">
           <div>
             <dt className="text-sm font-semibold text-[color:var(--aegis-text)]">
