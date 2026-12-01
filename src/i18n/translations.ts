@@ -1205,6 +1205,106 @@ export const translations = {
     fr: "Une part de votre profil décide à votre place quand vous décidez seul. Le questionnaire la situe. La Lecture la nomme.",
     en: "A part of your profile decides for you when you decide alone. The questionnaire locates it. The Reading names it.",
   },
+  "visitor.postQuizOffers.sectionTitle": {
+    fr: "Choisissez votre prochain pas",
+    en: "Choose your next step",
+  },
+  "visitor.postQuizOffers.sectionSubtitle": {
+    fr: "Votre profil est posé : trois chemins pour passer du diagnostic à l'action.",
+    en: "Your profile is mapped: three paths from diagnosis to action.",
+  },
+  "visitor.postQuizOffers.createAccountLink": {
+    fr: "Créer un compte membre gratuit pour sauvegarder mon profil",
+    en: "Create a free member account to save my profile",
+  },
+  "visitor.postQuizOffers.lecture.kicker": { fr: "One-shot", en: "One-shot" },
+  "visitor.postQuizOffers.lecture.title": {
+    fr: "Grande Lecture d'audit LOGOS",
+    en: "LOGOS audit reading",
+  },
+  "visitor.postQuizOffers.lecture.price": {
+    fr: "149 € HT — paiement unique",
+    en: "€149 excl. tax — one-time",
+  },
+  "visitor.postQuizOffers.lecture.b1": {
+    fr: "LOGOS vous appelle en direct — pas un chat.",
+    en: "LOGOS calls you live — not a chat bot.",
+  },
+  "visitor.postQuizOffers.lecture.b2": {
+    fr: "Appel vocal de 45 min pour débriefer vos 32 pôles.",
+    en: "45-minute voice call to debrief your 32 poles.",
+  },
+  "visitor.postQuizOffers.lecture.b3": {
+    fr: "Arbitrage de votre crise actuelle à voix haute.",
+    en: "Voice-first arbitration on your current crisis.",
+  },
+  "visitor.postQuizOffers.lecture.b4": {
+    fr: "100 % déductible si bascule vers Fondateurs ensuite.",
+    en: "Fully creditable toward Founders if you upgrade later.",
+  },
+  "visitor.postQuizOffers.lecture.cta": {
+    fr: "Réserver l'audit — 149 €",
+    en: "Book the audit — €149",
+  },
+  "visitor.postQuizOffers.solo.kicker": { fr: "Autonomie", en: "Autonomy" },
+  "visitor.postQuizOffers.solo.title": { fr: "AEGIS Solo", en: "AEGIS Solo" },
+  "visitor.postQuizOffers.solo.price": {
+    fr: "35 € HT / mois",
+    en: "€35 excl. tax / month",
+  },
+  "visitor.postQuizOffers.solo.b1": {
+    fr: "Suite cognitive complète pour dirigeant solo.",
+    en: "Full cognitive suite for solo leaders.",
+  },
+  "visitor.postQuizOffers.solo.b2": {
+    fr: "Journal décisionnel, registre d'arbitrages et People Board.",
+    en: "Decision journal, arbitration registry, and People Board.",
+  },
+  "visitor.postQuizOffers.solo.b3": {
+    fr: "10 outils dirigeants et scoring quotidien.",
+    en: "10 executive tools and daily scoring.",
+  },
+  "visitor.postQuizOffers.solo.b4": {
+    fr: "Cartographie d'archétypes et Deep Dive intégrés.",
+    en: "Archetype cartography and integrated Deep Dive.",
+  },
+  "visitor.postQuizOffers.solo.cta": {
+    fr: "Activer AEGIS Solo",
+    en: "Activate AEGIS Solo",
+  },
+  "visitor.postQuizOffers.soloLogos.kicker": { fr: "Complet", en: "Complete" },
+  "visitor.postQuizOffers.soloLogos.recommended": {
+    fr: "Recommandé",
+    en: "Recommended",
+  },
+  "visitor.postQuizOffers.soloLogos.title": {
+    fr: "AEGIS + LOGOS",
+    en: "AEGIS + LOGOS",
+  },
+  "visitor.postQuizOffers.soloLogos.price": {
+    fr: "130 € HT / mois",
+    en: "€130 excl. tax / month",
+  },
+  "visitor.postQuizOffers.soloLogos.b1": {
+    fr: "Tout AEGIS Solo, sans compromis.",
+    en: "Everything in AEGIS Solo, no trade-offs.",
+  },
+  "visitor.postQuizOffers.soloLogos.b2": {
+    fr: "Exocortex vocal LOGOS disponible en continu.",
+    en: "LOGOS voice exocortex on demand, anytime.",
+  },
+  "visitor.postQuizOffers.soloLogos.b3": {
+    fr: "Confrontez chaque arbitrage critique à voix haute.",
+    en: "Stress-test every critical call out loud.",
+  },
+  "visitor.postQuizOffers.soloLogos.b4": {
+    fr: "Option la plus complète pour décider sous pression.",
+    en: "The fullest path for high-pressure decisions.",
+  },
+  "visitor.postQuizOffers.soloLogos.cta": {
+    fr: "Activer AEGIS + LOGOS",
+    en: "Activate AEGIS + LOGOS",
+  },
   "visitor.report.lectureTitle": { fr: "Aller plus loin : la Lecture", en: "Go further: the Reading" },
   "visitor.report.lectureBody": {
     fr: "Une personne lit votre dossier complet, vous écrit un rapport et vous en parle trente minutes en visio. 149 € HT, remboursée sous 30 jours sur simple e-mail.",

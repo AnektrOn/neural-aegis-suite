@@ -421,7 +421,10 @@ export default function Pricing() {
           </LandingCard>
 
           {SHOW_LECTURE_PLAN ? (
-            <LandingCard className="order-first flex flex-col space-y-5 md:order-none md:scale-[1.02] ring-1 ring-[color:var(--aegis-bronze)]/35">
+            <LandingCard
+              id="lecture"
+              className="order-first flex flex-col space-y-5 md:order-none md:scale-[1.02] ring-1 ring-[color:var(--aegis-bronze)]/35 scroll-mt-24"
+            >
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
                   <Sparkles className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
@@ -444,7 +447,7 @@ export default function Pricing() {
             </LandingCard>
           ) : null}
 
-          <LandingCard className="flex flex-col space-y-5">
+          <LandingCard id="solo" className="flex flex-col space-y-5 scroll-mt-24">
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
@@ -481,7 +484,10 @@ export default function Pricing() {
             </button>
           </LandingCard>
 
-          <LandingCard className="flex flex-col space-y-5 ring-1 ring-[color:var(--aegis-bronze)]/35">
+          <LandingCard
+            id="solo-logos"
+            className="flex flex-col space-y-5 ring-1 ring-[color:var(--aegis-bronze)]/35 scroll-mt-24"
+          >
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>

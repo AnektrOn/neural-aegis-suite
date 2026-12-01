@@ -19,7 +19,7 @@ import { DeepDiveUserCards } from "../components/DeepDiveUserCards";
 import { useDeepDiveProfile } from "../hooks/useDeepDiveProfile";
 import { buildUserReport } from "../domain/sampleProfile";
 import { exportDeepDiveVisualPdf, exportDeepDivePng } from "../services/exportDeepDiveScreenshot";
-import { LIEN_PAIEMENT_LECTURE } from "@/pages/aegis-landing/landingCtaHrefs";
+import VisitorPostQuizOffers from "@/components/visitor/VisitorPostQuizOffers";
 
 export default function VisitorDeepDiveReport() {
   const { user } = useAuth();
@@ -235,31 +235,9 @@ export default function VisitorDeepDiveReport() {
       </div>
 
       {!loading && !error && profile ? (
-        <Card
-          data-export-hide
-          className="p-6 sm:p-8 space-y-4 backdrop-blur-3xl bg-white/[0.04] border border-primary/25"
-        >
-          <h2 className="font-display text-xl tracking-[0.12em] uppercase text-text-primary">
-            {t("visitor.report.lectureTitle")}
-          </h2>
-          <p className="text-sm text-text-secondary leading-relaxed">{t("visitor.report.lectureBody")}</p>
-          <Button className="w-full min-h-[44px]" asChild>
-            <a href={LIEN_PAIEMENT_LECTURE}>{t("visitor.report.lectureCta")}</a>
-          </Button>
-          <Button variant="outline" className="w-full min-h-[44px]" asChild>
-            <Link to="/auth?upgrade=1&redirect=%2Fvisitor%2Freport">
-              {t("visitor.report.createAccount")}
-            </Link>
-          </Button>
-          <p className="text-center pt-1">
-            <Link
-              to="/deep-dive"
-              className="text-[11px] text-text-tertiary underline-offset-4 hover:text-text-secondary hover:underline"
-            >
-              {t("visitor.report.deepDiveLink")}
-            </Link>
-          </p>
-        </Card>
+        <div data-export-hide className="p-0 sm:p-1">
+          <VisitorPostQuizOffers surface="report" showDeepDiveLink />
+        </div>
       ) : null}
 
       <div

@@ -12,6 +12,7 @@ import {
   type SeoPageRecord,
 } from "../src/seo/seoPages";
 import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
+import { SEO_OG_IMAGE } from "../src/seo/site";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -32,7 +33,9 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(page.ogTitle)}$2`)
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(page.description)}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(page.ogTitle)}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(page.description)}$2`);
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(page.description)}$2`)
+    .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${esc(page.ogImage)}$2`)
+    .replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${esc(page.ogImage)}$2`);
 
   if (robots) {
     out = out.replace("</head>", `${robots}\n  </head>`);
@@ -108,7 +111,7 @@ async function loadDynamicIndexablePages(root: string): Promise<SeoPageRecord[]>
         h1: t.title,
         canonical: `https://aegis.humancatalystbeacon.com${t.path}`,
         ogLocale: "fr_FR",
-        ogImage: "https://aegis.humancatalystbeacon.com/aegis-landing/hero-scene-1440.jpg",
+        ogImage: SEO_OG_IMAGE,
         faq: t.faq.map((f) => ({ question: f.question, answer: f.answer })),
         prerenderBody: `<main>
 <h1>${esc(t.title)}</h1>
@@ -144,7 +147,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
         h1: BLOG_HUB_SEO_COPY.h1,
         canonical: "https://aegis.humancatalystbeacon.com/blog",
         ogLocale: "fr_FR",
-        ogImage: "https://aegis.humancatalystbeacon.com/aegis-landing/hero-scene-1440.jpg",
+        ogImage: SEO_OG_IMAGE,
         prerenderBody: `<main><h1>Blog AEGIS</h1><ul>${articles
           .map((a) => `<li><a href="${a.path}">${esc(a.title.fr)}</a> — ${esc(a.excerpt.fr)}</li>`)
           .join("")}</ul></main>`,
@@ -159,7 +162,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           h1: a.title.fr,
           canonical: `https://aegis.humancatalystbeacon.com${a.path}`,
           ogLocale: "fr_FR",
-          ogImage: "https://aegis.humancatalystbeacon.com/aegis-landing/hero-scene-1440.jpg",
+          ogImage: SEO_OG_IMAGE,
           lastmod: a.publishedAt?.slice(0, 10),
           prerenderBody: `<article><h1>${esc(a.title.fr)}</h1><p>${esc(a.excerpt.fr)}</p>${renderToStaticMarkup(
             createElement(StaticRouter, { location: a.path }, a.renderBody("fr") as ReactNode),

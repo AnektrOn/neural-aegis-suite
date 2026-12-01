@@ -1,16 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  Sparkles,
-  CreditCard,
-  ArrowRight,
-  CheckCircle2,
-  Circle,
-} from "lucide-react";
+import { Sparkles, ArrowRight, CheckCircle2, Circle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { useToast } from "@/hooks/use-toast";
 import { NeuralCard } from "@/components/ui/neural-card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -19,13 +12,12 @@ import {
   getLatestSubmittedSessionForUser,
   archetypeMeta,
 } from "@/features/archetype-assessment/services/assessmentService";
-import { VISITOR_PAYMENT_CTA_URL } from "@/lib/authVisitor";
+import VisitorPostQuizOffers from "@/components/visitor/VisitorPostQuizOffers";
 import type { ArchetypeKey } from "@/features/archetype-assessment/domain/types";
 
 export default function VisitorDashboard() {
   const { user } = useAuth();
   const { t, locale } = useLanguage();
-  const { toast } = useToast();
   const navigate = useNavigate();
   const isFR = locale === "fr";
 
@@ -68,17 +60,6 @@ export default function VisitorDashboard() {
     };
   }, [user?.id]);
 
-  const handlePayment = () => {
-    if (VISITOR_PAYMENT_CTA_URL) {
-      window.open(VISITOR_PAYMENT_CTA_URL, "_blank", "noopener,noreferrer");
-      return;
-    }
-    toast({
-      title: t("visitor.payment.soonTitle"),
-      description: t("visitor.payment.soonDesc"),
-    });
-  };
-
   const archetypeName = topArchetype
     ? isFR
       ? archetypeMeta(topArchetype).name_fr
@@ -86,7 +67,7 @@ export default function VisitorDashboard() {
     : null;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-10 space-y-8">
+    <div className="max-w-5xl mx-auto px-4 py-10 space-y-8">
       <header className="space-y-2 text-center sm:text-left">
         <Badge variant="outline" className="border-primary/30 text-primary uppercase tracking-widest text-[10px]">
           {t("visitor.dashboard.badge")}
@@ -142,14 +123,7 @@ export default function VisitorDashboard() {
         </Button>
       </NeuralCard>
 
-      <NeuralCard className="p-5 space-y-3">
-        <CreditCard className="w-5 h-5 text-primary" />
-        <h3 className="font-serif">{t("visitor.payment.title")}</h3>
-        <p className="text-xs text-muted-foreground">{t("visitor.payment.desc")}</p>
-        <Button variant="outline" className="w-full" onClick={handlePayment}>
-          {t("visitor.payment.cta")}
-        </Button>
-      </NeuralCard>
+      <VisitorPostQuizOffers surface="dashboard" />
     </div>
   );
 }

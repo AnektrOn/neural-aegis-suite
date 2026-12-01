@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import type { SeoFaqItem } from "./seoPages";
-import { SEO_OG_IMAGE } from "./site";
+import { SEO_OG_IMAGE, SEO_OG_IMAGE_HEIGHT, SEO_OG_IMAGE_WIDTH } from "./site";
 import {
   faqPageJsonLd,
   organizationJsonLd,
@@ -73,6 +73,8 @@ export function SeoHelmet({
       <meta property="og:title" content={ogT} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
+      <meta property="og:image:width" content={String(SEO_OG_IMAGE_WIDTH)} />
+      <meta property="og:image:height" content={String(SEO_OG_IMAGE_HEIGHT)} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={ogT} />
       <meta name="twitter:description" content={description} />
