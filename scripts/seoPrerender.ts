@@ -12,9 +12,48 @@ import {
   type SeoPageRecord,
 } from "../src/seo/seoPages";
 import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
-import { SEO_OG_IMAGE } from "../src/seo/site";
+import { SEO_OG_IMAGE, SEO_SITE_URL } from "../src/seo/site";
+import {
+  organizationJsonLd,
+  webSiteJsonLd,
+  webPageJsonLd,
+  softwareApplicationJsonLd,
+  faqPageJsonLd,
+  blogPostingJsonLd,
+} from "../src/seo/schemas";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function buildStructuredDataScripts(page: SeoPageRecord, isHome: boolean): string {
+  const scripts: string[] = [];
+  
+  if (isHome) {
+    // Home gets Organization, WebSite, WebPage, and SoftwareApplication
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(organizationJsonLd())}</script>`);
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(webSiteJsonLd())}</script>`);
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(webPageJsonLd({ name: page.title, description: page.description, url: page.canonical }))}</script>`);
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(softwareApplicationJsonLd())}</script>`);
+  } else if (page.blogPosting) {
+    // Blog articles get BlogPosting
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(blogPostingJsonLd({
+      headline: page.blogPosting.headline,
+      description: page.description,
+      datePublished: page.blogPosting.datePublished,
+      url: page.canonical,
+      inLanguage: page.blogPosting.inLanguage,
+    }))}</script>`);
+  } else {
+    // Other pages get WebPage
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(webPageJsonLd({ name: page.h1, description: page.description, url: page.canonical }))}</script>`);
+  }
+  
+  // Add FAQPage if page has FAQ items
+  if (page.faq && page.faq.length > 0) {
+    scripts.push(`<script type="application/ld+json">${JSON.stringify(faqPageJsonLd(page.faq))}</script>`);
+  }
+  
+  return scripts.join("\n    ");
+}
 
 export function renderSeoHtml(template: string, page: SeoPageRecord): string {
   const robotsDirective =
@@ -22,6 +61,8 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
       ? page.robots ?? "noindex, nofollow"
       : null;
   const robots = robotsDirective ? `\n    <meta name="robots" content="${robotsDirective}" />` : "";
+  const isHome = page.route === "/";
+  
   let out = template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(page.title)}</title>`)
     .replace(
@@ -43,11 +84,15 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
     out = out.replace(/\s*<meta name="robots" content="noindex[^"]*" \/>\s*/g, "\n");
   }
 
-  // Remove legacy SoftwareApplication block from template when prerendering
+  // Remove all existing JSON-LD scripts from template (they'll be replaced with prerendered ones)
   out = out.replace(
-    /<script type="application\/ld\+json">\s*\{[^]*?"@type":"SoftwareApplication"[^]*?\}\s*<\/script>\s*/g,
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g,
     "",
   );
+  
+  // Add structured data scripts before </head>
+  const structuredData = buildStructuredDataScripts(page, isHome);
+  out = out.replace("</head>", `    ${structuredData}\n  </head>`);
 
   return out.replace(
     /<div id="root"><\/div>/,
@@ -164,6 +209,13 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           ogLocale: "fr_FR",
           ogImage: SEO_OG_IMAGE,
           lastmod: a.publishedAt?.slice(0, 10),
+          blogPosting: a.publishedAt
+            ? {
+                headline: a.title.fr,
+                datePublished: a.publishedAt,
+                inLanguage: "fr",
+              }
+            : undefined,
           prerenderBody: `<article><h1>${esc(a.title.fr)}</h1><p>${esc(a.excerpt.fr)}</p>${renderToStaticMarkup(
             createElement(StaticRouter, { location: a.path }, a.renderBody("fr") as ReactNode),
           )}</article>`,
@@ -180,10 +232,14 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
 
 export function buildSitemap(pages: SeoPageRecord[]): string {
   const indexable = pages.filter((p) => p.indexable);
+  const today = new Date().toISOString().slice(0, 10);
   const urls = indexable
     .map(
-      (p) =>
-        `  <url><loc>${p.canonical}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`,
+      (p) => {
+        // Use explicit lastmod if present, otherwise use today's date for static pages
+        const lastmod = p.lastmod || (p.route === "/" || p.route === "/pricing" || p.route === "/entreprise" || p.route === "/tools" || p.route === "/blog" ? today : "");
+        return `  <url><loc>${p.canonical}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+      },
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

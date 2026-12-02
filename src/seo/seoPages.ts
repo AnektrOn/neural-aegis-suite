@@ -25,6 +25,12 @@ export type SeoPageRecord = {
   prerenderBody: string;
   faq?: SeoFaqItem[];
   lastmod?: string;
+  /** Blog article metadata for BlogPosting structured data */
+  blogPosting?: {
+    headline: string;
+    datePublished: string;
+    inLanguage: string;
+  };
 };
 
 export const HOME_SEO_COPY = {
@@ -169,7 +175,50 @@ function buildEntreprisePrerenderBody(): string {
   return `<main>
 <h1>${ENTREPRISE_SEO_COPY.h1}</h1>
 <p>${ENTREPRISE_SEO_COPY.heroSubtitle}</p>
-<p><a href="/auth?signup=1">Demander un accès</a> · <a href="/">Offre individuelle</a> · <a href="/tools">Outils gratuits</a></p>
+
+<section>
+<h2>Le problème</h2>
+<p>Votre comité prend des décisions chaque semaine. Les arbitrages se multiplient, les signaux faibles se perdent, 
+les non-dits s'accumulent. Les minutes capturent les conclusions, rarement les motifs, les écarts ou les angles morts.</p>
+<p>Au prochain board, vous découvrez que l'organisation a dérivé — mais personne n'avait détecté le moment où 
+la trajectoire s'est écartée de celle que vous aviez choisie.</p>
+</section>
+
+<section>
+<h2>La solution AEGIS Entreprise</h2>
+<p>AEGIS lit chaque semaine ce que l'organisation fait réellement :</p>
+<ul>
+<li>Registre partagé des décisions critiques du comité</li>
+<li>Cartographie des motifs récurrents et des écarts de trajectoire</li>
+<li>Détection des angles morts avant qu'ils deviennent des crises</li>
+<li>Synthèses hebdomadaires pour le comité de direction</li>
+<li>Vision unifiée pour 5 à 20 membres du COMEX</li>
+</ul>
+</section>
+
+<section>
+<h2>Pour qui</h2>
+<p>Comités de direction, comités exécutifs (COMEX), équipes de pilotage stratégique et boards de startups 
+en croissance rapide. Idéal pour les organisations où les décisions critiques sont prises collectivement 
+mais où la lisibilité des arbitrages et la détection des dérives restent difficiles.</p>
+</section>
+
+<section>
+<h2>Tarifs Entreprise</h2>
+<p>Déploiement : 5 000 € HT (installation, formation, intégration).</p>
+<p>Abonnement : à partir de 20 € HT par utilisateur et par mois (plateforme seule).</p>
+<p>Option LOGOS vocal : 80 € HT par utilisateur et par mois (sparring vocal 24/7 pour chaque membre du comité).</p>
+<p>Engagement minimum : 5 utilisateurs. Facturation annuelle recommandée.</p>
+</section>
+
+<section>
+<h2>Demander une démonstration</h2>
+<p>Contactez-nous pour découvrir comment AEGIS peut rendre visible ce que votre comité décide réellement, 
+avant que le board ne découvre les écarts.</p>
+<p><a href="mailto:contact@protocolenomos.com">contact@protocolenomos.com</a></p>
+</section>
+
+<p><a href="/">Offre individuelle</a> · <a href="/pricing">Tarifs</a> · <a href="/tools">Outils gratuits</a></p>
 </main>`;
 }
 
@@ -179,8 +228,71 @@ export const PRICING_SEO = {
   description:
     "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 130 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
   h1: "Forfaits AEGIS",
-  body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a></p></main>`,
 } as const;
+
+function buildPricingPrerenderBody(): string {
+  return `<main>
+<h1>Forfaits AEGIS</h1>
+<p>Choisissez votre accès à la suite décisionnelle AEGIS. Tarifs HT, TVA calculée au paiement selon votre pays (Stripe Tax).</p>
+
+<section>
+<h2>Initiation — Gratuit</h2>
+<p>Accès découverte : questionnaire de 30 questions et profil parmi 16 archétypes.</p>
+<p><a href="/quiz">Faire le questionnaire</a></p>
+</section>
+
+<section>
+<h2>AEGIS Solo — 35 € HT / mois</h2>
+<p>Plateforme décisionnelle complète pour dirigeants et fondateurs :</p>
+<ul>
+<li>Bilan d'onboarding archétypal inclus</li>
+<li>Dashboard de pilotage</li>
+<li>People Board 3D</li>
+<li>Registre des décisions</li>
+<li>12 toolbox items par semaine</li>
+<li>12 cartes Pulse actives</li>
+<li>50 interactions RAG / semaine (minimum)</li>
+</ul>
+</section>
+
+<section>
+<h2>AEGIS + LOGOS Solo — 130 € HT / mois</h2>
+<p>Plateforme complète + sparring vocal 24/7 :</p>
+<ul>
+<li>Tout AEGIS Solo</li>
+<li>Agent vocal IA LOGOS intégré</li>
+<li>Débriefing oral et préparation vocale</li>
+<li>Connexion Vault et historique décisionnel</li>
+<li>24 toolbox items par semaine (×2 Solo)</li>
+<li>24 cartes Pulse actives (×2 Solo)</li>
+<li>50 interactions RAG / semaine (minimum)</li>
+</ul>
+</section>
+
+<section>
+<h2>Membres Fondateurs — 350 € HT (paiement unique)</h2>
+<p>Accès à vie à AEGIS Solo — 20 places disponibles :</p>
+<ul>
+<li>Accès à vie à AEGIS Solo</li>
+<li>Rapport d'onboarding inclus</li>
+<li>Mises à jour majeures incluses</li>
+<li>Équivalent ~10 mois d'abonnement</li>
+<li>12 toolbox items par semaine</li>
+<li>12 cartes Pulse actives</li>
+<li>50 interactions RAG / semaine (minimum)</li>
+</ul>
+<p>Garantie sérénité 30 jours. LOGOS en option (abonnement séparé).</p>
+</section>
+
+<section>
+<h2>Entreprise — COMEX & comités de pilotage</h2>
+<p>5 000 € HT déploiement · dès 20 € HT / utilisateur / mois (80 € avec LOGOS vocal).</p>
+<p><a href="mailto:contact@protocolenomos.com">Demander un accès entreprise</a></p>
+</section>
+
+<p><a href="/">Retour à l'accueil</a> · <a href="/tools">Outils gratuits</a></p>
+</main>`;
+}
 
 export const BLOG_HUB_SEO_COPY = {
   title: "Blog AEGIS — Décision et leadership",
@@ -295,7 +407,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       canonical: seoCanonical(PRICING_SEO.route),
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
-      prerenderBody: PRICING_SEO.body,
+      prerenderBody: buildPricingPrerenderBody(),
     },
   ];
 }

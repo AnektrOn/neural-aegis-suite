@@ -1,3 +1,16 @@
-# HTTP 404 for prerendered retired URLs (Netlify / Cloudflare Pages / many static hosts).
-# If your host only serves SPA index.html with 200 for all paths, rely on prerender + React 404 (noindex, follow) instead.
-/diagnostic-decisionnel  /diagnostic-decisionnel/index.html  404
+# Netlify redirects for AEGIS
+
+# Redirect legacy prism URLs
+/prism/entreprise /entreprise 301
+/prism /  301
+
+# Redirect appsumo to redeem
+/appsumo /redeem 301
+
+# Redirect newsletter paths to home
+/newsletter/* / 301
+
+# Catch-all for SPA routing - but this returns 200 for unknown routes
+# To get proper 404s, the hosting must be configured to return 404 status
+# for paths not in the sitemap or not matching known patterns
+/* /index.html 200

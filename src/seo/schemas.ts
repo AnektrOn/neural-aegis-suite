@@ -4,7 +4,8 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AEGIS",
+    name: "AEGIS by Nomos Protocole",
+    alternateName: "AEGIS",
     url: SEO_SITE_URL,
     logo: `${SEO_SITE_URL}/favicon.png`,
     description:
@@ -16,10 +17,11 @@ export function webSiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "AEGIS",
+    name: "AEGIS by Nomos Protocole",
+    alternateName: "AEGIS",
     url: SEO_SITE_URL,
     inLanguage: ["fr", "en"],
-    publisher: { "@type": "Organization", name: "AEGIS", url: SEO_SITE_URL },
+    publisher: { "@type": "Organization", name: "AEGIS by Nomos Protocole", url: SEO_SITE_URL },
   };
 }
 
@@ -35,7 +37,7 @@ export function webPageJsonLd(params: {
     description: params.description,
     url: params.url,
     inLanguage: "fr",
-    isPartOf: { "@type": "WebSite", url: SEO_SITE_URL, name: "AEGIS" },
+    isPartOf: { "@type": "WebSite", url: SEO_SITE_URL, name: "AEGIS by Nomos Protocole" },
     primaryImageOfPage: SEO_OG_IMAGE,
   };
 }
@@ -57,7 +59,8 @@ export function softwareApplicationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "AEGIS",
+    name: "AEGIS by Nomos Protocole",
+    alternateName: "AEGIS",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     url: SEO_SITE_URL,
@@ -114,8 +117,28 @@ export function softwareApplicationJsonLd() {
     ],
     provider: {
       "@type": "Organization",
-      name: "Protocole Nomos",
+      name: "AEGIS by Nomos Protocole",
       url: SEO_SITE_URL,
     },
+  };
+}
+
+export function blogPostingJsonLd(params: {
+  headline: string;
+  description: string;
+  datePublished: string;
+  url: string;
+  inLanguage: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: params.headline,
+    description: params.description,
+    datePublished: params.datePublished,
+    author: { "@type": "Organization", name: "AEGIS by Nomos Protocole" },
+    publisher: { "@type": "Organization", name: "AEGIS by Nomos Protocole", url: SEO_SITE_URL },
+    mainEntityOfPage: params.url,
+    inLanguage: params.inLanguage,
   };
 }
