@@ -4,7 +4,7 @@ export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AEGIS",
+    name: "The Human Catalyst",
     url: SEO_SITE_URL,
     logo: `${SEO_SITE_URL}/favicon.png`,
     description:
@@ -19,7 +19,7 @@ export function webSiteJsonLd() {
     name: "AEGIS",
     url: SEO_SITE_URL,
     inLanguage: ["fr", "en"],
-    publisher: { "@type": "Organization", name: "AEGIS", url: SEO_SITE_URL },
+    publisher: { "@type": "Organization", name: "The Human Catalyst", url: SEO_SITE_URL },
   };
 }
 
@@ -114,7 +114,7 @@ export function softwareApplicationJsonLd() {
     ],
     provider: {
       "@type": "Organization",
-      name: "Protocole Nomos",
+      name: "The Human Catalyst",
       url: SEO_SITE_URL,
     },
   };

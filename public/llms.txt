@@ -1,21 +1,41 @@
-# AEGIS (Neural Aegis)
+# The Human Catalyst
 
-> Suite cognitive et décisionnelle pour dirigeants, fondateurs et équipes de direction.
-> Questionnaire public gratuit (30 questions), dix outils décisionnels gratuits sans compte,
-> fonctionnalité produit LOGOS (miroir d'arbitrage vocal), option Lecture Neural (lecture humaine du profil).
+**The Human Catalyst** est l'organisation qui conçoit et publie **AEGIS**, une suite cognitive et décisionnelle pour dirigeants, fondateurs et équipes de direction.
 
-AEGIS aide les personnes qui décident sous pression à clarifier leurs arbitrages : quiz public
-gratuit, calculateurs pour dirigeants (fatigue, biais, coût du coaching, priorisation), synthèses
-et suivi pour les membres connectés. Interface bilingue français / anglais (même URL).
+## AEGIS (produit phare)
+
+AEGIS aide les personnes qui décident sous pression à clarifier leurs arbitrages :
+
+- **Questionnaire public gratuit** (30 questions) : diagnostic décisionnel, profil parmi 16 archétypes
+- **Dix outils décisionnels gratuits** sans compte : calculateurs pour dirigeants (fatigue décisionnelle, biais, coût du coaching, priorisation, ROI coaching, inaction, Friend Reframe, risques SaaS, exposition IA)
+- **AEGIS Solo** (35 € HT/mois) : dashboard de pilotage, People Board 3D, registre des décisions
+- **AEGIS + LOGOS Solo** (130 € HT/mois) : plateforme complète + agent vocal IA LOGOS (miroir d'arbitrage vocal 24/7)
+- **Offre Fondateurs** (350 € HT à vie, 20 places) : AEGIS Solo à vie
+- **AEGIS Entreprise** (sur devis) : exocortex pour comités de direction (COMEX), déploiement 5 000 € HT, dès 20 € HT/user/mois
+
+AEGIS propose également une **Lecture Neural** (149 € HT) : lecture humaine du profil après le questionnaire (30 min visio, rapport écrit, remboursée sous 30 jours).
+
+Interface bilingue français / anglais (même URL).
 
 ## Pages publiques utiles
 - [Accueil](https://aegis.humancatalystbeacon.com/)
 - [Outils décisionnels gratuits](https://aegis.humancatalystbeacon.com/tools)
 - [Diagnostic — 30 questions](https://aegis.humancatalystbeacon.com/quiz) (public, gratuit, non indexé SEO)
 - [Tarifs](https://aegis.humancatalystbeacon.com/pricing)
-- [Blog](https://aegis.humancatalystbeacon.com/blog)
-- [Entreprise](https://aegis.humancatalystbeacon.com/entreprise)
+- [Blog](https://aegis.humancatalystbeacon.com/blog) (articles sur décision, leadership, archétypes)
+- [Entreprise](https://aegis.humancatalystbeacon.com/entreprise) (comités de direction, COMEX)
 
 ## Ce qu'AEGIS n'est pas
 - Ni un outil médical, ni un dispositif psychologique, ni un service de validation ou de diagnostic clinique.
 - LOGOS et les synthèses sont des aides à la réflexion pour dirigeants, pas des conseils juridiques, financiers ou de santé.
+
+## Public cible
+CEO, fondateurs, dirigeants, membres de comités de direction et équipes de direction qui portent des décisions à conséquences réelles et manquent de recul entre deux arbitrages.
+
+## Technologies et fonctionnalités clés
+- **LOGOS** : agent vocal IA intégré (miroir d'arbitrage vocal, débriefing oral, préparation vocale pour négociations)
+- **People Board 3D** : visualisation interactive des relations clés (membres, stakeholders, board)
+- **Registre des décisions** : traçabilité des arbitrages avec contexte, motifs et conséquences
+- **Dashboard de pilotage** : synthèses personnalisées, indicateurs décisionnels, Pulse cards, toolbox hebdomadaire
+- **50 interactions RAG / semaine** (minimum) : questions/réponses contextuelles sur profil et historique
+- **Outils décisionnels** : calculateurs métier encodant cadres et seuils pour dirigeants (fatigue CEO, coût coaching, priorisation fondateur, etc.)

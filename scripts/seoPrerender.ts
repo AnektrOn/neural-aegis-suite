@@ -12,7 +12,13 @@ import {
   type SeoPageRecord,
 } from "../src/seo/seoPages";
 import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
-import { SEO_OG_IMAGE } from "../src/seo/site";
+import { SEO_OG_IMAGE, SEO_SITE_URL } from "../src/seo/site";
+import {
+  organizationJsonLd,
+  webSiteJsonLd,
+  softwareApplicationJsonLd,
+  faqPageJsonLd,
+} from "../src/seo/schemas";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
@@ -43,11 +49,78 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
     out = out.replace(/\s*<meta name="robots" content="noindex[^"]*" \/>\s*/g, "\n");
   }
 
-  // Remove legacy SoftwareApplication block from template when prerendering
+  // Remove all legacy schema blocks from template so we can inject fresh ones
   out = out.replace(
-    /<script type="application\/ld\+json">\s*\{[^]*?"@type":"SoftwareApplication"[^]*?\}\s*<\/script>\s*/g,
+    /<script type="application\/ld\+json">\s*\{[^]*?\}\s*<\/script>\s*/g,
     "",
   );
+
+  // Build structured data for this page
+  const structuredData: object[] = [];
+  
+  if (page.route === "/") {
+    // Home page gets Organization, WebSite, WebPage, SoftwareApplication, and FAQ
+    structuredData.push(organizationJsonLd());
+    structuredData.push(webSiteJsonLd());
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      url: page.canonical,
+      inLanguage: "fr",
+      isPartOf: { "@type": "WebSite", url: SEO_SITE_URL, name: "AEGIS" },
+      primaryImageOfPage: SEO_OG_IMAGE,
+    });
+    structuredData.push(softwareApplicationJsonLd());
+    if (page.faq?.length) {
+      structuredData.push(faqPageJsonLd(page.faq));
+    }
+  } else if (page.blogPosting) {
+    // Blog articles get BlogPosting and WebPage
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: page.blogPosting.headline,
+      description: page.blogPosting.description,
+      datePublished: page.blogPosting.datePublished,
+      author: { "@type": "Organization", name: page.blogPosting.author },
+      publisher: { "@type": "Organization", name: "The Human Catalyst", url: SEO_SITE_URL },
+      mainEntityOfPage: page.canonical,
+      inLanguage: "fr",
+    });
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      url: page.canonical,
+      inLanguage: "fr",
+      isPartOf: { "@type": "WebSite", url: SEO_SITE_URL, name: "AEGIS" },
+      primaryImageOfPage: SEO_OG_IMAGE,
+    });
+  } else {
+    // Other pages get WebPage and optional FAQ
+    structuredData.push({
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      url: page.canonical,
+      inLanguage: "fr",
+      isPartOf: { "@type": "WebSite", url: SEO_SITE_URL, name: "AEGIS" },
+      primaryImageOfPage: SEO_OG_IMAGE,
+    });
+    if (page.faq?.length) {
+      structuredData.push(faqPageJsonLd(page.faq));
+    }
+  }
+
+  // Inject structured data before </head>
+  const structuredDataScripts = structuredData
+    .map((ld) => `    <script type="application/ld+json">\n      ${JSON.stringify(ld)}\n    </script>`)
+    .join("\n");
+  out = out.replace("</head>", `${structuredDataScripts}\n  </head>`);
 
   return out.replace(
     /<div id="root"><\/div>/,
@@ -164,6 +237,12 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           ogLocale: "fr_FR",
           ogImage: SEO_OG_IMAGE,
           lastmod: a.publishedAt?.slice(0, 10),
+          blogPosting: {
+            headline: a.title.fr,
+            description: a.excerpt.fr,
+            datePublished: a.publishedAt,
+            author: "The Human Catalyst",
+          },
           prerenderBody: `<article><h1>${esc(a.title.fr)}</h1><p>${esc(a.excerpt.fr)}</p>${renderToStaticMarkup(
             createElement(StaticRouter, { location: a.path }, a.renderBody("fr") as ReactNode),
           )}</article>`,
