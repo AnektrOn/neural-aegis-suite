@@ -61,8 +61,8 @@ export default function BlogArticlePage() {
             headline: article.title[locale],
             description: article.excerpt[locale],
             datePublished: article.publishedAt,
-            author: { "@type": "Organization", name: "AEGIS · Protocole Nomos" },
-            publisher: { "@type": "Organization", name: "AEGIS", url: AEGIS_TOOLS_SITE_URL },
+            author: { "@type": "Organization", name: "AEGIS by Nomos Protocole" },
+            publisher: { "@type": "Organization", name: "AEGIS by Nomos Protocole", url: AEGIS_TOOLS_SITE_URL },
             mainEntityOfPage: canonical,
             inLanguage: locale,
           })}

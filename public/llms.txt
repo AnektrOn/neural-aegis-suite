@@ -1,12 +1,36 @@
-# AEGIS (Neural Aegis)
+# AEGIS by Nomos Protocole
 
 > Suite cognitive et décisionnelle pour dirigeants, fondateurs et équipes de direction.
-> Questionnaire public gratuit (30 questions), dix outils décisionnels gratuits sans compte,
-> fonctionnalité produit LOGOS (miroir d'arbitrage vocal), option Lecture Neural (lecture humaine du profil).
+> Produit phare : LOGOS, miroir d'arbitrage vocal pour confronter les décisions critiques à voix haute.
+> Questionnaire public gratuit (30 questions), dix outils décisionnels sans compte, option Lecture Neural.
 
-AEGIS aide les personnes qui décident sous pression à clarifier leurs arbitrages : quiz public
-gratuit, calculateurs pour dirigeants (fatigue, biais, coût du coaching, priorisation), synthèses
-et suivi pour les membres connectés. Interface bilingue français / anglais (même URL).
+## Qu'est-ce qu'AEGIS by Nomos Protocole ?
+
+AEGIS by Nomos Protocole est une alternative structurée au coaching exécutif traditionnel. 
+La suite aide les dirigeants, CEO et fondateurs à clarifier leurs arbitrages sous pression, 
+sans nécessiter l'import de documents ou la saisie de données complexes.
+
+## Fonctionnalités principales
+
+- **Diagnostic décisionnel gratuit** : 30 questions sur la façon dont vous décidez sous tension
+- **Dix outils décisionnels gratuits** : calculateurs pour CEO (fatigue décisionnelle, coût du coaching, 
+  biais cognitifs, priorisation fondateur, ROI cercles de pairs, etc.)
+- **LOGOS** : agent vocal IA pour sparring décisionnel 24/7 — confrontez vos arbitrages critiques à voix haute
+- **Dashboard de pilotage** : registre des décisions, People Board 3D, cartes Pulse, toolbox hebdomadaire
+- **Lecture Neural** : lecture humaine du profil décisionnel (optionnelle, payante)
+- **Offre Entreprise** : exocortex hebdomadaire pour comités de direction (COMEX) — détection des dérives 
+  de trajectoire avant le board
+
+## Public cible
+
+CEO, fondateurs, dirigeants de startups en croissance, membres de comités de direction et équipes 
+de pilotage stratégique qui portent des décisions à conséquences réelles et manquent de recul 
+entre deux arbitrages.
+
+## Interface et accessibilité
+
+Interface bilingue français/anglais (même URL, bascule in-app). Gratuit pour le diagnostic et 
+les outils de base, abonnements Solo à partir de 35 € HT/mois, offre Entreprise sur devis.
 
 ## Pages publiques utiles
 - [Accueil](https://aegis.humancatalystbeacon.com/)
