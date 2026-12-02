@@ -1,3 +1,14 @@
-# HTTP 404 for prerendered retired URLs (Netlify / Cloudflare Pages / many static hosts).
-# If your host only serves SPA index.html with 200 for all paths, rely on prerender + React 404 (noindex, follow) instead.
+# Netlify/Cloudflare Pages redirects and 404 handling
+# Note: This file controls HTTP status codes. The React app also shows PublicNotFoundPage for unknown public routes.
+
+# Redirect legacy locale paths (app uses same URL with in-app toggle)
+/en  /  301
+/fr  /  301
+
+# HTTP 404 for retired/unknown public URLs
+# The 404.html page is prerendered during build with noindex, follow
 /diagnostic-decisionnel  /diagnostic-decisionnel/index.html  404
+
+# SPA catch-all: serve index.html for all other paths with 200
+# The React app then decides whether to show content or PublicNotFoundPage
+/*  /index.html  200

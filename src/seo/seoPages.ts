@@ -25,6 +25,13 @@ export type SeoPageRecord = {
   prerenderBody: string;
   faq?: SeoFaqItem[];
   lastmod?: string;
+  /** BlogPosting schema data for blog articles */
+  blogPosting?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+    author: string;
+  };
 };
 
 export const HOME_SEO_COPY = {
@@ -169,7 +176,37 @@ function buildEntreprisePrerenderBody(): string {
   return `<main>
 <h1>${ENTREPRISE_SEO_COPY.h1}</h1>
 <p>${ENTREPRISE_SEO_COPY.heroSubtitle}</p>
-<p><a href="/auth?signup=1">Demander un accès</a> · <a href="/">Offre individuelle</a> · <a href="/tools">Outils gratuits</a></p>
+
+<section>
+<h2>Le problème</h2>
+<p>Les comités de direction portent des décisions critiques dans l'urgence, avec des signaux partiels et peu de recul entre deux arbitrages. Les motifs récurrents, les biais collectifs et les écarts de trajectoire restent invisibles jusqu'à ce qu'ils deviennent des crises.</p>
+</section>
+
+<section>
+<h2>La solution AEGIS Entreprise</h2>
+<p>AEGIS lit chaque semaine ce que l'organisation fait réellement, le compare à la trajectoire choisie, et signale où elle dérive — avant que le board ne le découvre trop tard.</p>
+<ul>
+<li>Exocortex hebdomadaire pour comités de direction</li>
+<li>Cartographie des motifs décisionnels récurrents</li>
+<li>Détection des risques et écarts de trajectoire</li>
+<li>Dashboard de pilotage partagé</li>
+<li>Registre d'arbitrages collectif</li>
+<li>Option LOGOS vocal pour chaque membre</li>
+</ul>
+</section>
+
+<section>
+<h2>Pour qui</h2>
+<p>Comités de direction (COMEX), comités de pilotage et équipes de direction qui décident collectivement et souhaitent rendre leurs arbitrages plus lisibles et traçables.</p>
+</section>
+
+<section>
+<h2>Tarifs Entreprise</h2>
+<p>5 000 € HT déploiement · dès 20 € HT / user / mois (80 € avec LOGOS vocal).</p>
+<p><a href="mailto:contact@protocolenomos.com">Demander un accès entreprise</a></p>
+</section>
+
+<p><a href="/">Offre individuelle</a> · <a href="/tools">Outils gratuits</a> · <a href="/pricing">Tarifs</a> · <a href="/quiz">Diagnostic gratuit</a></p>
 </main>`;
 }
 
@@ -179,7 +216,60 @@ export const PRICING_SEO = {
   description:
     "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 130 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
   h1: "Forfaits AEGIS",
-  body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a></p></main>`,
+  body: `<main>
+<h1>Forfaits AEGIS</h1>
+<p>Plateforme de pilotage pour dirigeants solo — dashboard, People Board 3D, registre d'arbitrages et, en option, l'agent vocal LOGOS.</p>
+
+<section>
+<h2>Initiation (Gratuit)</h2>
+<p>Accès découverte : questionnaire de 30 questions et profil parmi 16 archétypes.</p>
+</section>
+
+<section>
+<h2>AEGIS Solo — 35 € HT/mois</h2>
+<p>Plateforme décisionnelle complète :</p>
+<ul>
+<li>Bilan d'onboarding archétypal inclus</li>
+<li>Dashboard de pilotage</li>
+<li>People Board 3D</li>
+<li>Registre des décisions</li>
+<li>50 interactions RAG / semaine (min.)</li>
+</ul>
+</section>
+
+<section>
+<h2>AEGIS + LOGOS Solo — 130 € HT/mois</h2>
+<p>Plateforme + sparring vocal 24/7 :</p>
+<ul>
+<li>Tout AEGIS Solo</li>
+<li>Agent vocal IA LOGOS intégré</li>
+<li>Débriefing oral & préparation vocale</li>
+<li>Connexion Vault & historique décisionnel</li>
+<li>50 interactions RAG / semaine (min.)</li>
+</ul>
+</section>
+
+<section>
+<h2>Membres Fondateurs — 350 € HT (paiement unique)</h2>
+<p>AEGIS Solo à vie — 20 places :</p>
+<ul>
+<li>Accès à vie à AEGIS Solo</li>
+<li>Rapport d'onboarding inclus</li>
+<li>Mises à jour majeures incluses</li>
+<li>Équivalent ~10 mois d'abonnement</li>
+</ul>
+<p>Garantie sérénité 30 jours · LOGOS en option (abonnement séparé).</p>
+</section>
+
+<section>
+<h2>Entreprise</h2>
+<p>COMEX & comités de pilotage : 5 000 € HT déploiement · dès 20 € HT / user / mois (80 € avec LOGOS vocal).</p>
+<p><a href="mailto:contact@protocolenomos.com">Demander un accès entreprise</a></p>
+</section>
+
+<p>Prix HT. TVA calculée au checkout selon votre pays (Stripe Tax).</p>
+<p><a href="/">Accueil</a> · <a href="/tools">Outils décisionnels</a> · <a href="/quiz">Diagnostic gratuit</a></p>
+</main>`,
 } as const;
 
 export const BLOG_HUB_SEO_COPY = {

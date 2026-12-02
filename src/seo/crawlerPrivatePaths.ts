@@ -43,28 +43,34 @@ export function isLoginRequiredPath(pathname: string): boolean {
 
 export function buildRobotsTxtBody(): string {
   const disallowLines = [...new Set(CRAWLER_DISALLOW_PREFIXES)].map((p) => `Disallow: ${p}`);
+  const disallowBlock = `${disallowLines.join("\n")}\nDisallow: /*/run`;
+  
   return `User-agent: Googlebot
 Allow: /
+${disallowBlock}
 
 User-agent: GPTBot
 Allow: /
+${disallowBlock}
 
 User-agent: OAI-SearchBot
 Allow: /
+${disallowBlock}
 
 User-agent: ClaudeBot
 Allow: /
+${disallowBlock}
 
 User-agent: PerplexityBot
 Allow: /
+${disallowBlock}
 
 User-agent: *
 Allow: /
 
 # Private, member, admin and auth areas (also noindex in prerender where applicable).
 # /quiz is public but noindex, follow — not listed here so crawlers may fetch it.
-${disallowLines.join("\n")}
-Disallow: /*/run
+${disallowBlock}
 
 Sitemap: ${SEO_SITE_URL}/sitemap.xml
 `;
