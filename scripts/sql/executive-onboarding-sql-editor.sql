@@ -1,5 +1,5 @@
 -- Executive onboarding — Supabase SQL Editor
--- Projet : https://YOUR_PROJECT.supabase.co
+-- Projet : https://wjjugtdciljmuohxoqcj.supabase.co
 -- Prérequis edge : notify-executive-onboarding-complete déployée
 --   Secrets : LOVABLE_API_KEY, GOOGLE_DRIVE_API_KEY, export_internal_secret (vault)
 
@@ -24,7 +24,7 @@ SECURITY DEFINER
 SET search_path = public, extensions
 AS $$
 DECLARE
-  _url TEXT := 'https://YOUR_PROJECT.supabase.co/functions/v1/notify-executive-onboarding-complete';
+  _url TEXT := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/notify-executive-onboarding-complete';
   _key TEXT;
 BEGIN
   IF p_user_id IS NULL THEN RETURN; END IF;
@@ -60,7 +60,7 @@ SECURITY DEFINER
 SET search_path = public, extensions
 AS $$
 DECLARE
-  _url TEXT := 'https://YOUR_PROJECT.supabase.co/functions/v1/notify-executive-onboarding-complete';
+  _url TEXT := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/notify-executive-onboarding-complete';
   _key TEXT;
 BEGIN
   IF p_event_id IS NULL THEN RETURN; END IF;
@@ -95,7 +95,7 @@ $$;
 -- =============================================================================
 
 SELECT net.http_post(
-  url := 'https://YOUR_PROJECT.supabase.co/functions/v1/notify-executive-onboarding-complete',
+  url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/notify-executive-onboarding-complete',
   headers := jsonb_build_object(
     'Content-Type', 'application/json',
     'x-internal-secret', (

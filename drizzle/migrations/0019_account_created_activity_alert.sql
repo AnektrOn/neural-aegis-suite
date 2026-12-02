@@ -10,7 +10,7 @@ BEGIN
     RETURN NEW;
   END IF;
   PERFORM net.http_post(
-    url := 'https://YOUR_PROJECT.supabase.co/functions/v1/send-email-notification',
+    url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/send-email-notification',
     headers := public.internal_call_headers(),
     body := jsonb_build_object('type', 'account_created', 'user_id', NEW.id)
   );
