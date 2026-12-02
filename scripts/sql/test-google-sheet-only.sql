@@ -13,7 +13,7 @@ CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA extensions;
 -- Étape 1 : noter le request_id renvoyé (ex. 5699)
 WITH sent AS (
   SELECT net.http_post(
-    url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/notify-executive-onboarding-complete',
+    url := 'https://YOUR_PROJECT.supabase.co/functions/v1/notify-executive-onboarding-complete',
     headers := jsonb_build_object(
       'Content-Type', 'application/json',
       'x-internal-secret', (

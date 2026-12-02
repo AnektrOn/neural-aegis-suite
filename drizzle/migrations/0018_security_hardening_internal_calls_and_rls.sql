@@ -23,15 +23,15 @@ CREATE OR REPLACE FUNCTION public.internal_call_headers()
 RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
   SELECT jsonb_build_object(
     'Content-Type','application/json',
-    'Authorization','Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqanVndGRjaWxqbXVvaHhvcWNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MjU4MDEsImV4cCI6MjA4NzMwMTgwMX0.EWW63Pv6lquhiCKH8-zvy_sz7nNLWdsovBo2tseo-Ps',
-    'apikey','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndqanVndGRjaWxqbXVvaHhvcWNqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE3MjU4MDEsImV4cCI6MjA4NzMwMTgwMX0.EWW63Pv6lquhiCKH8-zvy_sz7nNLWdsovBo2tseo-Ps',
+    'Authorization','Bearer YOUR_SUPABASE_ANON_KEY',
+    'apikey','YOUR_SUPABASE_ANON_KEY',
     'x-internal-secret', COALESCE((SELECT secret FROM public.internal_call_secrets WHERE id = 1), ''));
 $$;
 REVOKE ALL ON FUNCTION public.internal_call_headers() FROM PUBLIC, anon, authenticated;
 
 CREATE OR REPLACE FUNCTION public.notify_end_user(p_user_id uuid, p_title text, p_message text, p_type text, p_link text, p_email_type text DEFAULT 'subscription_update'::text, p_push_tag text DEFAULT NULL::text)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions' AS $function$
-DECLARE _url TEXT := 'https://wjjugtdciljmuohxoqcj.supabase.co'; _eligible BOOLEAN := false;
+DECLARE _url TEXT := 'https://YOUR_PROJECT.supabase.co'; _eligible BOOLEAN := false;
 BEGIN
   IF p_user_id IS NULL THEN RETURN; END IF;
   SELECT true INTO _eligible FROM public.profiles
@@ -52,7 +52,7 @@ REVOKE ALL ON FUNCTION public.notify_end_user(uuid, text, text, text, text, text
 CREATE OR REPLACE FUNCTION public.send_admin_push(p_title text, p_message text, p_url text DEFAULT '/admin/analytics'::text, p_tag text DEFAULT NULL::text)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions' AS $function$
 BEGIN
-  PERFORM net.http_post(url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/send-push', headers := public.internal_call_headers(),
+  PERFORM net.http_post(url := 'https://YOUR_PROJECT.supabase.co/functions/v1/send-push', headers := public.internal_call_headers(),
     body := jsonb_build_object('target','admins','title',p_title,'message',p_message,'url',p_url,'tag',COALESCE(p_tag,p_title)));
 EXCEPTION WHEN OTHERS THEN RAISE WARNING 'send_admin_push failed: %', SQLERRM;
 END; $function$;
@@ -67,7 +67,7 @@ BEGIN
   IF NEW.status <> 'completed' THEN RETURN NEW; END IF;
   IF TG_OP='UPDATE' THEN IF OLD.status IS NOT DISTINCT FROM NEW.status AND OLD.completed_at IS NOT DISTINCT FROM NEW.completed_at THEN RETURN NEW; END IF; END IF;
  END IF;
- PERFORM net.http_post(url:='https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/send-email-notification', headers:=public.internal_call_headers(), body:=jsonb_build_object('type','activity_event','table',TG_TABLE_NAME,'event_id',NEW.id));
+ PERFORM net.http_post(url:='https://YOUR_PROJECT.supabase.co/functions/v1/send-email-notification', headers:=public.internal_call_headers(), body:=jsonb_build_object('type','activity_event','table',TG_TABLE_NAME,'event_id',NEW.id));
  RETURN NEW;
 EXCEPTION WHEN OTHERS THEN RAISE WARNING 'Activity email dispatch failed: %',SQLERRM; RETURN NEW;
 END; $function$;
@@ -75,7 +75,7 @@ END; $function$;
 CREATE OR REPLACE FUNCTION public.dispatch_newsletter_email_queue(p_limit integer DEFAULT 10)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions' AS $function$
 BEGIN
-  PERFORM net.http_post(url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/send-newsletter-email', headers := public.internal_call_headers(),
+  PERFORM net.http_post(url := 'https://YOUR_PROJECT.supabase.co/functions/v1/send-newsletter-email', headers := public.internal_call_headers(),
     body := jsonb_build_object('action','process_queue','limit',LEAST(GREATEST(p_limit,1),50)));
 EXCEPTION WHEN OTHERS THEN RAISE WARNING 'dispatch_newsletter_email_queue failed: %', SQLERRM;
 END; $function$;
@@ -83,7 +83,7 @@ END; $function$;
 CREATE OR REPLACE FUNCTION public.export_to_drive_async(p_user_id uuid, p_category text, p_filename text, p_content_md text)
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions' AS $function$
 BEGIN
-  PERFORM net.http_post(url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/export-to-drive', headers := public.internal_call_headers(),
+  PERFORM net.http_post(url := 'https://YOUR_PROJECT.supabase.co/functions/v1/export-to-drive', headers := public.internal_call_headers(),
     body := jsonb_build_object('user_id',p_user_id,'category',p_category,'filename',p_filename,'content_md',p_content_md), timeout_milliseconds := 60000);
 EXCEPTION WHEN OTHERS THEN RAISE WARNING 'export_to_drive_async failed: %', SQLERRM;
 END; $function$;
@@ -92,7 +92,7 @@ CREATE OR REPLACE FUNCTION public.export_deep_dive_bundle_async(p_user_id uuid, 
 RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', 'extensions' AS $function$
 BEGIN
   IF p_user_id IS NULL THEN RETURN; END IF;
-  PERFORM net.http_post(url := 'https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/export-deep-dive-v2-to-drive', headers := public.internal_call_headers(),
+  PERFORM net.http_post(url := 'https://YOUR_PROJECT.supabase.co/functions/v1/export-deep-dive-v2-to-drive', headers := public.internal_call_headers(),
     body := jsonb_build_object('userId',p_user_id,'assessmentId',p_assessment_id,'exportType','user','format','markdown','filenameStem','auto-deep-dive-complet'),
     timeout_milliseconds := 1000);
 EXCEPTION WHEN OTHERS THEN RAISE WARNING 'export_deep_dive_bundle_async failed: %', SQLERRM;
@@ -103,7 +103,7 @@ RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public', '
 DECLARE _uid uuid;
 BEGIN
  FOR _uid IN SELECT DISTINCT user_id FROM changed_rows LOOP
-  PERFORM net.http_post(url:='https://wjjugtdciljmuohxoqcj.supabase.co/functions/v1/export-to-drive', headers:=public.internal_call_headers(),
+  PERFORM net.http_post(url:='https://YOUR_PROJECT.supabase.co/functions/v1/export-to-drive', headers:=public.internal_call_headers(),
    body:=jsonb_build_object('action','export_user_full','user_id',_uid,'tables',jsonb_build_array('houses72_responses')), timeout_milliseconds:=120000);
  END LOOP;
  RETURN NULL;
