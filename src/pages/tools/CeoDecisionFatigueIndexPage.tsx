@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { AegisConversionCard } from "@/components/tools/AegisConversionCard";
+import { GuideEmailCaptureCard } from "@/components/tools/GuideEmailCaptureCard";
 import { ToolStepWizard, type ToolWizardStep } from "@/components/tools/ToolStepWizard";
 import { getToolById } from "@/components/tools/toolsRegistry";
 import { ToolGauge } from "@/components/tools/ToolGauge";
@@ -19,6 +20,7 @@ import { NarrativeActions } from "@/components/tools/NarrativeActions";
 import { ToolCrossInsights } from "@/components/tools/ToolCrossInsights";
 import { ToolNextStep } from "@/components/tools/ToolNextStep";
 import { useToolSessionPersistence } from "@/hooks/useToolSession";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const POSTPONE = [
   { id: "rarely", label: "Rarement", score: 5 },
@@ -41,6 +43,8 @@ const FOG = [
 ] as const;
 
 export default function CeoDecisionFatigueIndexPage() {
+  const { locale } = useLanguage();
+  const isFR = locale === "fr";
   const tool = getToolById("ceo-decision-fatigue-index");
   const profile = getCeoProfile();
   const [resultsVisible, setResultsVisible] = useState(false);
@@ -165,6 +169,17 @@ export default function CeoDecisionFatigueIndexPage() {
       <ToolStepWizard
         steps={steps}
         onResultsVisible={() => setResultsVisible(true)}
+        resultFooterSlot={
+          <button
+            type="button"
+            className="btn-solaire min-h-[44px] px-4 text-[10px]"
+            onClick={() =>
+              document.getElementById("guide-email-gift")?.scrollIntoView({ behavior: "smooth", block: "start" })
+            }
+          >
+            {isFR ? "Recevoir le guide gratuit" : "Get the free guide"}
+          </button>
+        }
         resultStep={{
           title: "Votre indice de fatigue décisionnelle",
           content: (
@@ -207,6 +222,7 @@ export default function CeoDecisionFatigueIndexPage() {
                 ctaLabel="Décharger la mémoire vive sur AEGIS"
                 ctaHref="/onboarding"
               />
+              <GuideEmailCaptureCard id="guide-email-gift" className="mt-8 scroll-mt-28" />
             </>
           ),
         }}

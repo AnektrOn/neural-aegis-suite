@@ -9,27 +9,27 @@ export function ToolsPricingStrip({ className = "" }: { className?: string }) {
 
   return (
     <aside
-      className={`${toolsBento} flex flex-col gap-4 border-[color:var(--aegis-bronze)]/25 sm:flex-row sm:items-center sm:justify-between ${className}`}
+      className={`${toolsBento} flex flex-col gap-4 border-[#BC9746]/25 sm:flex-row sm:items-center sm:justify-between ${className}`}
       aria-label={isFR ? "Offres AEGIS" : "AEGIS plans"}
     >
       <div>
         <p className={toolsKicker}>{isFR ? "Plateforme AEGIS" : "AEGIS platform"}</p>
-        <p className="mt-2 text-sm text-[color:var(--aegis-text)]">
+        <p className="mt-2 text-sm text-[#D1D5DB]">
           {isFR ? (
             <>
-              Solo à partir de <strong className="font-semibold text-[color:var(--aegis-bronze-ink)]">35 € HT/mois</strong>
+              Solo à partir de <strong className="font-semibold text-[#BC9746]">35 € HT/mois</strong>
               {" · "}
-              Fondateurs <strong className="font-semibold text-[color:var(--aegis-bronze-ink)]">350 €</strong> (20 places)
+              Fondateurs <strong className="font-semibold text-[#BC9746]">350 €</strong> (20 places)
             </>
           ) : (
             <>
-              Solo from <strong className="font-semibold text-[color:var(--aegis-bronze-ink)]">€35 excl. tax/mo</strong>
+              Solo from <strong className="font-semibold text-[#BC9746]">€35 excl. tax/mo</strong>
               {" · "}
-              Founders <strong className="font-semibold text-[color:var(--aegis-bronze-ink)]">€350</strong> (20 seats)
+              Founders <strong className="font-semibold text-[#BC9746]">€350</strong> (20 seats)
             </>
           )}
         </p>
-        <p className="mt-1 text-xs text-[color:var(--aegis-text-secondary)]">
+        <p className="mt-1 text-xs text-[#9CA3AF]">
           {isFR
             ? "People Board 3D, registre, mémoire décisionnelle — paiement possible avant création de compte."
             : "3D People Board, registry, decision memory — pay before account creation."}

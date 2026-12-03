@@ -71,6 +71,8 @@ const Redeem = lazy(() => import('./pages/Redeem'));
 const ToolsHubPage = lazy(() => import("./pages/tools/ToolsHubPage"));
 const BlogHubPage = lazy(() => import("./pages/blog/BlogHubPage"));
 const BlogArticlePage = lazy(() => import("./pages/blog/BlogArticlePage"));
+const ComparativesHubPage = lazy(() => import("./pages/comparatives/ComparativesHubPage"));
+const ComparativePage = lazy(() => import("./pages/comparatives/ComparativePage"));
 const ToolIntroPage = lazy(() => import("./pages/tools/ToolIntroPage"));
 const ToolRunDispatcher = lazy(() => import("./pages/tools/ToolRunDispatcher"));
 const ExecutiveDecisionProfilePage = lazy(
@@ -135,6 +137,24 @@ const BodyScanPreview = lazy(() => import("./pages/dev/BodyScanPreview"));
 const AegisBioExecutiveDevPage = lazy(() => import("./pages/dev/aegis-dashboard/AegisBioExecutiveDevPage"));
 const StorytellingPage = lazy(() => import("./pages/dev/StorytellingPage"));
 const PromotePage = lazy(() => import("./pages/dev/promote/PromotePage"));
+const Guide7jEmailPreviewPage = lazy(() => import("./pages/dev/Guide7jEmailPreviewPage"));
+const GuideCoutInactionEmailPreviewPage = lazy(() => import("./pages/dev/GuideCoutInactionEmailPreviewPage"));
+const GuideDireNonEmailPreviewPage = lazy(() => import("./pages/dev/GuideDireNonEmailPreviewPage"));
+const GuideCoachingReelEmailPreviewPage = lazy(
+  () => import("./pages/dev/GuideCoachingReelEmailPreviewPage"),
+);
+const CeoDecisionFatigue7DayResetCondensedPage = lazy(
+  () => import("./pages/guides/CeoDecisionFatigue7DayResetCondensedPage"),
+);
+const CoutUnMoisDecisionReporteeCondensedPage = lazy(
+  () => import("./pages/guides/CoutUnMoisDecisionReporteeCondensedPage"),
+);
+const MatriceDireNonFondateurCondensedPage = lazy(
+  () => import("./pages/guides/MatriceDireNonFondateurCondensedPage"),
+);
+const CoutReelCoachingDirigeantAnnuelCondensedPage = lazy(
+  () => import("./pages/guides/CoutReelCoachingDirigeantAnnuelCondensedPage"),
+);
 const IntroV2Page = import.meta.env.DEV
   ? lazy(() => import("./pages/dev/intro-v2/IntroV2Page"))
   : () => null;
@@ -251,6 +271,11 @@ function isBootGateSkippedPath(pathname: string): boolean {
     pathname.startsWith("/people") ||
     pathname.startsWith("/tools") ||
     pathname.startsWith("/blog") ||
+    pathname === "/comparatifs" ||
+    pathname.startsWith("/alternatives/") ||
+    pathname.startsWith("/vs/") ||
+    pathname.startsWith("/comparatif/") ||
+    pathname.startsWith("/solutions/") ||
     pathname.startsWith("/legal") ||
     pathname === "/privacy" ||
     pathname === "/terms" ||
@@ -404,6 +429,38 @@ const App = () => (
                       }
                     />
                     <Route path="/dev/storytelling" element={<DevGate><StorytellingPage /></DevGate>} />
+                    <Route
+                      path="/dev/email-preview/guide-7j-arbitrages"
+                      element={
+                        <DevGate>
+                          <Guide7jEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
+                    <Route
+                      path="/dev/email-preview/guide-cout-inaction"
+                      element={
+                        <DevGate>
+                          <GuideCoutInactionEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
+                    <Route
+                      path="/dev/email-preview/guide-dire-non"
+                      element={
+                        <DevGate>
+                          <GuideDireNonEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
+                    <Route
+                      path="/dev/email-preview/guide-coaching-reel"
+                      element={
+                        <DevGate>
+                          <GuideCoachingReelEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
                     <Route path="/dev/promote" element={<DevGate><PromotePage /></DevGate>} />
                     <Route path="/dev/promote/:scene" element={<DevGate><PromotePage /></DevGate>} />
                     <Route path="/dev/intro-v2" element={<DevGate><IntroV2Page /></DevGate>} />
@@ -444,6 +501,78 @@ const App = () => (
                 <Route path="/appsumo" element={<Navigate to="/redeem" replace />} />
                 <Route path="/blog" element={<Suspense fallback={<PageLoader />}><BlogHubPage /></Suspense>} />
                 <Route path="/blog/:slug" element={<Suspense fallback={<PageLoader />}><BlogArticlePage /></Suspense>} />
+                <Route
+                  path="/comparatifs"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <ComparativesHubPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/alternatives/:slug"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <ComparativePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/vs/:slug"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <ComparativePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/comparatif/:slug"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <ComparativePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/solutions/:slug"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <ComparativePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/guides/ceo-decision-fatigue-7-day-reset-condensed"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <CeoDecisionFatigue7DayResetCondensedPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/guides/cout-un-mois-decision-reportee-condensed"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <CoutUnMoisDecisionReporteeCondensedPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/guides/matrice-dire-non-fondateur-condensed"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <MatriceDireNonFondateurCondensedPage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/guides/cout-reel-coaching-dirigeant-annuel-condensed"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <CoutReelCoachingDirigeantAnnuelCondensedPage />
+                    </Suspense>
+                  }
+                />
                 <Route
                   path="/tools"
                   element={

@@ -91,7 +91,7 @@ function buildHomePrerenderBody(): string {
 <p>CEO, fondateurs, dirigeants et équipes de direction.</p>
 </section>
 <section><h2>Liens utiles</h2>
-<p><a href="/tools">Outils décisionnels</a> · <a href="/pricing">Tarifs</a> · <a href="/entreprise">AEGIS Entreprise</a> · <a href="/quiz">Diagnostic</a></p>
+<p><a href="/tools">Outils décisionnels</a> · <a href="/comparatifs">Comparatifs &amp; alternatives</a> · <a href="/pricing">Tarifs</a> · <a href="/entreprise">AEGIS Entreprise</a> · <a href="/quiz">Diagnostic</a></p>
 </section>
 <section><h2>Questions fréquentes</h2>
 ${HOME_FAQ.map((f) => `<h3>${f.question}</h3><p>${f.answer}</p>`).join("")}
@@ -140,17 +140,25 @@ export const TOOLS_HUB_FAQ: SeoFaqItem[] = [
 
 /** Optional editorial links from hub to blog (only when article exists). */
 export const TOOL_TO_BLOG: Record<string, { path: string; label: string }> = {
+  "ceo-decision-fatigue-index": {
+    path: "/blog/7-jours-reprendre-main-arbitrages-du-soir",
+    label: "Lire : 7 jours pour reprendre vos arbitrages du soir",
+  },
   "decision-bias-reframe-tool": {
     path: "/blog/conflit-associes-startup-non-dits",
     label: "Lire : conflit d'associés et non-dits",
   },
   "executive-coaching-cost-calculator": {
-    path: "/blog/cout-coaching-dirigeant-2026-roi",
-    label: "Lire : tarifs coaching dirigeant 2026",
+    path: "/blog/cout-reel-coaching-dirigeant-annuel",
+    label: "Lire : audit coût réel coaching (7 jours)",
   },
   "founder-prioritization-matrix": {
-    path: "/blog/conflit-associes-startup-non-dits",
-    label: "Lire : conflit d'associés et priorités fondateur",
+    path: "/blog/matrice-dire-non-fondateur",
+    label: "Lire : matrice pour dire non (quota 3 oui/trimestre)",
+  },
+  "cost-of-delayed-decision-calculator": {
+    path: "/blog/cout-un-mois-decision-reportee",
+    label: "Lire : coût d'un mois de décision reportée",
   },
 };
 
@@ -180,6 +188,38 @@ export const PRICING_SEO = {
     "Tarifs AEGIS : Solo à 35 € HT/mois, Solo + LOGOS à 130 € HT/mois, offre Fondateurs à 350 € HT à vie (20 places). Paiement sécurisé par Stripe.",
   h1: "Forfaits AEGIS",
   body: `<main><h1>Forfaits AEGIS</h1><p>Choisissez votre accès à la suite AEGIS. Prix HT, TVA au paiement selon votre pays.</p><p><a href="/">Accueil</a></p></main>`,
+} as const;
+
+export const GUIDE_CEO_7D_CONDENSED_SEO = {
+  route: "/guides/ceo-decision-fatigue-7-day-reset-condensed",
+  title: "CEO Decision Fatigue — Reset 7 jours (PDF condensé)",
+  description:
+    "Lead magnet 8–12 pages : verdict d'abord, checklist 12 leviers, zone d'index 55–75, comparatif coaching vs exocortex. Par Léo Conesa · AEGIS.",
+  h1: "CEO Decision Fatigue — Reset 7 jours",
+} as const;
+
+export const GUIDE_DELAY_1M_CONDENSED_SEO = {
+  route: "/guides/cout-un-mois-decision-reportee-condensed",
+  title: "Coût décision reportée — Protocole Date Butoir (PDF condensé)",
+  description:
+    "Lead magnet 8–12 pages : verdict d'abord, checklist date butoir, 4 composantes du coût, scénarios 1–3 mois. Par Léo Conesa · AEGIS.",
+  h1: "Coût d'un mois de décision reportée — condensed",
+} as const;
+
+export const GUIDE_DIRE_NON_CONDENSED_SEO = {
+  route: "/guides/matrice-dire-non-fondateur-condensed",
+  title: "Matrice pour dire non — Quota 3 oui/trimestre (PDF condensé)",
+  description:
+    "Lead magnet 8–12 pages : verdict d'abord, quota trimestriel, scripts de refus, cas podcast et partenariat. Par Léo Conesa · AEGIS.",
+  h1: "Matrice pour dire non — condensed",
+} as const;
+
+export const GUIDE_COACHING_REEL_CONDENSED_SEO = {
+  route: "/guides/cout-reel-coaching-dirigeant-annuel-condensed",
+  title: "Coût réel coaching dirigeant — Audit 7 jours (PDF condensé)",
+  description:
+    "Lead magnet 8–12 pages : audit 10 points, run-rate 24–72 k€, comparatif trace AEGIS. Par Léo Conesa · AEGIS.",
+  h1: "Coût réel coaching dirigeant — condensed",
 } as const;
 
 export const BLOG_HUB_SEO_COPY = {
@@ -296,6 +336,54 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
       prerenderBody: PRICING_SEO.body,
+    },
+    {
+      route: GUIDE_CEO_7D_CONDENSED_SEO.route,
+      indexable: true,
+      title: GUIDE_CEO_7D_CONDENSED_SEO.title,
+      description: GUIDE_CEO_7D_CONDENSED_SEO.description,
+      ogTitle: GUIDE_CEO_7D_CONDENSED_SEO.title,
+      h1: GUIDE_CEO_7D_CONDENSED_SEO.h1,
+      canonical: seoCanonical(GUIDE_CEO_7D_CONDENSED_SEO.route),
+      ogLocale: SEO_DEFAULT_LOCALE,
+      ogImage: SEO_OG_IMAGE,
+      prerenderBody: `<main><h1>${GUIDE_CEO_7D_CONDENSED_SEO.h1}</h1><p>${GUIDE_CEO_7D_CONDENSED_SEO.description}</p><p><a href="/guides/ceo-decision-fatigue-7-day-reset-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/7-jours-reprendre-main-arbitrages-du-soir">Article complet</a> · <a href="/tools/ceo-decision-fatigue-index/run">Calculateur fatigue CEO</a></p></main>`,
+    },
+    {
+      route: GUIDE_DELAY_1M_CONDENSED_SEO.route,
+      indexable: true,
+      title: GUIDE_DELAY_1M_CONDENSED_SEO.title,
+      description: GUIDE_DELAY_1M_CONDENSED_SEO.description,
+      ogTitle: GUIDE_DELAY_1M_CONDENSED_SEO.title,
+      h1: GUIDE_DELAY_1M_CONDENSED_SEO.h1,
+      canonical: seoCanonical(GUIDE_DELAY_1M_CONDENSED_SEO.route),
+      ogLocale: SEO_DEFAULT_LOCALE,
+      ogImage: SEO_OG_IMAGE,
+      prerenderBody: `<main><h1>${GUIDE_DELAY_1M_CONDENSED_SEO.h1}</h1><p>${GUIDE_DELAY_1M_CONDENSED_SEO.description}</p><p><a href="/guides/cout-un-mois-decision-reportee-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/cout-un-mois-decision-reportee">Article complet</a> · <a href="/tools/cost-of-delayed-decision-calculator/run">Calculateur coût du report</a></p></main>`,
+    },
+    {
+      route: GUIDE_DIRE_NON_CONDENSED_SEO.route,
+      indexable: true,
+      title: GUIDE_DIRE_NON_CONDENSED_SEO.title,
+      description: GUIDE_DIRE_NON_CONDENSED_SEO.description,
+      ogTitle: GUIDE_DIRE_NON_CONDENSED_SEO.title,
+      h1: GUIDE_DIRE_NON_CONDENSED_SEO.h1,
+      canonical: seoCanonical(GUIDE_DIRE_NON_CONDENSED_SEO.route),
+      ogLocale: SEO_DEFAULT_LOCALE,
+      ogImage: SEO_OG_IMAGE,
+      prerenderBody: `<main><h1>${GUIDE_DIRE_NON_CONDENSED_SEO.h1}</h1><p>${GUIDE_DIRE_NON_CONDENSED_SEO.description}</p><p><a href="/guides/matrice-dire-non-fondateur-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/matrice-dire-non-fondateur">Article complet</a> · <a href="/tools/founder-prioritization-matrix/run">Founder Prioritization Matrix</a></p></main>`,
+    },
+    {
+      route: GUIDE_COACHING_REEL_CONDENSED_SEO.route,
+      indexable: true,
+      title: GUIDE_COACHING_REEL_CONDENSED_SEO.title,
+      description: GUIDE_COACHING_REEL_CONDENSED_SEO.description,
+      ogTitle: GUIDE_COACHING_REEL_CONDENSED_SEO.title,
+      h1: GUIDE_COACHING_REEL_CONDENSED_SEO.h1,
+      canonical: seoCanonical(GUIDE_COACHING_REEL_CONDENSED_SEO.route),
+      ogLocale: SEO_DEFAULT_LOCALE,
+      ogImage: SEO_OG_IMAGE,
+      prerenderBody: `<main><h1>${GUIDE_COACHING_REEL_CONDENSED_SEO.h1}</h1><p>${GUIDE_COACHING_REEL_CONDENSED_SEO.description}</p><p><a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/cout-reel-coaching-dirigeant-annuel">Article complet</a> · <a href="/tools/executive-coaching-cost-calculator/run">Calculateur coaching</a></p></main>`,
     },
   ];
 }

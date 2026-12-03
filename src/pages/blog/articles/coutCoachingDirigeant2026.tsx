@@ -105,6 +105,14 @@ function CoutCoachingDirigeant2026Fr() {
         expert-comptable pour la fiscalité.
       </p>
 
+      <p className={blogBodyMuted}>
+        Pilier opérationnel :{" "}
+        <Link to="/blog/cout-reel-coaching-dirigeant-annuel">
+          auditer le coût réel en 7 jours (10 points, run-rate, €/h arbitrage)
+        </Link>
+        .
+      </p>
+
       <h2>Qu&apos;est-ce que le coût réel d&apos;un coaching de dirigeant ?</h2>
       <p>
         Le <strong>coût d&apos;un coaching de dirigeant</strong> ne se résume pas au tarif horaire annoncé : c&apos;est la

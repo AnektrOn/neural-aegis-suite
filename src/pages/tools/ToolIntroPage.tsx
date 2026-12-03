@@ -24,6 +24,7 @@ import {
   toolsSectionHeading,
 } from "@/components/tools/toolsDesign";
 import "@/components/tools/tools-shell.css";
+import { ToolsPublicBackdrop } from "@/components/tools/ToolsPublicBackdrop";
 
 export default function ToolIntroPage() {
   const { toolId } = useParams<{ toolId: string }>();
@@ -38,6 +39,7 @@ export default function ToolIntroPage() {
 
   return (
     <div className={toolsPageShell}>
+      <ToolsPublicBackdrop />
       <ToolSeoHelmet
         path={tool.path}
         seo={tool.seo}

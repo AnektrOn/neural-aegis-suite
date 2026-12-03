@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>matrice-dire-non-fondateur-condensed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+  @page { size: A4 portrait; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    max-width: 210mm;
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    font-family: "Barlow", "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.68;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  img, svg, table, pre, blockquote, ul, ol, dl, p, li, h1, h2, h3, h4, section, article, main {
+    max-width: 100%;
+  }
+  img { height: auto; border-radius: 3px; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 20mm 24mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4mm 8mm;
+    margin-bottom: 0;
+  }
+  .brand {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    min-width: 0;
+    flex: 1 1 60%;
+    overflow-wrap: break-word;
+  }
+  .cover-lang {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.5mm;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    flex: 0 1 auto;
+  }
+  .cover-hero { padding: 18mm 0; min-width: 0; }
+  .cover-glyph-wrap {
+    width: 16mm;
+    height: 16mm;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 13pt;
+    margin-bottom: 8mm;
+  }
+  .cover-orientation {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 4mm;
+  }
+  .cover-user {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34pt;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-foot { min-width: 0; }
+  .cover-foot h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 5mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-dossier {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 7mm;
+    overflow-wrap: break-word;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    line-height: 1.65;
+    margin: 0 0 8mm;
+  }
+  .cover-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+    margin: 0 0 10mm;
+  }
+  .cover-chips span {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.2mm;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .cover-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8mm 12mm;
+    margin: 0;
+    padding-top: 8mm;
+    border-top: 1px solid currentColor;
+  }
+  .cover-fact {
+    flex: 1 1 calc(50% - 8mm);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cover-fact .k {
+    display: block;
+    font-family: "DM Mono", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0 0 2.5mm;
+  }
+  .cover-fact .v { display: block; font-size: 10.5pt; overflow-wrap: break-word; }
+
+  .sheet { padding: 0; width: 210mm; }
+  .score-sheet {
+    width: 210mm;
+    padding: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-score {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.06em;
+    margin: 4mm 0 0;
+    opacity: 0.9;
+  }
+  .score-kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    margin: 0 0 8mm;
+  }
+  .score-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7mm;
+    justify-items: stretch;
+  }
+  .score-radar {
+    width: min(100%, 138mm);
+    margin: 0 auto;
+  }
+  .score-radar-svg { width: 100%; height: auto; display: block; }
+  .score-table { width: 100%; font-size: 9pt; margin: 0; table-layout: auto; }
+  .score-table th { padding: 2mm 2.5mm; }
+  .score-table td { padding: 2.2mm 2.5mm; }
+  .score-rank, .score-num { font-family: "DM Mono", monospace; white-space: nowrap; }
+  .score-table th:nth-child(3), .score-table td:nth-child(3),
+  .score-table th:nth-child(4), .score-table td:nth-child(4) { text-align: right; width: 18mm; }
+  .score-table tbody tr:nth-child(-n+3) td { font-weight: 500; }
+  .doc { width: 100%; }
+  .doc + .doc { break-before: page; page-break-before: always; padding-top: 2mm; }
+  .doc-banner { margin: 0 0 10mm; padding-bottom: 6mm; }
+  .doc-banner .kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 4mm;
+  }
+  .doc-banner h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    line-height: 1.35;
+    margin: 0 0 4mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.38;
+    overflow-wrap: break-word;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h1 { font-size: 18pt; margin: 0 0 7mm; }
+  h2.section-title, h2 {
+    display: block;
+    margin: 11mm 0 6mm;
+    padding-bottom: 3.5mm;
+    font-size: 14pt;
+  }
+  .h-num {
+    font-family: "DM Mono", monospace;
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    margin-right: 2.5mm;
+  }
+  .h-num::after { content: "."; }
+  h3 {
+    font-size: 12.5pt;
+    margin: 8mm 0 4.5mm;
+  }
+  h4 {
+    font-family: "Barlow", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 7mm 0 3.5mm;
+  }
+  p {
+    margin: 0 0 4.2mm;
+    orphans: 3;
+    widows: 3;
+  }
+  ul, ol {
+    margin: 1mm 0 6mm;
+    padding: 0 0 0 5.5mm;
+    list-style-position: outside;
+  }
+  li {
+    margin-bottom: 3.2mm;
+    padding-left: 1mm;
+    orphans: 3;
+    widows: 3;
+    overflow-wrap: break-word;
+  }
+  li.task { list-style: none; margin-left: 0; padding-left: 0; }
+  li.task::before { content: "☐  "; }
+  li.task.done::before { content: "☑  "; }
+  blockquote {
+    margin: 6mm 0 8mm;
+    padding: 4.5mm 5.5mm;
+    break-inside: auto;
+  }
+  blockquote p { margin: 0 0 3mm; }
+  blockquote p:last-child { margin: 0; }
+  pre {
+    margin: 5mm 0 7mm;
+    padding: 4.5mm 5mm;
+    font-family: "DM Mono", Menlo, monospace;
+    font-size: 8pt;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  code { font-family: "DM Mono", Menlo, monospace; font-size: 0.88em; }
+  p code, li code { padding: 0.4mm 1.2mm; border-radius: 2px; }
+  hr { border: none; margin: 8mm 0; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 5mm 0 8mm;
+    font-size: 9pt;
+  }
+  th, td { text-align: left; padding: 2.6mm 3mm; vertical-align: top; overflow-wrap: break-word; }
+
+  .dossier {
+    margin: 0 0 10mm;
+    padding: 6.5mm 7mm;
+  }
+  .dossier-row {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 2.5mm 5mm;
+    padding: 3mm 0;
+  }
+  .dossier-row + .dossier-row { border-top: 1px solid currentColor; }
+  .dossier-row dt {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .dossier-row dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+
+  .locale-block { margin: 5mm 0 8mm; }
+  .locale-en { padding: 1.5mm 0 1.5mm 4.5mm; }
+  .locale-h { font-size: 12.5pt !important; margin-top: 0 !important; }
+
+  ol.points {
+    list-style: decimal;
+    list-style-position: inside;
+    padding: 0;
+    margin: 4mm 0 8mm;
+  }
+  ol.points > li,
+  .point {
+    display: block;
+    margin: 0 0 7mm;
+    padding: 5.5mm 6mm 6mm;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .point-title {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 3mm;
+    padding: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .point-body {
+    margin: 0;
+    padding: 0;
+  }
+  ol.points > li > strong:first-child {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 2.8mm;
+  }
+  ul > li {
+    break-inside: auto;
+    page-break-inside: auto;
+    margin-bottom: 4.5mm;
+  }
+
+
+  body { color: #1f1b16; background: #fffdf8; }
+  .sheet { background: #fffdf8; }
+  .score-sheet { background: #fffdf8; }
+  h2.section-title, h2 { border-bottom: 1px solid #d8c49a; color: #14110e; }
+  .h-num { color: #8a6a28; }
+  h3 { color: #4a4032; }
+  a { color: #8a6a28; }
+  hr { border-top: 1px solid #e6dcc8; }
+  blockquote { border-left: 2px solid #c4a35a; background: #f7f1e6; color: #4a4338; }
+  pre, p code, li code { background: #f3eee3; }
+  th { background: #f3eee3; color: #2c261e; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; }
+  td { border-bottom: 1px solid #eee6d6; }
+  .cover { background: linear-gradient(180deg, #f4ead6 0%, #fffdf8 72%); color: #1f1b16; }
+  .cover .brand, .cover-lang, .cover-glyph-wrap, .cover-orientation, .cover-dossier, .cover-score { color: #8a6a28; }
+  .cover-lang, .cover-glyph-wrap { border-color: #d8c49a; }
+  .cover-facts { border-top-color: #d8c49a; }
+  .cover-chips span { color: #6a5c45; border-color: #d8c49a; }
+  .cover-fact .k { color: #8a6a28; }
+  .dossier { background: #f7f1e6; }
+  .dossier-row + .dossier-row { border-top-color: #e6dcc8; }
+  .dossier-row dt { color: #8a6a28; }
+  .locale-en { border-left: 2px solid #d8c49a; color: #5a5348; }
+  ol.points > li { background: #f7f1e6; border-left: 2px solid #c4a35a; }
+  .doc-banner { border-bottom: 1px solid #d8c49a; }
+  .doc-banner .kicker { color: #8a6a28; }
+
+
+  @media screen {
+    html { background: #171717 !important; }
+    body {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 210mm !important;
+      max-width: 210mm !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      background: transparent !important;
+    }
+    .cover {
+      margin: 0;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .sheet, .score-sheet {
+      padding: 20mm 18mm 24mm !important;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .score-sheet { min-height: 297mm; }
+  }
+  @media print {
+    html, body {
+      display: block;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cover { margin: 0; box-shadow: none; }
+    .sheet, .score-sheet { padding: 0 !important; box-shadow: none; min-height: 0; }
+    .score-sheet:first-child { padding: 16mm 15mm 18mm !important; }
+  }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <header class="cover-head">
+      <div class="brand">Protocole Nomos · AEGIS · Léo Conesa</div>
+      <div class="cover-lang">FR</div>
+    </header>
+    <div class="cover-hero">
+      <div class="cover-glyph-wrap">🦅</div>
+      
+      
+      
+    </div>
+    <footer class="cover-foot">
+      <h1>Matrice pour Dire Non — Quota « Oui » / Trimestre (condensed)</h1>
+      <p class="cover-dossier">matrice-dire-non-fondateur-condensed</p>
+      
+      
+      <div class="cover-facts"><div class="cover-fact"><span class="k">Stade</span><span class="v">brouillon</span></div><div class="cover-fact"><span class="k">Domaine</span><span class="v">BUS</span></div></div>
+    </footer>
+  </section>
+  
+  <main class="sheet">
+    <article class="doc"><h2 class="section-title"><span class="h-text">Protégez 78 % de votre bande passante en 7 jours : la matrice pour dire non sans fermer de portes</span></h2>
+<p>
+Par <strong>Léo Conesa</strong> · Mise à jour décembre 2026 · Suite cognitive <strong>AEGIS</strong> (<a href="https://aegis.humancatalystbeacon.com">aegis.humancatalystbeacon.com</a>)
+</p>
+<h2 class="section-title"><span class="h-text">Page 1 — Verdict d'abord : l'essentiel en 60 secondes</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Le diagnostic</dt><dd>Dire oui « juste pour voir » à des podcasts, partenariats ou cafés réseau hors-périmètre sature votre agenda en six semaines. Au-delà de 6 engagements externes hors-roadmap sur 90 jours, vous perdez en moyenne <strong>18 à 25 heures par mois</strong> en préparation, relances et rupture de concentration.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>La règle de structure</dt><dd>Plafonnez vos nouveaux engagements externes à <strong>3 « oui » maximum par trimestre</strong>, imposez un <strong>sas de 48 heures</strong> avant toute réponse positive et utilisez <strong>3 scripts de refus</strong> prêts à copier.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Le résultat en 7 jours</dt><dd>Protection de <strong>78 %</strong> de votre bande passante stratégique et livraison dans les temps de vos 3 chantiers P1 du trimestre.</dd></div>
+</dl>
+<table><thead><tr><th>Indicateur clé</th><th>Valeur / Seuil</th><th>Impact opérationnel</th></tr></thead><tbody><tr><td>Quota trimestriel maximal</td><td>3 « oui » / 90 jours</td><td>Protège 78 % de la bande passante dirigeant</td></tr><tr><td>Seuil de dérive</td><td>&amp;gt; 6 engagements externes</td><td>18 à 25 heures/mois brûlées en dispersion</td></tr><tr><td>Sas anti-oui à chaud</td><td>48 heures</td><td>Zéro accord oral en fin d'appel ou d'événement</td></tr></tbody></table>
+<dl class="dossier">
+<div class="dossier-row"><dt>Utilisez le calculateur AEGIS</dt><dd><a href="https://aegis.humancatalystbeacon.com/tools/founder-prioritization-matrix/run">Founder Prioritization Matrix</a></dd></div>
+</dl>
+<p>
+Un quota de 3 « oui » structurants par trimestre protège 78 % de votre bande passante ; au-delà de 6 engagements hors-roadmap sur 90 jours, vous perdez 18 à 25 heures par mois en dispersion invisible. Scorez chaque sollicitation avant de répondre.
+</p>
+<h2 class="section-title"><span class="h-text">Page 2 — Partie 1 : Fondations (Checklist Quota « Oui »</span></h2>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Quota maximal</strong></p><p class="point-body">: 3 « oui » structurants externes par trimestre (90 jours).</p></li>
+<li class="point"><p class="point-title"><strong>Audit</strong></p><p class="point-body">des 15 derniers « oui » sur 60 jours (préparation + exécution + suivi).</p></li>
+<li class="point"><p class="point-title"><strong>Un dedans, un dehors</strong></p><p class="point-body">si quota atteint.</p></li>
+<li class="point"><p class="point-title"><strong>Seuils d'entrée</strong></p><p class="point-body">: podcast &amp;gt; 2 000 auditeurs ICP ; partenariat &amp;gt; 30 000 € de pipe / 90 j.</p></li>
+<li class="point"><p class="point-title"><strong>Zéro « oui mou »</strong></p><p class="point-body">— mémo 4 lignes au lieu d'appel exploratoire.</p></li>
+<li class="point"><p class="point-title"><strong>3 scripts</strong></p><p class="point-body">podcast / partenariat / café réseau.</p></li>
+<li class="point"><p class="point-title"><strong>Sas 48 h</strong></p><p class="point-body">— aucun accord à chaud.</p></li>
+<li class="point"><p class="point-title"><strong>Délégation</strong></p><p class="point-body">du premier filtre (70 % écartés).</p></li>
+<li class="point"><p class="point-title"><strong>Coût inversé roadmap</strong></p><p class="point-body">— <a href="https://aegis.humancatalystbeacon.com/tools/cost-of-delayed-decision-calculator/run">Cost of Delayed Decision Calculator</a>.</p></li>
+<li class="point"><p class="point-title"><strong>Trace</strong></p><p class="point-body">refus/oui — <a href="https://aegis.humancatalystbeacon.com/tools/founder-prioritization-matrix">Matrice P1–P5</a>.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 3 — Scripts de refus &amp; Summary Part 1</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Podcast hors-cible</dt><dd>« Merci pour l'invitation. Ce trimestre, j'ai gelé mes prises de parole pour [Priorité P1]. Je ne peux pas accepter pour le moment. »</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Partenariat prématuré</dt><dd>« Quota partenariats complet, roadmap verrouillée jusqu'au [Date]. Sans [seuil] validé, je décline franchement. »</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Café</dt><dd>« Pas d'appel sans arbitrage précis — envoyez 4 lignes, réponse sous 48 h. »</dd></div>
+</dl>
+<h3>Summary Partie 1 — 5 vérifications</h3>
+<ol class="points">
+<li class="point"><p class="point-body">Quota 3 « oui » affiché en tête de matrice.</p></li>
+<li class="point"><p class="point-body">Audit 60 jours (heures cachées).</p></li>
+<li class="point"><p class="point-body">Seuils d'entrée chiffrés.</p></li>
+<li class="point"><p class="point-body">3 scripts en raccourcis.</p></li>
+<li class="point"><p class="point-body">Sas 48 h actif.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 4 — Comparatif : Opportunisme vs Filtre manuel vs Matrice AEGIS</span></h2>
+<table><thead><tr><th>Critère</th><th>Opportunisme</th><th>Filtre manuel</th><th>Matrice AEGIS</th></tr></thead><tbody><tr><td>« Oui » hors-roadmap / trim.</td><td>8–15</td><td>4–6</td><td>3 max</td></tr><tr><td>Heures/mois externes</td><td>20–35 h</td><td>10–15 h</td><td>4–6 h ICP</td></tr><tr><td>Sans ROI mesurable</td><td>&amp;gt; 70 %</td><td>35–45 %</td><td>&amp;lt; 10 %</td></tr><tr><td>FOMO / culpabilité</td><td>Élevé</td><td>Moyen</td><td>Faible</td></tr><tr><td>Impact P1</td><td>Retard 4–8 sem.</td><td>1–2 sem.</td><td>Dans les temps</td></tr></tbody></table>
+<dl class="dossier">
+<div class="dossier-row"><dt>Liens</dt><dd><a href="https://aegis.humancatalystbeacon.com/tools/ceo-decision-fatigue-index/run">Calculateur charge décisionnelle</a> · <a href="https://aegis.humancatalystbeacon.com/blog/7-jours-reprendre-main-arbitrages-du-soir">Arbitrages du soir</a></dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 5 — Trois cas chiffrés</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Cas 1 — Podcasts (18 sal.)</dt><dd>9 oui = 36 h (9–14 k€), 0 client → quota 2 ICP + Script 1 → <strong>26 h récupérées</strong>.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Cas 2 — Co-marketing (35 sal.)</dt><dd>45 h ComEx + 120 h ing. = <strong>24–38 k€</strong>, 2 leads → seuil 30 k€ pipe + Script 2.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Cas 3 — Feature client (4,2 M€ CA)</dt><dd>55 h non facturées (<strong>6,5–9,5 k€</strong>) + 14 h crise → sas 48 h + P1–P5.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 6 — Partie 2 : Gouvernance &amp; Déclencheurs AEGIS</span></h2>
+<ul>
+<li><strong>Jour 1 trimestre :</strong> allouer les 3 jetons « Oui ».</li>
+<li><strong>Lundi 10 min :</strong> tri matrice + refus script &amp;lt; 24 h.</li>
+<li><strong>Jeudi 16 h 30 :</strong> audit « oui » informels (un dedans/un dehors).</li>
+<li><strong>Fin trimestre :</strong> audit ROI des 3 « oui ».</li>
+</ul>
+<dl class="dossier">
+<div class="dossier-row"><dt>LOGOS</dt><dd>hésitation &amp;gt; 48 h sur invitation flatteuse hors critères (10 min vocal).</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Diagnostic</dt><dd><a href="https://aegis.humancatalystbeacon.com/quiz">30 questions</a> si quota explose deux trimestres de suite.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 7 — Summary Part 2 : 7 règles d'or</span></h2>
+<ol class="points">
+<li class="point"><p class="point-body">Trois jetons « Oui » au Jour 1.</p></li>
+<li class="point"><p class="point-body">Un dedans, un dehors.</p></li>
+<li class="point"><p class="point-body">Tri lundi + refus 24 h.</p></li>
+<li class="point"><p class="point-body">Zéro appel sans 4 lignes.</p></li>
+<li class="point"><p class="point-body">70 % filtrés en amont.</p></li>
+<li class="point"><p class="point-body">LOGOS si hésitation &amp;gt; 48 h.</p></li>
+<li class="point"><p class="point-body">Revue t0t1 trimestrielle.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 8 — FAQ</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Image si je dis non ?</dt><dd>Refus factuel &amp;lt; 48 h respecté.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Amorçage &amp;lt; 10 pers. ?</dt><dd>3 paris à fond &amp;gt; 12 initiatives dispersées.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Investisseur insiste ?</dt><dd>Quel P1 mettre en pause ou report trimestre suivant.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Insistance après refus ?</dt><dd>Contrainte de capacité, pas de débat.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Matrice vs to-do ?</dt><dd>Matrice bloque en amont.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Conseil juridique/médical ?</dt><dd>Non.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 9 — Conclusion, CTA &amp; Disclaimer</span></h2>
+<ol class="points">
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/tools/founder-prioritization-matrix/run">Founder Prioritization Matrix</a></p></li>
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/quiz">Diagnostic 30 questions</a></p></li>
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/pricing">Tarifs AEGIS &amp; LOGOS</a></p></li>
+</ol>
+<dl class="dossier">
+<div class="dossier-row"><dt>Article détaillé</dt><dd><a href="https://aegis.humancatalystbeacon.com/blog/matrice-dire-non-fondateur">Matrice pour dire non</a></dd></div>
+</dl>
+<h3>Avertissement</h3>
+<p>
+Les matrices, scripts, calculateurs et diagnostics AEGIS sont des outils d'aide à la décision pour CEO et fondateurs. Aucun conseil juridique, fiscal, financier réglementé, ni avis médical ou thérapeutique.
+</p></article>
+  </main>
+</body>
+</html>

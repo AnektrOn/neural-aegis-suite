@@ -10,21 +10,15 @@ import {
 import { cn } from "@/lib/utils";
 import { toolsSecondaryButton } from "./toolsDesign";
 
-export function CeoProfileBanner({
-  className,
-  onEdit,
-}: {
-  className?: string;
-  onEdit?: () => void;
-}) {
+export function CeoProfileBanner({ className }: { className?: string }) {
   const { t } = useLanguage();
   const profile = getCeoProfile();
   if (!profile) {
     return (
-      <button type="button" onClick={onEdit} className={cn(toolsSecondaryButton, "border-dashed", className)}>
+      <Link to="/tools/profile" className={cn(toolsSecondaryButton, "border-dashed", className)}>
         <UserRound className="h-3.5 w-3.5" aria-hidden />
         {t("tools.calibrateMyProfile")}
-      </button>
+      </Link>
     );
   }
 

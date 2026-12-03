@@ -29,3 +29,5 @@ project_id = "snexvoxguqtokyjascyv"
     verify_jwt = true
   [functions.notify-executive-onboarding-complete]
     verify_jwt = false
+  [functions.send-transactional-guide]
+    verify_jwt = false

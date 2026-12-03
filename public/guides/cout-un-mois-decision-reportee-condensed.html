@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>cout-un-mois-decision-reportee-condensed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+  @page { size: A4 portrait; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    max-width: 210mm;
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    font-family: "Barlow", "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.68;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  img, svg, table, pre, blockquote, ul, ol, dl, p, li, h1, h2, h3, h4, section, article, main {
+    max-width: 100%;
+  }
+  img { height: auto; border-radius: 3px; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 20mm 24mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4mm 8mm;
+    margin-bottom: 0;
+  }
+  .brand {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    min-width: 0;
+    flex: 1 1 60%;
+    overflow-wrap: break-word;
+  }
+  .cover-lang {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.5mm;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    flex: 0 1 auto;
+  }
+  .cover-hero { padding: 18mm 0; min-width: 0; }
+  .cover-glyph-wrap {
+    width: 16mm;
+    height: 16mm;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 13pt;
+    margin-bottom: 8mm;
+  }
+  .cover-orientation {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 4mm;
+  }
+  .cover-user {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34pt;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-foot { min-width: 0; }
+  .cover-foot h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 5mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-dossier {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 7mm;
+    overflow-wrap: break-word;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    line-height: 1.65;
+    margin: 0 0 8mm;
+  }
+  .cover-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+    margin: 0 0 10mm;
+  }
+  .cover-chips span {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.2mm;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .cover-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8mm 12mm;
+    margin: 0;
+    padding-top: 8mm;
+    border-top: 1px solid currentColor;
+  }
+  .cover-fact {
+    flex: 1 1 calc(50% - 8mm);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cover-fact .k {
+    display: block;
+    font-family: "DM Mono", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0 0 2.5mm;
+  }
+  .cover-fact .v { display: block; font-size: 10.5pt; overflow-wrap: break-word; }
+
+  .sheet { padding: 0; width: 210mm; }
+  .score-sheet {
+    width: 210mm;
+    padding: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-score {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.06em;
+    margin: 4mm 0 0;
+    opacity: 0.9;
+  }
+  .score-kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    margin: 0 0 8mm;
+  }
+  .score-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7mm;
+    justify-items: stretch;
+  }
+  .score-radar {
+    width: min(100%, 138mm);
+    margin: 0 auto;
+  }
+  .score-radar-svg { width: 100%; height: auto; display: block; }
+  .score-table { width: 100%; font-size: 9pt; margin: 0; table-layout: auto; }
+  .score-table th { padding: 2mm 2.5mm; }
+  .score-table td { padding: 2.2mm 2.5mm; }
+  .score-rank, .score-num { font-family: "DM Mono", monospace; white-space: nowrap; }
+  .score-table th:nth-child(3), .score-table td:nth-child(3),
+  .score-table th:nth-child(4), .score-table td:nth-child(4) { text-align: right; width: 18mm; }
+  .score-table tbody tr:nth-child(-n+3) td { font-weight: 500; }
+  .doc { width: 100%; }
+  .doc + .doc { break-before: page; page-break-before: always; padding-top: 2mm; }
+  .doc-banner { margin: 0 0 10mm; padding-bottom: 6mm; }
+  .doc-banner .kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 4mm;
+  }
+  .doc-banner h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    line-height: 1.35;
+    margin: 0 0 4mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.38;
+    overflow-wrap: break-word;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h1 { font-size: 18pt; margin: 0 0 7mm; }
+  h2.section-title, h2 {
+    display: block;
+    margin: 11mm 0 6mm;
+    padding-bottom: 3.5mm;
+    font-size: 14pt;
+  }
+  .h-num {
+    font-family: "DM Mono", monospace;
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    margin-right: 2.5mm;
+  }
+  .h-num::after { content: "."; }
+  h3 {
+    font-size: 12.5pt;
+    margin: 8mm 0 4.5mm;
+  }
+  h4 {
+    font-family: "Barlow", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 7mm 0 3.5mm;
+  }
+  p {
+    margin: 0 0 4.2mm;
+    orphans: 3;
+    widows: 3;
+  }
+  ul, ol {
+    margin: 1mm 0 6mm;
+    padding: 0 0 0 5.5mm;
+    list-style-position: outside;
+  }
+  li {
+    margin-bottom: 3.2mm;
+    padding-left: 1mm;
+    orphans: 3;
+    widows: 3;
+    overflow-wrap: break-word;
+  }
+  li.task { list-style: none; margin-left: 0; padding-left: 0; }
+  li.task::before { content: "☐  "; }
+  li.task.done::before { content: "☑  "; }
+  blockquote {
+    margin: 6mm 0 8mm;
+    padding: 4.5mm 5.5mm;
+    break-inside: auto;
+  }
+  blockquote p { margin: 0 0 3mm; }
+  blockquote p:last-child { margin: 0; }
+  pre {
+    margin: 5mm 0 7mm;
+    padding: 4.5mm 5mm;
+    font-family: "DM Mono", Menlo, monospace;
+    font-size: 8pt;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  code { font-family: "DM Mono", Menlo, monospace; font-size: 0.88em; }
+  p code, li code { padding: 0.4mm 1.2mm; border-radius: 2px; }
+  hr { border: none; margin: 8mm 0; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 5mm 0 8mm;
+    font-size: 9pt;
+  }
+  th, td { text-align: left; padding: 2.6mm 3mm; vertical-align: top; overflow-wrap: break-word; }
+
+  .dossier {
+    margin: 0 0 10mm;
+    padding: 6.5mm 7mm;
+  }
+  .dossier-row {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 2.5mm 5mm;
+    padding: 3mm 0;
+  }
+  .dossier-row + .dossier-row { border-top: 1px solid currentColor; }
+  .dossier-row dt {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .dossier-row dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+
+  .locale-block { margin: 5mm 0 8mm; }
+  .locale-en { padding: 1.5mm 0 1.5mm 4.5mm; }
+  .locale-h { font-size: 12.5pt !important; margin-top: 0 !important; }
+
+  ol.points {
+    list-style: decimal;
+    list-style-position: inside;
+    padding: 0;
+    margin: 4mm 0 8mm;
+  }
+  ol.points > li,
+  .point {
+    display: block;
+    margin: 0 0 7mm;
+    padding: 5.5mm 6mm 6mm;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .point-title {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 3mm;
+    padding: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .point-body {
+    margin: 0;
+    padding: 0;
+  }
+  ol.points > li > strong:first-child {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 2.8mm;
+  }
+  ul > li {
+    break-inside: auto;
+    page-break-inside: auto;
+    margin-bottom: 4.5mm;
+  }
+
+
+  body { color: #1f1b16; background: #fffdf8; }
+  .sheet { background: #fffdf8; }
+  .score-sheet { background: #fffdf8; }
+  h2.section-title, h2 { border-bottom: 1px solid #d8c49a; color: #14110e; }
+  .h-num { color: #8a6a28; }
+  h3 { color: #4a4032; }
+  a { color: #8a6a28; }
+  hr { border-top: 1px solid #e6dcc8; }
+  blockquote { border-left: 2px solid #c4a35a; background: #f7f1e6; color: #4a4338; }
+  pre, p code, li code { background: #f3eee3; }
+  th { background: #f3eee3; color: #2c261e; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; }
+  td { border-bottom: 1px solid #eee6d6; }
+  .cover { background: linear-gradient(180deg, #f4ead6 0%, #fffdf8 72%); color: #1f1b16; }
+  .cover .brand, .cover-lang, .cover-glyph-wrap, .cover-orientation, .cover-dossier, .cover-score { color: #8a6a28; }
+  .cover-lang, .cover-glyph-wrap { border-color: #d8c49a; }
+  .cover-facts { border-top-color: #d8c49a; }
+  .cover-chips span { color: #6a5c45; border-color: #d8c49a; }
+  .cover-fact .k { color: #8a6a28; }
+  .dossier { background: #f7f1e6; }
+  .dossier-row + .dossier-row { border-top-color: #e6dcc8; }
+  .dossier-row dt { color: #8a6a28; }
+  .locale-en { border-left: 2px solid #d8c49a; color: #5a5348; }
+  ol.points > li { background: #f7f1e6; border-left: 2px solid #c4a35a; }
+  .doc-banner { border-bottom: 1px solid #d8c49a; }
+  .doc-banner .kicker { color: #8a6a28; }
+
+
+  @media screen {
+    html { background: #171717 !important; }
+    body {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 210mm !important;
+      max-width: 210mm !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      background: transparent !important;
+    }
+    .cover {
+      margin: 0;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .sheet, .score-sheet {
+      padding: 20mm 18mm 24mm !important;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .score-sheet { min-height: 297mm; }
+  }
+  @media print {
+    html, body {
+      display: block;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cover { margin: 0; box-shadow: none; }
+    .sheet, .score-sheet { padding: 0 !important; box-shadow: none; min-height: 0; }
+    .score-sheet:first-child { padding: 16mm 15mm 18mm !important; }
+  }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <header class="cover-head">
+      <div class="brand">Protocole Nomos · AEGIS · Léo Conesa</div>
+      <div class="cover-lang">FR</div>
+    </header>
+    <div class="cover-hero">
+      <div class="cover-glyph-wrap">🦅</div>
+      
+      
+      
+    </div>
+    <footer class="cover-foot">
+      <h1>Coût d'un mois de décision reportée — Protocole Date Butoir (condensed)</h1>
+      <p class="cover-dossier">cout-un-mois-decision-reportee-condensed</p>
+      
+      
+      <div class="cover-facts"><div class="cover-fact"><span class="k">Stade</span><span class="v">brouillon</span></div><div class="cover-fact"><span class="k">Domaine</span><span class="v">BUS</span></div></div>
+    </footer>
+  </section>
+  
+  <main class="sheet">
+    <article class="doc"><h2 class="section-title"><span class="h-text">Chiffrez le coût d'un mois de décision reportée : reprenez le contrôle en 7 jours (sans attendre « plus de certitude »)</span></h2>
+<p>
+Par <strong>Léo Conesa</strong> · Mise à jour décembre 2026 · Suite cognitive <strong>AEGIS</strong> (<a href="https://aegis.humancatalystbeacon.com">aegis.humancatalystbeacon.com</a>)
+</p>
+<h2 class="section-title"><span class="h-text">Page 1 — Verdict d'abord : l'essentiel en 60 secondes</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Le diagnostic</dt><dd>L'inaction n'est jamais une pause gratuite. Sur une décision critique de 100 000 € d'enjeu, 30 jours de report détruisent ou diffèrent en moyenne <strong>18 000 € à 34 000 €</strong> de valeur nette — et cette facture <strong>double entre le 2e et le 3e mois</strong> par effet composé.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>La règle de structure</dt><dd>Posez une <strong>date butoir calendaire ferme</strong> sur tout dossier ouvert depuis plus de 14 jours, chiffrez les <strong>4 composantes du retard</strong> et appliquez la règle des <strong>70 % d'information suffisante</strong>.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Le résultat sur 1 à 3 mois</dt><dd>Suppression de la majorité des réunions de contournement, division par 3 du délai de verdict (7 jours max) et arrêt de l'hémorragie financière avant le 2e mois.</dd></div>
+</dl>
+<table><thead><tr><th>Indicateur clé</th><th>Valeur / Seuil</th><th>Impact opérationnel</th></tr></thead><tbody><tr><td>Coût d'inaction à 1 mois</td><td>18 000 € – 34 000 €</td><td>Pour un enjeu critique de 100 000 €</td></tr><tr><td>Effet composé à 3 mois</td><td>72 000 € – 130 000 €</td><td>Opportunité + friction + dégradation + réversibilité</td></tr><tr><td>Seuil de déclenchement</td><td>70 % d'information</td><td>3 données manquantes max avant de trancher</td></tr></tbody></table>
+<dl class="dossier">
+<div class="dossier-row"><dt>Utilisez le calculateur AEGIS</dt><dd><a href="https://aegis.humancatalystbeacon.com/tools/cost-of-delayed-decision-calculator/run">Cost of Delayed Decision Calculator</a></dd></div>
+</dl>
+<p>
+Un mois de report sur une décision critique de 100 000 € d'enjeu coûte en moyenne 18 000 € à 34 000 € dès les 30 premiers jours — et double dès le 3e mois. Calculez votre facture avant votre prochain comité.
+</p>
+<h2 class="section-title"><span class="h-text">Page 2 — Partie 1 : Fondations (Checklist Date Butoir &amp; 4 Composantes)</span></h2>
+<p>
+Appliquez ces dix points durant les sept premiers jours sur tout dossier bloqué depuis plus de dix jours :
+</p>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Recenser les 5 dossiers en suspens</strong></p><p class="point-body">depuis plus de 14 jours (stratégie, RH, commercial, budget).</p></li>
+<li class="point"><p class="point-title"><strong>Date butoir ferme</strong></p><p class="point-body">à chaque dossier (jour et heure non négociables).</p></li>
+<li class="point"><p class="point-title"><strong>Composante 1 — Coût d'opportunité mensuel</strong></p><p class="point-body">: CA différé, économie ou marge bloquée sur 30 jours.</p></li>
+<li class="point"><p class="point-title"><strong>Composante 2 — Friction</strong></p><p class="point-body">: heures ComEx / managers consommées à contourner l'absence de verdict.</p></li>
+<li class="point"><p class="point-title"><strong>Composante 3 — Dégradation silencieuse</strong></p><p class="point-body">: rétention, désengagement, dérive trésorerie.</p></li>
+<li class="point"><p class="point-title"><strong>Composante 4 — Renchérissement de la correction</strong></p><p class="point-body">à t0+90 vs aujourd'hui.</p></li>
+<li class="point"><p class="point-title"><strong>Seuil 70 % d'information</strong></p><p class="point-body">: 3 données manquantes max ; sinon vous tranchez à la date butoir.</p></li>
+<li class="point"><p class="point-title"><strong>Propriétaire unique</strong></p><p class="point-body">: mémo 4 lignes + décideur via registre de délégation souveraine.</p></li>
+<li class="point"><p class="point-title"><strong>Plan de sortie pré-écrit</strong></p><p class="point-body">: Option A (agir) ou B (renoncer) — « semaine prochaine » interdit.</p></li>
+<li class="point"><p class="point-title"><strong>Matrice P1–P5</strong></p><p class="point-body">: verdict + revue à 30 jours — <a href="https://aegis.humancatalystbeacon.com/tools/founder-prioritization-matrix">Matrice d'arbitrage P1–P5</a>.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 3 — Les 4 composantes du coût d'inaction &amp; Summary Part 1</span></h2>
+<ul>
+<li><strong>Coût d'opportunité :</strong> gain net non encaissé sur 30 jours (hausse tarifaire différée, canal déficitaire non coupé, poste vacant).</li>
+<li><strong>Coût de friction :</strong> 3 à 8 h/semaine en réunions de contournement et relances.</li>
+<li><strong>Coût de dégradation :</strong> démobilisation des meilleurs éléments, érosion rétention client.</li>
+<li><strong>Coût de réversibilité :</strong> renchérissement du ticket (indemnités, dette technique, chasse en urgence).</li>
+</ul>
+<h3>Summary Partie 1 — 5 vérifications avant de verrouiller vos dates butoirs</h3>
+<ol class="points">
+<li class="point"><p class="point-body">Inventaire &amp;gt; 14 jours bouclé (top 5 dossiers listés).</p></li>
+<li class="point"><p class="point-body">Coût mensuel calculé (4 composantes) via le calculateur.</p></li>
+<li class="point"><p class="point-body">Date butoir calendaire sur chaque décision critique.</p></li>
+<li class="point"><p class="point-body">Seuil 70 % acté par écrit (3 données manquantes max).</p></li>
+<li class="point"><p class="point-body">Option « statu quo mou » supprimée (action ou abandon explicite).</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 4 — Comparatif : Attendre « plus de clarté » vs Date butoir P1–P5 vs AEGIS</span></h2>
+<table><thead><tr><th>Critère opérationnel</th><th>Attendre « plus de clarté »</th><th>Date butoir manuelle</th><th>Suite cognitive AEGIS</th></tr></thead><tbody><tr><td>Délai moyen dossier P1–P2</td><td>45 à 120 jours</td><td>14 à 21 jours</td><td>7 jours max</td></tr><tr><td>Visibilité 4 composantes</td><td>Nulle</td><td>Partielle</td><td>Immédiate (1–3 mois)</td></tr><tr><td>Taux de glissement</td><td>&amp;gt; 65 % repoussés</td><td>25 à 35 %</td><td>&amp;lt; 10 %</td></tr><tr><td>Charge émotionnelle</td><td>Évitement en prudence</td><td>Volonté du dirigeant</td><td>LOGOS + biais</td></tr><tr><td>Impact financier à 90 j</td><td>−55k à −150k €</td><td>−15k à −30k €</td><td>Récupération dès mois 1</td></tr></tbody></table>
+<dl class="dossier">
+<div class="dossier-row"><dt>Outils</dt><dd><a href="https://aegis.humancatalystbeacon.com/tools/ceo-decision-fatigue-index/run">Calculateur de charge décisionnelle</a> · <a href="https://aegis.humancatalystbeacon.com/blog/7-jours-reprendre-main-arbitrages-du-soir">7 jours — arbitrages du soir</a></dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 5 — Scénarios 1 à 3 mois : l'effet composé du retard</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Scénario A — Cadre commercial clé (30 sal., 3,2 M€ CA)</dt><dd>Mois 1 : 14–19 k€ (24 h dirigeant) · Mois 2 : 34–48 k€ (55 h) · Mois 3 : 72–105 k€.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Scénario B — Repositionnement tarifaire +18 % B2B (80 clients)</dt><dd>Mois 1 : 21–28 k€ · Mois 2 : 45–60 k€ · Mois 3 : 75–98 k€.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Scénario C — Ligne produit déficitaire (50 sal.)</dt><dd>Mois 1 : 18–24 k€ (160 h ing.) · Mois 2 : 40–52 k€ · Mois 3 : 85–130 k€.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 6 — Partie 2 : Gouvernance des dates butoirs &amp; Déclencheurs AEGIS</span></h2>
+<p>
+<strong>Semaine type anti-inaction :</strong>
+</p>
+<ul>
+<li><strong>Lundi 9 h–9 h 30 :</strong> compteur d'âge ; &amp;gt; 10 j = alerte ; &amp;gt; 14 j = date butoir mardi suivant.</li>
+<li><strong>Mardi 9 h–11 h :</strong> comité verdict P1–P2 (10 min/dossier, mémo 4 lignes, seuil 70 %).</li>
+<li><strong>Jeudi 16 h 30–17 h :</strong> audit 4 composantes sur nouveaux blocages.</li>
+<li><strong>Vendredi 10 h–11 h :</strong> revue longitudinale t0t1 à 30 jours.</li>
+</ul>
+<dl class="dossier">
+<div class="dossier-row"><dt>LOGOS</dt><dd>dossier P1 au-delà de la 1re date butoir malgré mémo complet (débrief vocal 10 min).</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Diagnostic 30 questions</dt><dd><a href="https://aegis.humancatalystbeacon.com/quiz">Diagnostic en 30 questions</a> si même catégorie de décisions reportée deux mois de suite.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 7 — Summary Part 2 : les 7 règles d'or contre l'inaction chronique</span></h2>
+<ol class="points">
+<li class="point"><p class="point-body">Plafond d'âge <strong>14 jours</strong> sur P1–P2.</p></li>
+<li class="point"><p class="point-title"><strong>Facture mensuelle</strong></p><p class="point-body">affichée pour tout report en ComEx.</p></li>
+<li class="point"><p class="point-body">Seuil d'information <strong>70 %</strong>.</p></li>
+<li class="point"><p class="point-title"><strong>Comité de verdict le mardi</strong></p><p class="point-body">matin.</p></li>
+<li class="point"><p class="point-title"><strong>Propriétaire unique</strong></p><p class="point-body">nommé.</p></li>
+<li class="point"><p class="point-title"><strong>Débriefing LOGOS</strong></p><p class="point-body">sur dépassement de date butoir.</p></li>
+<li class="point"><p class="point-title"><strong>Revue t0t1</strong></p><p class="point-body">à 30 et 90 jours.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 8 — Foire aux questions (FAQ)</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Chiffrer sans compta analytique fine ?</dt><dd>Fourchettes : salaire chargé × heures perdues, marge différée, coût de remplacement.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Risque à 70 % d'information ?</dt><dd>Le vrai risque : payer 100 % du coût d'inaction 60–90 j pour 10 % de certitude en plus.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Donnée manquante à la date butoir ?</dt><dd>Délai 48–72 h + décision automatique si absence.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Associé qui bloque ?</dt><dd>Chiffrez les 4 composantes ensemble sur le calculateur.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>KPI vs registre AEGIS ?</dt><dd>KPI = passé ; AEGIS = décisions en attente, âge, coût 1–3 mois.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Conseil juridique</dt><dd>Non.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 9 — Conclusion, 3 CTA &amp; Disclaimer</span></h2>
+<ol class="points">
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/tools/cost-of-delayed-decision-calculator/run">Calculez le coût d'un dossier bloqué</a></p></li>
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/quiz">Diagnostic gratuit 30 questions</a></p></li>
+<li class="point"><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/pricing">Tarifs AEGIS &amp; LOGOS</a></p></li>
+</ol>
+<dl class="dossier">
+<div class="dossier-row"><dt>Article détaillé</dt><dd><a href="https://aegis.humancatalystbeacon.com/blog/cout-un-mois-decision-reportee">Coût d'un mois de décision reportée</a></dd></div>
+</dl>
+<h3>Avertissement</h3>
+<p>
+Les calculateurs, matrices P1–P5, diagnostics et contenus AEGIS constituent des outils d'aide à la décision et de gouvernance pour CEO et fondateurs. Ils ne constituent pas un conseil juridique, fiscal, financier réglementé, ni un avis médical, psychologique ou thérapeutique.
+</p></article>
+  </main>
+</body>
+</html>

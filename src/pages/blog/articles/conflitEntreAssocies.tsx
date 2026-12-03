@@ -14,6 +14,11 @@ function ConflitAssociesFr() {
         </p>
       </blockquote>
 
+      <p>
+        Protocole court BOFU :{" "}
+        <Link to="/solutions/co-founder-dispute-resolution">résolution conflit associés avant l&apos;avocat</Link>.
+      </p>
+
       <h2>Dimanche 23 h : l&apos;email que vous n&apos;avez pas encore envoyé</h2>
       <p>
         La maison est silencieuse. Votre conjoint est couché. Sur l&apos;écran du portable, le brouillon grossit depuis

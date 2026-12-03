@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createServer, type Plugin } from "vite";
+import { createServer } from "vite";
 import type { ReactNode } from "react";
 import {
   buildHttp404PageRecords,
@@ -55,7 +55,7 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
   );
 }
 
-async function loadDynamicIndexablePages(root: string): Promise<SeoPageRecord[]> {
+export async function loadDynamicIndexablePages(root: string): Promise<SeoPageRecord[]> {
   const server = await createServer({
     root,
     configFile: false,
@@ -137,6 +137,54 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
       renderBody: (locale: "fr") => unknown;
     }[];
 
+    const comparatives = await server.ssrLoadModule("/src/pages/comparatives/comparativeRegistry.ts");
+    const comparativePages = comparatives.listComparativePages() as {
+      path: string;
+      title: { fr: string };
+      excerpt: { fr: string };
+      seo: { fr: { title: string; description: string } };
+      publishedAt?: string;
+      lastVerified?: string;
+      renderBody: (locale: "fr") => unknown;
+    }[];
+
+    if (comparativePages.length) {
+      pages.push({
+        route: "/comparatifs",
+        indexable: true,
+        title: comparatives.COMPARATIVES_HUB_SEO.fr.title,
+        description: comparatives.COMPARATIVES_HUB_SEO.fr.description,
+        ogTitle: comparatives.COMPARATIVES_HUB_SEO.fr.title,
+        h1: comparatives.COMPARATIVES_HUB_SEO.fr.h1,
+        canonical: "https://aegis.humancatalystbeacon.com/comparatifs",
+        ogLocale: "fr_FR",
+        ogImage: SEO_OG_IMAGE,
+        prerenderBody: `<main><h1>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.h1)}</h1><p>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.description)}</p><ul>${comparativePages
+          .map(
+            (p) =>
+              `<li><a href="${p.path}">${esc(p.title.fr)}</a> — ${esc(p.excerpt.fr)}</li>`,
+          )
+          .join("")}</ul><p><a href="/quiz">Diagnostic AEGIS</a></p></main>`,
+      });
+      for (const p of comparativePages) {
+        pages.push({
+          route: p.path,
+          indexable: true,
+          title: p.seo.fr.title,
+          description: p.seo.fr.description,
+          ogTitle: p.seo.fr.title,
+          h1: p.title.fr,
+          canonical: `https://aegis.humancatalystbeacon.com${p.path}`,
+          ogLocale: "fr_FR",
+          ogImage: SEO_OG_IMAGE,
+          lastmod: (p.lastVerified ?? p.publishedAt)?.slice(0, 10),
+          prerenderBody: `<article><h1>${esc(p.title.fr)}</h1><p>${esc(p.excerpt.fr)}</p>${renderToStaticMarkup(
+            createElement(StaticRouter, { location: p.path }, p.renderBody("fr") as ReactNode),
+          )}</article>`,
+        });
+      }
+    }
+
     if (articles.length) {
       pages.push({
         route: "/blog",
@@ -180,7 +228,8 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
 
 export function buildSitemap(pages: SeoPageRecord[]): string {
   const indexable = pages.filter((p) => p.indexable);
-  const urls = indexable
+  const sorted = [...indexable].sort((a, b) => a.canonical.localeCompare(b.canonical));
+  const urls = sorted
     .map(
       (p) =>
         `  <url><loc>${p.canonical}</loc>${p.lastmod ? `<lastmod>${p.lastmod}</lastmod>` : ""}</url>`,
@@ -189,48 +238,42 @@ export function buildSitemap(pages: SeoPageRecord[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+/** Collect all indexable SEO records (static + registry-driven) for sitemap and prerender. */
+export async function collectAllIndexableSeoPages(root: string): Promise<SeoPageRecord[]> {
+  const indexableStatic = getStaticIndexablePages();
+  const dynamic = await loadDynamicIndexablePages(root);
+  const indexableDynamic = dynamic.filter((p) => p.indexable);
+  return [...indexableStatic, ...indexableDynamic];
+}
+
 /** Build-time static prerender aligned with src/seo/seoPages.ts */
-export function seoPrerender(): Plugin {
-  let outDir = "dist";
-  let root = process.cwd();
-  return {
-    name: "aegis-seo-prerender",
-    apply: "build",
-    configResolved(c) {
-      root = c.root;
-      outDir = path.resolve(c.root, c.build.outDir);
-    },
-    async closeBundle() {
-      const file = path.join(outDir, "index.html");
-      if (!fs.existsSync(file)) return;
-      const template = fs.readFileSync(file, "utf8");
+export async function runSeoPrerenderCloseBundle(opts: { root: string; outDir: string }): Promise<void> {
+  const { root, outDir } = opts;
+  const file = path.join(outDir, "index.html");
+  if (!fs.existsSync(file)) return;
+  const template = fs.readFileSync(file, "utf8");
 
-      const indexableStatic = getStaticIndexablePages();
-      const dynamic = await loadDynamicIndexablePages(root);
-      const noindexFromDynamic = dynamic.filter((p) => !p.indexable);
-      const indexableDynamic = dynamic.filter((p) => p.indexable);
-      const http404Pages = buildHttp404PageRecords();
-      const loginRequiredNoindex = buildLoginRequiredNoindexRecords();
-      const allPages: SeoPageRecord[] = [
-        ...indexableStatic,
-        ...indexableDynamic,
-        ...noindexFromDynamic,
-        ...loginRequiredNoindex,
-        ...http404Pages,
-      ];
+  const dynamic = await loadDynamicIndexablePages(root);
+  const noindexFromDynamic = dynamic.filter((p) => !p.indexable);
+  const http404Pages = buildHttp404PageRecords();
+  const loginRequiredNoindex = buildLoginRequiredNoindexRecords();
+  const allPages: SeoPageRecord[] = [
+    ...(await collectAllIndexableSeoPages(root)),
+    ...noindexFromDynamic,
+    ...loginRequiredNoindex,
+    ...http404Pages,
+  ];
 
-      fs.writeFileSync(path.join(outDir, "sitemap.xml"), buildSitemap(allPages));
-      fs.writeFileSync(path.join(outDir, "robots.txt"), buildRobotsTxtBody());
+  fs.writeFileSync(path.join(outDir, "sitemap.xml"), buildSitemap(allPages));
+  fs.writeFileSync(path.join(outDir, "robots.txt"), buildRobotsTxtBody());
 
-      for (const page of allPages) {
-        const target =
-          page.route === "/" ? file : path.join(outDir, page.route.slice(1), "index.html");
-        fs.mkdirSync(path.dirname(target), { recursive: true });
-        fs.writeFileSync(target, renderSeoHtml(template, page));
-      }
+  for (const page of allPages) {
+    const target =
+      page.route === "/" ? file : path.join(outDir, page.route.slice(1), "index.html");
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, renderSeoHtml(template, page));
+  }
 
-      const generic404 = renderSeoHtml(template, http404Pages[0]!);
-      fs.writeFileSync(path.join(outDir, "404.html"), generic404);
-    },
-  };
+  const generic404 = renderSeoHtml(template, http404Pages[0]!);
+  fs.writeFileSync(path.join(outDir, "404.html"), generic404);
 }

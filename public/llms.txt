@@ -14,6 +14,7 @@ et suivi pour les membres connectés. Interface bilingue français / anglais (m�
 - [Diagnostic — 30 questions](https://aegis.humancatalystbeacon.com/quiz) (public, gratuit, non indexé SEO)
 - [Tarifs](https://aegis.humancatalystbeacon.com/pricing)
 - [Blog](https://aegis.humancatalystbeacon.com/blog)
+- [Comparatifs & alternatives](https://aegis.humancatalystbeacon.com/comparatifs)
 - [Entreprise](https://aegis.humancatalystbeacon.com/entreprise)
 
 ## Ce qu'AEGIS n'est pas

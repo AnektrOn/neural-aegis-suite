@@ -14,6 +14,7 @@ import {
   formatEuro,
 } from "@/components/tools/ToolField";
 import { toolsSlider } from "@/components/tools/toolsDesign";
+import { GuideEmailCaptureCard } from "@/components/tools/GuideEmailCaptureCard";
 
 const SENIORITY = [
   { id: "vp", label: "VP / Directeur", rateHint: 1 },
@@ -121,10 +122,11 @@ export default function ExecutiveCoachingCostCalculatorPage() {
           <p>
             Pour les fourchettes marché, le piège asynchronisme et le tableau comparatif Vistage/YPO, voir
             le guide{" "}
-            <Link to="/blog/cout-coaching-dirigeant-2026-roi">
-              Combien coûte un coaching de dirigeant en 2026 ?
-            </Link>
-            .
+            <Link to="/blog/cout-reel-coaching-dirigeant-annuel">
+              coût réel coaching dirigeant — audit 7 jours
+            </Link>{" "}
+            et le benchmark{" "}
+            <Link to="/blog/cout-coaching-dirigeant-2026-roi">tarifs 2026</Link>.
           </p>
         </>
       }
@@ -163,6 +165,19 @@ export default function ExecutiveCoachingCostCalculatorPage() {
                 </ToolDiagnostic>
               )}
               <AegisConversionCard problemKind="cost" className="mt-8" />
+              <GuideEmailCaptureCard
+                id="guide-email-coaching-reel"
+                className="mt-8 scroll-mt-28"
+                template="guide-coaching-reel-7j"
+                kicker={{
+                  fr: "Cadeau gratuit · Audit 7 jours",
+                  en: "Free gift · 7-day audit",
+                }}
+                description={{
+                  fr: "Article complet + PDF condensé (checklist 10 points, 3 cas chiffrés, comparatif AEGIS).",
+                  en: "Full article + condensed PDF (10-point audit, cases, AEGIS comparison).",
+                }}
+              />
             </>
           ),
         }}

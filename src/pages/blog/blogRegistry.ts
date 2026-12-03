@@ -2,8 +2,152 @@ import type { BlogArticleMeta } from "./types";
 import { renderCoachIaDirigeantsBody } from "./articles/coachIaDirigeants";
 import { renderConflitEntreAssociesBody } from "./articles/conflitEntreAssocies";
 import { renderCoutCoachingDirigeant2026Body } from "./articles/coutCoachingDirigeant2026";
+import { renderReprendreMainArbitragesDuSoirBody } from "./articles/reprendreMainArbitragesDuSoir";
+import { renderCoutUnMoisDecisionReporteeBody } from "./articles/coutUnMoisDecisionReportee";
+import { renderMatriceDireNonFondateurBody } from "./articles/matriceDireNonFondateur";
+import { renderCoutReelCoachingDirigeantAnnuelBody } from "./articles/coutReelCoachingDirigeantAnnuel";
 
 const articles: BlogArticleMeta[] = [
+  {
+    id: "cout-reel-coaching-dirigeant-annuel",
+    path: "/blog/cout-reel-coaching-dirigeant-annuel",
+    publishedAt: "2026-12-03T20:00:00.000Z",
+    readingMinutes: 14,
+    category: {
+      fr: "Coûts & arbitrage",
+      en: "Costs & arbitration",
+    },
+    kicker: {
+      fr: "🦅 · 7 jours · Coût réel coaching",
+      en: "🦅 · 7 days · Real coaching cost",
+    },
+    title: {
+      fr: "Auditez votre coaching dirigeant en 7 jours : calculez son coût réel (et les heures d'arbitrage couvertes)",
+      en: "Audit your executive coach in 7 days: real annual cost and arbitration hours covered",
+    },
+    excerpt: {
+      fr: "Calculez le coût réel de votre coaching dirigeant en 7 jours : audit 10 points (sessions, €/h, déplacements), run-rate 24–72 k€/an et trace décisionnelle.",
+      en: "Calculate real executive coaching cost in 7 days: 10-point audit, €24–72k run-rate, and decision trace.",
+    },
+    seo: {
+      fr: {
+        title: "Coût réel coaching dirigeant : audit annuel en 7 jours",
+        description:
+          "Calculez le coût réel de votre coaching dirigeant en 7 jours : audit 10 points (sessions, €/h, déplacements), run-rate 24–72 k€/an et trace décisionnelle.",
+      },
+      en: {
+        title: "Real executive coaching cost: 7-day annual audit",
+        description:
+          "10-point audit, hidden travel time, €24–72k run-rate, and hours of real arbitration covered vs AEGIS trace.",
+      },
+    },
+    renderBody: renderCoutReelCoachingDirigeantAnnuelBody,
+  },
+  {
+    id: "matrice-dire-non-fondateur",
+    path: "/blog/matrice-dire-non-fondateur",
+    publishedAt: "2026-12-03T16:00:00.000Z",
+    readingMinutes: 14,
+    category: {
+      fr: "Business & opérations",
+      en: "Business & operations",
+    },
+    kicker: {
+      fr: "🦅 · 7 jours · Dire non",
+      en: "🦅 · 7 days · Saying no",
+    },
+    title: {
+      fr: "Protégez 78 % de votre bande passante en 7 jours : la matrice pour dire non sans fermer de portes",
+      en: "Protect 78% of your bandwidth in 7 days: a matrix to say no without burning bridges",
+    },
+    excerpt: {
+      fr: "Installez une matrice pour dire non en 7 jours : quota de 3 « oui »/trimestre, scripts de refus prêts à l'emploi et cas podcast et partenariat.",
+      en: "Install a 7-day say-no matrix: 3 yeses per quarter, copy-paste decline scripts, podcast and partnership cases.",
+    },
+    seo: {
+      fr: {
+        title: "Dire non fondateur : matrice de priorisation en 7 jours",
+        description:
+          "Installez une matrice pour dire non en 7 jours : quota de 3 « oui »/trimestre, scripts de refus prêts à l'emploi et cas podcast et partenariat.",
+      },
+      en: {
+        title: "Founder prioritization: say no in 7 days",
+        description:
+          "Quarterly yes quota, refusal scripts, and costed podcast/partnership cases for founders.",
+      },
+    },
+    renderBody: renderMatriceDireNonFondateurBody,
+  },
+  {
+    id: "cout-un-mois-decision-reportee",
+    path: "/blog/cout-un-mois-decision-reportee",
+    publishedAt: "2026-12-03T14:00:00.000Z",
+    readingMinutes: 14,
+    category: {
+      fr: "Business & opérations",
+      en: "Business & operations",
+    },
+    kicker: {
+      fr: "🦅 · 7 jours · Coût du report",
+      en: "🦅 · 7 days · Cost of delay",
+    },
+    title: {
+      fr: "Chiffrez le coût d'un mois de décision reportée : reprenez le contrôle en 7 jours (sans attendre « plus de certitude »)",
+      en: "Quantify one month of delayed decisions: regain control in 7 days (without waiting for “more certainty”)",
+    },
+    excerpt: {
+      fr: "Combien coûte 1 mois d'inaction ? Chiffrez les 4 composantes du retard, posez une date butoir en 7 jours et comparez les scénarios de 1 à 3 mois.",
+      en: "What does one month of inaction cost? Quantify four delay components, set a 7-day deadline, and compare 1–3 month scenarios.",
+    },
+    seo: {
+      fr: {
+        title: "Coût décision reportée dirigeant : chiffrer 1 mois d'inaction en 7 jours",
+        description:
+          "Combien coûte 1 mois d'inaction ? Chiffrez les 4 composantes du retard, posez une date butoir en 7 jours et comparez les scénarios de 1 à 3 mois.",
+      },
+      en: {
+        title: "Cost of delayed executive decisions: quantify one month of inaction in 7 days",
+        description:
+          "What does one month of delay cost? Four components, a 7-day deadline checklist, and 1–3 month scenarios for CEOs.",
+      },
+    },
+    renderBody: renderCoutUnMoisDecisionReporteeBody,
+  },
+  {
+    id: "7-jours-reprendre-main-arbitrages-du-soir",
+    path: "/blog/7-jours-reprendre-main-arbitrages-du-soir",
+    publishedAt: "2026-12-03T10:00:00.000Z",
+    readingMinutes: 14,
+    category: {
+      fr: "Business & opérations",
+      en: "Business & operations",
+    },
+    kicker: {
+      fr: "🦅 · 7 jours · Arbitrage",
+      en: "🦅 · 7 days · Arbitration",
+    },
+    title: {
+      fr: "7 jours pour reprendre la main sur vos arbitrages du soir (sans travailler plus)",
+      en: "7 days to take back control of your evening decisions (without working longer)",
+    },
+    excerpt: {
+      fr: "7 jours pour reprendre la main sur vos arbitrages du soir : checklist 12 points, index 55–75, registre P1–P5 et gouvernance sur 4 semaines.",
+      en: "Seven days to regain control of evening arbitrations: 12-point checklist, 55–75 index, P1–P5 registry, and four-week governance.",
+    },
+    seo: {
+      fr: {
+        title: "Fatigue décisionnelle dirigeant : 7 jours pour vos arbitrages du soir",
+        description:
+          "7 jours pour reprendre la main sur vos arbitrages du soir : checklist 12 points, index 55–75, registre P1–P5 et gouvernance sur 4 semaines.",
+      },
+      en: {
+        title: "Executive decision fatigue: 7 days to fix evening arbitrations",
+        description:
+          "Seven-day protocol for CEOs: 12 levers, 55–75 fatigue index, P1–P5 registry, and four-week trend — without working longer.",
+      },
+    },
+    renderBody: renderReprendreMainArbitragesDuSoirBody,
+  },
   {
     id: "coach-ia-dirigeants-sparring-vocal",
     path: "/blog/coach-ia-dirigeants-sparring-vocal",

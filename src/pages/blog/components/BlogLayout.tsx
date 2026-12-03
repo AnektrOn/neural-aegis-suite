@@ -39,6 +39,12 @@ export function BlogLayout({ children }: Props) {
             >
               {blogLabel}
             </Link>
+            <Link
+              to="/comparatifs"
+              className={`hidden min-h-11 items-center lg:inline-flex ${blogKicker} text-[#9CA3AF] transition-colors hover:text-[#BC9746]`}
+            >
+              {isFR ? "Comparatifs" : "Comparisons"}
+            </Link>
           </div>
 
           <div

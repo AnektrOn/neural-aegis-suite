@@ -15,7 +15,9 @@ import {
 import { toolsSlider } from "@/components/tools/toolsDesign";
 import { ToolCrossInsights } from "@/components/tools/ToolCrossInsights";
 import { ToolNextStep } from "@/components/tools/ToolNextStep";
+import { GuideEmailCaptureCard } from "@/components/tools/GuideEmailCaptureCard";
 import { useToolSessionPersistence } from "@/hooks/useToolSession";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const DELAY_MONTHS = [
   { id: 1, label: "1 mois", months: 1 },
@@ -24,6 +26,8 @@ const DELAY_MONTHS = [
 ] as const;
 
 export default function CostOfDelayedDecisionCalculatorPage() {
+  const { locale } = useLanguage();
+  const isFR = locale === "fr";
   const tool = getToolById("cost-of-delayed-decision-calculator");
   const [resultsVisible, setResultsVisible] = useState(false);
   const [monthlyBurn, setMonthlyBurn] = useState(80_000);
@@ -152,6 +156,24 @@ export default function CostOfDelayedDecisionCalculatorPage() {
                 className="mt-8"
                 ctaLabel="Lancer l'audit d'onboarding (33 questions)"
                 ctaHref="/onboarding"
+              />
+              <GuideEmailCaptureCard
+                id="guide-email-gift"
+                className="mt-8 scroll-mt-28"
+                template="guide-cout-inaction-7j"
+                title={
+                  isFR
+                    ? "Recevoir le guide — protocole date butoir (7 jours)"
+                    : "Get the guide — 7-day deadline protocol"
+                }
+                kicker={{
+                  fr: "Cadeau gratuit · Coût du report",
+                  en: "Free gift · Cost of delay",
+                }}
+                description={{
+                  fr: "Email Nomos (langue de l’interface) : article pilier + PDF condensé date butoir (8–12 pages).",
+                  en: "Nomos email (UI language): pillar article + condensed deadline PDF (8–12 pages).",
+                }}
               />
             </>
           ),

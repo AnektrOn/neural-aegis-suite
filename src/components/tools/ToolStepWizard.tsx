@@ -25,6 +25,8 @@ interface ToolStepWizardProps {
     content: ReactNode;
   };
   onResultsVisible?: () => void;
+  /** Affiché dans la barre du bas quand la synthèse est visible (ex. lien lead magnet). */
+  resultFooterSlot?: ReactNode;
   className?: string;
 }
 
@@ -32,6 +34,7 @@ export function ToolStepWizard({
   steps,
   resultStep,
   onResultsVisible,
+  resultFooterSlot,
   className,
 }: ToolStepWizardProps) {
   const { t, locale } = useLanguage();
@@ -86,9 +89,9 @@ export function ToolStepWizard({
       )}
       aria-label={t("tools.stepWizardAria")}
     >
-      <div className="border-b border-border/40 bg-background/40 px-4 py-3 backdrop-blur-md md:px-6">
+      <div className="relative z-20 border-b border-white/10 bg-[#0A0A0B]/80 px-4 py-3 backdrop-blur-md md:px-6">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-text-secondary)]">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9CA3AF]">
             {isResult
               ? locale === "en"
                 ? "Summary"
@@ -97,7 +100,7 @@ export function ToolStepWizard({
                 ? `Step ${index + 1} / ${steps.length}`
                 : `Étape ${index + 1} / ${steps.length}`}
           </span>
-          <span className="font-mono text-xs tabular-nums text-[color:var(--aegis-bronze-ink)]">
+          <span className="font-mono text-xs tabular-nums text-[#BC9746]">
             {Math.round(progressPct)} %
           </span>
         </div>
@@ -118,7 +121,8 @@ export function ToolStepWizard({
       <div
         className={cn(
           "flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-8 md:px-6 md:py-10",
-          isResult ? "justify-center" : "justify-start",
+          "justify-start",
+          isResult ? "pb-36" : "",
         )}
       >
         <div className="mx-auto w-full max-w-lg">
@@ -151,6 +155,7 @@ export function ToolStepWizard({
         onBack={goBack}
         onNext={goNext}
         onRestart={() => setIndex(0)}
+        resultFooterSlot={isResult ? resultFooterSlot : null}
       />
     </MotionWS>
   );
@@ -163,6 +168,7 @@ function UnconditionalFooterNav({
   onBack,
   onNext,
   onRestart,
+  resultFooterSlot,
 }: {
   backLabel: string;
   isResult: boolean;
@@ -170,9 +176,13 @@ function UnconditionalFooterNav({
   onBack: () => void;
   onNext: () => void;
   onRestart: () => void;
+  resultFooterSlot?: ReactNode;
 }) {
   return (
-    <footer className="sticky bottom-0 border-t border-border/40 bg-background/85 px-4 py-4 backdrop-blur-md md:px-6">
+    <footer className="sticky bottom-0 z-20 border-t border-white/10 bg-[#0A0A0B]/90 px-4 py-4 backdrop-blur-md md:px-6">
+      {resultFooterSlot ? (
+        <div className="mx-auto mb-3 flex max-w-lg justify-center">{resultFooterSlot}</div>
+      ) : null}
       <CardinalFlex className="mx-auto flex max-w-lg items-center justify-between gap-3">
         <button
           type="button"

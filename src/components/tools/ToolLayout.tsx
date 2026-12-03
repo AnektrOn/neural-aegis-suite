@@ -20,10 +20,9 @@ import {
 } from "./toolsDesign";
 import type { HTMLAttributes, ReactNode } from "react";
 import { ToolsBackToHubLink } from "./ToolsBackToHubLink";
+import { ToolsPublicBackdrop } from "./ToolsPublicBackdrop";
 import { ToolGuidePanel } from "./ToolGuidePanel";
 import { CeoProfileBanner } from "./CeoProfileBanner";
-import { CeoProfileDialog } from "./CeoProfileDialog";
-import { useState } from "react";
 import "./tools-shell.css";
 
 interface ToolLayoutProps {
@@ -46,13 +45,13 @@ export function ToolLayout({
 }: ToolLayoutProps) {
   const { t } = useLanguage();
   const others = getOtherTools(tool.id);
-  const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const effectiveKicker = kicker ?? t("tools.kicker");
 
   return (
     <div className={toolsPageShell}>
+      <ToolsPublicBackdrop />
       <div
-        className="pointer-events-none absolute top-1/4 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-primary/6 blur-3xl"
+        className="pointer-events-none absolute top-1/4 left-1/2 z-[1] h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-primary/6 blur-3xl"
         aria-hidden
       />
       <div
@@ -84,7 +83,7 @@ export function ToolLayout({
             {variant === "wizard" && <ToolsBackToHubLink className="hidden md:inline-flex" />}
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <CeoProfileBanner className="hidden md:inline-flex" onEdit={() => setProfileDialogOpen(true)} />
+            <CeoProfileBanner className="hidden md:inline-flex" />
             {variant === "wizard" && <ToolsBackToHubLink className="sm:hidden" />}
             <LanguageSwitcher />
           </div>
@@ -164,7 +163,6 @@ export function ToolLayout({
       </main>
 
       {variant === "document" || wizardResultsVisible ? <PublicFooter /> : null}
-      <CeoProfileDialog open={profileDialogOpen} onOpenChange={setProfileDialogOpen} />
     </div>
   );
 }

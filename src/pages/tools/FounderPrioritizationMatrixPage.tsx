@@ -12,6 +12,8 @@ import {
   ToolResultStat,
 } from "@/components/tools/ToolField";
 import { toolsSlider } from "@/components/tools/toolsDesign";
+import { GuideEmailCaptureCard } from "@/components/tools/GuideEmailCaptureCard";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const REQUEST_TYPES = [
   { id: "deal", label: "Opportunité commerciale" },
@@ -21,6 +23,8 @@ const REQUEST_TYPES = [
 ] as const;
 
 export default function FounderPrioritizationMatrixPage() {
+  const { locale } = useLanguage();
+  const isFR = locale === "fr";
   const tool = getToolById("founder-prioritization-matrix");
   const [resultsVisible, setResultsVisible] = useState(false);
   const [requestType, setRequestType] = useState<(typeof REQUEST_TYPES)[number]["id"]>("meeting");
@@ -124,6 +128,24 @@ export default function FounderPrioritizationMatrixPage() {
                 className="mt-8"
                 ctaLabel="Piloter mes priorités dans AEGIS"
                 ctaHref="/onboarding"
+              />
+              <GuideEmailCaptureCard
+                id="guide-email-gift"
+                className="mt-8 scroll-mt-28"
+                template="guide-dire-non-7j"
+                title={
+                  isFR
+                    ? "Recevoir le guide — quota 3 « oui » / trimestre"
+                    : "Get the guide — 3 yeses per quarter"
+                }
+                kicker={{
+                  fr: "Cadeau gratuit · Dire non",
+                  en: "Free gift · Saying no",
+                }}
+                description={{
+                  fr: "Email Nomos (langue de l’interface) : article pilier + PDF condensé matrice dire non (8–12 pages).",
+                  en: "Nomos email (UI language): pillar article + condensed say-no PDF (8–12 pages).",
+                }}
               />
             </>
           ),

@@ -1,32 +1,15 @@
-/* /pricing — force landing light surface even when html.dark (member theme). */
-.aegis-landing.aegis-pricing {
-  background-color: var(--aegis-page) !important;
-  color: var(--aegis-text) !important;
-  font-family: Barlow, ui-sans-serif, system-ui, sans-serif;
+/* /pricing — HUD sombre (aligné /, /blog, /tools). */
+
+.aegis-pricing {
+  position: relative;
+  min-height: 100dvh;
+  color: #f3f4f6;
 }
 
-.aegis-landing.aegis-pricing * {
-  /* Shadcn outline/secondary buttons use hsl(background) → dark on public pages. */
-}
-
-.aegis-landing.aegis-pricing [data-slot="badge"],
-.aegis-landing.aegis-pricing .border-border,
-.aegis-landing.aegis-pricing .bg-background,
-.aegis-landing.aegis-pricing .bg-secondary {
-  --tw-border-opacity: 1;
-}
-
-.aegis-landing.aegis-pricing button.border-input,
-.aegis-landing.aegis-pricing a.border-input {
-  border-color: var(--aegis-hairline) !important;
-  background-color: rgba(255, 255, 255, 0.75) !important;
-  color: var(--aegis-text) !important;
-}
-
-.aegis-landing.aegis-pricing .pricing-badge {
-  border: 1px solid var(--aegis-hairline);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--aegis-bronze-ink);
+.aegis-pricing .pricing-badge {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #bc9746;
   font-family: "DM Mono", ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.12em;
@@ -35,40 +18,49 @@
   border-radius: 999px;
 }
 
-.aegis-landing.aegis-pricing .pricing-cta-primary {
-  background-color: var(--aegis-bronze) !important;
-  color: var(--aegis-text) !important;
+.aegis-pricing .pricing-cta-primary {
+  background: linear-gradient(135deg, #c9a24b 0%, #a67f2e 100%) !important;
+  color: #0b0b0a !important;
+  font-family: Cinzel, serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 16px rgba(201, 162, 75, 0.28);
+}
+
+.aegis-pricing .pricing-cta-primary:hover {
+  filter: brightness(1.08);
+}
+
+.aegis-pricing .pricing-cta-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #9ca3af;
   font-family: "DM Mono", ui-monospace, monospace;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  box-shadow: 0 4px 18px rgba(211, 157, 123, 0.28);
 }
 
-.aegis-landing.aegis-pricing .pricing-cta-primary:hover {
-  background-color: var(--aegis-bronze-hover) !important;
+.aegis-pricing .pricing-cta-secondary:hover {
+  border-color: rgba(188, 151, 70, 0.4);
+  color: #bc9746;
 }
 
-.aegis-landing.aegis-pricing .pricing-cta-secondary {
-  border: 1px solid var(--aegis-hairline);
-  background: rgba(255, 255, 255, 0.72);
-  color: var(--aegis-text-secondary);
-  font-family: "DM Mono", ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.aegis-pricing footer {
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-.aegis-landing.aegis-pricing .pricing-cta-secondary:hover {
-  border-color: color-mix(in srgb, var(--aegis-bronze) 45%, var(--aegis-hairline));
-  color: var(--aegis-text);
+.aegis-pricing footer a,
+.aegis-pricing footer p {
+  color: #9ca3af !important;
 }
 
-.aegis-landing.aegis-pricing footer {
-  border-color: var(--aegis-hairline) !important;
-}
-
-.aegis-landing.aegis-pricing footer a,
-.aegis-landing.aegis-pricing footer p {
-  color: var(--aegis-text-secondary) !important;
+.aegis-pricing .pricing-plan-card {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
 }

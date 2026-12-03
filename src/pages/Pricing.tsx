@@ -17,7 +17,8 @@ import PaymentTestModeBanner from "@/components/PaymentTestModeBanner";
 import PublicFooter from "@/components/public/PublicFooter";
 import AppSumoRedemption from "@/components/AppSumoRedemption";
 import { PublicMarketingLanguageToggle } from "@/components/public/PublicMarketingLanguageToggle";
-import { LandingCard } from "@/pages/aegis-landing/components/LandingCard";
+import { ToolsPublicBackdrop } from "@/components/tools/ToolsPublicBackdrop";
+import { toolsPageShell } from "@/components/tools/toolsDesign";
 import { supabase } from "@/integrations/supabase/client";
 import { LIEN_PAIEMENT_LECTURE } from "@/pages/aegis-landing/landingCtaHrefs";
 
@@ -28,7 +29,6 @@ import {
   SOLO_WEEKLY_TOOLBOX_ITEMS,
 } from "@/lib/soloPlanQuotas";
 import { toast } from "sonner";
-import "@/pages/aegis-landing/aegisLanding.css";
 import "@/pages/pricing-page.css";
 
 type Billing = "monthly" | "yearly";
@@ -39,10 +39,11 @@ const SHOW_MATRIX_PLAN = false;
 const SHOW_ULTRA_PLAN = false;
 const SHOW_LECTURE_PLAN = false;
 
-const planTitle = "font-cormorant-display text-xl text-[color:var(--aegis-text)]";
-const planPrice = "font-cormorant-display text-3xl font-light text-[color:var(--aegis-text)]";
-const planMuted = "text-[color:var(--aegis-text-secondary)]";
-const pricingKicker = "font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--aegis-bronze-ink)]";
+const planTitle = "font-cormorant-display text-xl text-white";
+const planPrice = "font-cormorant-display text-3xl font-light text-white";
+const planMuted = "text-[#9CA3AF]";
+const pricingKicker = "font-mono text-[10px] uppercase tracking-[0.14em] text-[#BC9746]";
+const planCard = "pricing-plan-card flex flex-col p-6 md:p-8";
 const pricingBtnPrimary =
   "pricing-cta-primary inline-flex w-full min-h-[44px] items-center justify-center gap-2 rounded-lg disabled:opacity-40";
 const pricingBtnSecondary =
@@ -325,7 +326,8 @@ export default function Pricing() {
 
 
   return (
-    <div className="aegis-landing aegis-pricing min-h-screen">
+    <div className={`${toolsPageShell} aegis-pricing`}>
+      <ToolsPublicBackdrop />
       <SeoHelmet
         variant="page"
         title={PRICING_SEO.title}
@@ -337,17 +339,17 @@ export default function Pricing() {
       <PaymentTestModeBanner />
       <AppSumoDealBar />
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 md:px-6">
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between border-b border-white/10 bg-[#0A0A0B]/80 px-4 py-5 backdrop-blur-md md:px-6">
         <Link
           to="/"
-          className="font-mono text-xs uppercase tracking-[0.12em] text-[color:var(--aegis-bronze-ink)] hover:text-[color:var(--aegis-text)]"
+          className="font-cinzel text-[10px] uppercase tracking-[0.28em] text-[#BC9746] hover:text-white"
         >
           AEGIS
         </Link>
         <PublicMarketingLanguageToggle />
       </header>
 
-      <div className="mx-auto max-w-6xl px-4 pb-16 pt-2 md:px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-2 md:px-6">
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -355,7 +357,7 @@ export default function Pricing() {
           className="text-center space-y-3 mb-10"
         >
           <p className={pricingKicker}>AEGIS</p>
-          <h1 className="font-cormorant-display text-3xl font-light tracking-tight sm:text-4xl">
+          <h1 className="font-cormorant-display text-3xl font-light tracking-tight text-white sm:text-4xl">
             {copy.title}
           </h1>
           <p className={`text-sm ${planMuted}`}>{copy.subtitle}</p>
@@ -383,7 +385,7 @@ export default function Pricing() {
 
         {SHOW_PRICING_BILLING_TOGGLE ? (
           <div className="flex justify-center mb-10">
-            <div className="inline-flex rounded-full border border-border p-1 bg-background/40 backdrop-blur">
+            <div className="inline-flex rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur">
               {(["monthly", "yearly"] as Billing[]).map((b) => (
                 <button
                   key={b}
@@ -401,7 +403,7 @@ export default function Pricing() {
 
         <div className="grid gap-6 items-start md:grid-cols-2 lg:grid-cols-4">
           {/* Free */}
-          <LandingCard className="flex flex-col space-y-5 lg:col-span-1">
+          <div className={`${planCard} space-y-5 lg:col-span-1`}>
             <div className="space-y-1">
               <h2 className={planTitle}>{copy.free.name}</h2>
               <p className={`text-xs ${planMuted}`}>{copy.free.note}</p>
@@ -410,7 +412,7 @@ export default function Pricing() {
             <ul className={`space-y-2 text-sm ${planMuted}`}>
               {copy.free.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                   <span>{f}</span>
                 </li>
               ))}
@@ -418,16 +420,16 @@ export default function Pricing() {
             <Link to="/quiz" className={pricingBtnSecondary}>
               {copy.free.cta}
             </Link>
-          </LandingCard>
+          </div>
 
           {SHOW_LECTURE_PLAN ? (
-            <LandingCard
+            <div
               id="lecture"
-              className="order-first flex flex-col space-y-5 md:order-none md:scale-[1.02] ring-1 ring-[color:var(--aegis-bronze)]/35 scroll-mt-24"
+              className={`${planCard} order-first space-y-5 md:order-none md:scale-[1.02] ring-1 ring-[#BC9746]/35 scroll-mt-24`}
             >
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
-                  <Sparkles className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Sparkles className="h-4 w-4 text-[#BC9746]" aria-hidden />
                   {copy.lecture.name}
                 </h2>
                 <p className={`text-xs ${planMuted}`}>{copy.lecture.note}</p>
@@ -436,7 +438,7 @@ export default function Pricing() {
               <ul className={`space-y-2 text-sm ${planMuted}`}>
                 {copy.lecture.features.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -444,14 +446,14 @@ export default function Pricing() {
               <a href={LIEN_PAIEMENT_LECTURE} className={pricingBtnPrimary}>
                 {copy.lecture.cta}
               </a>
-            </LandingCard>
+            </div>
           ) : null}
 
-          <LandingCard id="solo" className="flex flex-col space-y-5 scroll-mt-24">
+          <div id="solo" className={`${planCard} space-y-5 scroll-mt-24`}>
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
-                  <Sparkles className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Sparkles className="h-4 w-4 text-[#BC9746]" aria-hidden />
                   {copy.solo.name}
                 </h2>
                 <p className={`text-xs ${planMuted}`}>{copy.solo.note}</p>
@@ -468,7 +470,7 @@ export default function Pricing() {
             <ul className={`space-y-2 text-sm ${planMuted}`}>
               {copy.solo.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                   <span>{f}</span>
                 </li>
               ))}
@@ -482,16 +484,16 @@ export default function Pricing() {
               {busy(PLAN_SOLO) && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
               {copy.solo.cta}
             </button>
-          </LandingCard>
+          </div>
 
-          <LandingCard
+          <div
             id="solo-logos"
-            className="flex flex-col space-y-5 ring-1 ring-[color:var(--aegis-bronze)]/35 scroll-mt-24"
+            className={`${planCard} space-y-5 ring-1 ring-[#BC9746]/35 scroll-mt-24`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
-                  <Mic className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Mic className="h-4 w-4 text-[#BC9746]" aria-hidden />
                   {copy.soloLogos.name}
                 </h2>
                 <p className={`text-xs ${planMuted}`}>{copy.soloLogos.note}</p>
@@ -508,7 +510,7 @@ export default function Pricing() {
             <ul className={`space-y-2 text-sm ${planMuted}`}>
               {copy.soloLogos.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                   <span>{f}</span>
                 </li>
               ))}
@@ -522,13 +524,13 @@ export default function Pricing() {
               {busy(PLAN_SOLO_LOGOS) && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
               {copy.soloLogos.cta}
             </button>
-          </LandingCard>
+          </div>
 
-          <LandingCard className="flex flex-col space-y-5">
+          <div className={`${planCard} space-y-5`}>
             <div className="flex items-start justify-between gap-2">
               <div className="space-y-1">
                 <h2 className={`${planTitle} flex items-center gap-2`}>
-                  <Crown className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Crown className="h-4 w-4 text-[#BC9746]" aria-hidden />
                   {copy.founders.name}
                 </h2>
                 <p className={`text-xs ${planMuted}`}>{copy.founders.note}</p>
@@ -547,7 +549,7 @@ export default function Pricing() {
             <ul className={`space-y-2 text-sm ${planMuted}`}>
               {copy.founders.features.map((f) => (
                 <li key={f} className="flex gap-2">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                   <span>{f}</span>
                 </li>
               ))}
@@ -561,15 +563,15 @@ export default function Pricing() {
               {busy(PLAN_FOUNDERS) && <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden />}
               {foundersOpen ? copy.founders.cta : copy.founders.ctaSoldOut}
             </button>
-          </LandingCard>
+          </div>
 
           {/* Matrix — code et produits Stripe conservés ; réactiver via SHOW_MATRIX_PLAN */}
           {SHOW_MATRIX_PLAN ? (
-            <LandingCard className="flex flex-col space-y-5">
+            <div className={`${planCard} space-y-5`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
                   <h2 className={`${planTitle} flex items-center gap-2`}>
-                    <Sparkles className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                    <Sparkles className="h-4 w-4 text-[#BC9746]" aria-hidden />
                     {copy.matrix.name}
                   </h2>
                   <p className={`text-xs ${planMuted}`}>{copy.matrix.note}</p>
@@ -596,7 +598,7 @@ export default function Pricing() {
               <ul className={`space-y-2 text-sm ${planMuted}`}>
                 {copy.matrix.features.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -613,16 +615,16 @@ export default function Pricing() {
                 )}
                 {copy.matrix.cta}
               </Button>
-            </LandingCard>
+            </div>
           ) : null}
 
           {/* Ultra — code et produits Stripe conservés ; réactiver via SHOW_ULTRA_PLAN */}
           {SHOW_ULTRA_PLAN ? (
-            <LandingCard className="flex flex-col space-y-5">
+            <div className={`${planCard} space-y-5`}>
               <div className="flex items-start justify-between gap-2">
                 <div className="space-y-1">
                   <h2 className={`${planTitle} flex items-center gap-2`}>
-                    <Crown className="h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                    <Crown className="h-4 w-4 text-[#BC9746]" aria-hidden />
                     {copy.ultra.name}
                   </h2>
                   <p className={`text-xs ${planMuted}`}>{copy.ultra.note}</p>
@@ -648,7 +650,7 @@ export default function Pricing() {
               <ul className={`space-y-2 text-sm ${planMuted}`}>
                 {copy.ultra.features.map((f) => (
                   <li key={f} className="flex gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--aegis-bronze-ink)]" aria-hidden />
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#BC9746]" aria-hidden />
                     <span>{f}</span>
                   </li>
                 ))}
@@ -676,7 +678,7 @@ export default function Pricing() {
                   {copy.installmentLabel}
                 </Button>
               </div>
-            </LandingCard>
+            </div>
           ) : null}
         </div>
 
@@ -691,9 +693,9 @@ export default function Pricing() {
           transition={{ duration: 0.4, delay: 0.15 }}
           className="mt-16"
         >
-          <LandingCard className="overflow-hidden !p-0 md:!p-0">
-            <div className="border-b border-[color:var(--aegis-hairline)] p-6">
-              <h2 className="mb-1 font-cormorant-display text-xl font-light tracking-tight">
+          <div className={`${planCard} overflow-hidden !p-0 md:!p-0`}>
+            <div className="border-b border-white/10 p-6">
+              <h2 className="mb-1 font-cormorant-display text-xl font-light tracking-tight text-white">
                 {copy.compare.title}
               </h2>
               <p className={`text-sm ${planMuted}`}>{copy.compare.subtitle}</p>
@@ -702,20 +704,20 @@ export default function Pricing() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-[color:var(--aegis-hairline)] bg-white/50">
+                  <tr className="border-b border-white/10 bg-white/[0.06]">
                     <th className="w-[45%] px-6 py-4 text-left font-mono text-[10px] uppercase tracking-[0.12em]">
                       {copy.compare.feature}
                     </th>
                     <th className={`w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] ${planMuted}`}>
                       {copy.compare.free}
                     </th>
-                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--aegis-bronze-ink)]">
+                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#BC9746]">
                       {copy.compare.solo}
                     </th>
-                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--aegis-bronze-ink)]">
+                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#BC9746]">
                       {copy.compare.soloLogos}
                     </th>
-                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[color:var(--aegis-bronze-ink)]">
+                    <th className="w-[14%] px-3 py-4 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#BC9746]">
                       {copy.compare.founders}
                     </th>
                   </tr>
@@ -736,14 +738,14 @@ export default function Pricing() {
 
                     const cell = (value: string) => {
                       if (value === "none") {
-                        return <X className="mx-auto h-4 w-4 text-[color:var(--aegis-hairline)]" aria-hidden />;
+                        return <X className="mx-auto h-4 w-4 text-white/25" aria-hidden />;
                       }
                       if (value === "full") {
-                        return <Check className="mx-auto h-4 w-4 text-[color:var(--aegis-bronze-ink)]" aria-hidden />;
+                        return <Check className="mx-auto h-4 w-4 text-[#BC9746]" aria-hidden />;
                       }
                       if (value.startsWith("n")) {
                         return (
-                          <span className="text-xs font-medium text-[color:var(--aegis-bronze-ink)]">
+                          <span className="text-xs font-medium text-[#BC9746]">
                             {value.slice(1)}
                           </span>
                         );
@@ -754,7 +756,7 @@ export default function Pricing() {
                     return (
                       <tr
                         key={row.key}
-                        className={`border-b border-[color:var(--aegis-hairline)] last:border-0 ${i % 2 === 1 ? "bg-white/40" : ""}`}
+                        className={`border-b border-white/10 last:border-0 text-[#D1D5DB] ${i % 2 === 1 ? "bg-white/[0.04]" : ""}`}
                       >
                         <td className="px-6 py-3">{label}</td>
                         <td className="px-3 py-3 text-center">{cell(row.free)}</td>
@@ -768,16 +770,16 @@ export default function Pricing() {
               </table>
             </div>
 
-            <p className={`border-t border-[color:var(--aegis-hairline)] px-6 py-4 text-xs ${planMuted}`}>
+            <p className={`border-t border-white/10 px-6 py-4 text-xs ${planMuted}`}>
               {copy.compare.footnote}
             </p>
-          </LandingCard>
+          </div>
         </motion.div>
 
-        <LandingCard className="mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className={`${planCard} mt-12 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between`}>
           <div>
             <p className={pricingKicker}>{isFR ? "Entreprise" : "Enterprise"}</p>
-            <h2 className="mt-2 font-cormorant-display text-2xl font-light">
+            <h2 className="mt-2 font-cormorant-display text-2xl font-light text-white">
               {isFR ? "COMEX & comités de pilotage" : "Exec teams & steering committees"}
             </h2>
             <p className={`mt-2 max-w-xl text-sm ${planMuted}`}>
@@ -789,7 +791,7 @@ export default function Pricing() {
           <a href="mailto:contact@protocolenomos.com" className={`${pricingBtnSecondary} w-auto shrink-0 px-5`}>
             {isFR ? "Demander un accès entreprise" : "Request enterprise access"}
           </a>
-        </LandingCard>
+        </div>
       </div>
       <PublicFooter />
     </div>

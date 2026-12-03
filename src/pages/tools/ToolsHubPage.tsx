@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calculator, UserRound } from "lucide-react";
 import AegisLogo from "@/components/AegisLogo";
@@ -6,13 +5,14 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import PublicFooter from "@/components/public/PublicFooter";
 import { getAllTools } from "@/components/tools/toolsRegistry";
 import { ToolHubCard } from "@/components/tools/ToolHubCard";
-import { CeoProfileDialog } from "@/components/tools/CeoProfileDialog";
 import { getActiveMetaInsight } from "@/lib/tools/metaInsights";
 import { hasCeoProfile } from "@/lib/tools/ceoProfile";
 import { toolsCanonicalPath } from "@/lib/toolsSite";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { SeoHelmet } from "@/seo/SeoHelmet";
 import { TOOL_TO_BLOG, TOOLS_HUB_FAQ, TOOLS_HUB_SEO_COPY } from "@/seo/seoPages";
 import "@/components/tools/tools-shell.css";
+import { ToolsPublicBackdrop } from "@/components/tools/ToolsPublicBackdrop";
 import {
   toolsBento,
   toolsBentoHover,
@@ -27,19 +27,15 @@ import {
 } from "@/components/tools/toolsDesign";
 
 export default function ToolsHubPage() {
+  const { locale } = useLanguage();
+  const isFR = locale === "fr";
   const canonical = toolsCanonicalPath("/tools");
-  const [profileDialogOpen, setProfileDialogOpen] = useState(false);
   const metaInsight = getActiveMetaInsight();
   const tools = getAllTools();
 
-  useEffect(() => {
-    if (!hasCeoProfile()) {
-      setProfileDialogOpen(true);
-    }
-  }, []);
-
   return (
     <div className={toolsPageShell}>
+      <ToolsPublicBackdrop />
       <SeoHelmet
         variant="page"
         title={TOOLS_HUB_SEO_COPY.title}
@@ -85,24 +81,23 @@ export default function ToolsHubPage() {
           <Link to="/quiz" className={toolsPrimaryButton}>
             Passer le diagnostic AEGIS (30 questions)
           </Link>
+          <Link to="/comparatifs" className={toolsSecondaryButton}>
+            {isFR ? "Comparatifs dirigeant" : "Executive comparisons"}
+          </Link>
           <Link to="/" className={toolsSecondaryButton}>
             Retour à l&apos;accueil
           </Link>
         </div>
 
         {!hasCeoProfile() ? (
-          <button
-            type="button"
-            onClick={() => setProfileDialogOpen(true)}
-            className={`${toolsBento} ${toolsBentoHover} mt-8 w-full text-left`}
-          >
+          <Link to="/tools/profile" className={`${toolsBento} ${toolsBentoHover} mt-8 block w-full text-left`}>
             <p className={toolsKicker}>Personnalisation</p>
             <p className="mt-2 text-lg font-semibold text-foreground">Calibrer vos benchmarks (2 min)</p>
             <p className="mt-2 text-sm text-muted-foreground">
               Sans profil, les seuils restent génériques. Avec profil : percentiles, diagnostics narratifs et
               insights croisés entre outils.
             </p>
-          </button>
+          </Link>
         ) : metaInsight ? (
           <HubInsight insight={metaInsight} />
         ) : null}
@@ -171,12 +166,6 @@ export default function ToolsHubPage() {
       </main>
 
       <PublicFooter />
-
-      <CeoProfileDialog
-        open={profileDialogOpen}
-        onOpenChange={setProfileDialogOpen}
-        dismissible={hasCeoProfile()}
-      />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import { seoPrerender } from "./scripts/seoPrerender";
+import { seoPrerender } from "./scripts/vite-plugin-seo-prerender";
 import { resolvePublicClientEnv } from "./scripts/publicClientEnv";
 
 // https://vitejs.dev/config/

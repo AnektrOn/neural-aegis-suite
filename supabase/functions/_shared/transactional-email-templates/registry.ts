@@ -1,6 +1,10 @@
 import type { ComponentType } from 'npm:react@18.3.1'
 import { template as welcome } from './appsumo-welcome.tsx'
 import { template as admin } from './appsumo-admin.tsx'
+import { template as guide7jArbitragesSoir } from './guide-7j-arbitrages-soir.tsx'
+import { template as guideCoutInaction7j } from './guide-cout-inaction-7j.tsx'
+import { template as guideDireNon7j } from './guide-dire-non-7j.tsx'
+import { template as guideCoachingReel7j } from './guide-coaching-reel-7j.tsx'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -22,4 +26,8 @@ export interface TemplateEntry {
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'appsumo-welcome': welcome,
   'appsumo-admin': admin,
+  'guide-7j-arbitrages-soir': guide7jArbitragesSoir,
+  'guide-cout-inaction-7j': guideCoutInaction7j,
+  'guide-dire-non-7j': guideDireNon7j,
+  'guide-coaching-reel-7j': guideCoachingReel7j,
 }

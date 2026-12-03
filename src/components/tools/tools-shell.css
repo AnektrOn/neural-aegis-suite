@@ -1,77 +1,65 @@
-@import "../../pages/aegis-landing/aegisLanding.css";
+/* Public /tools — HUD sombre (aligné blog / welcome). Jauges & SVG : bronze landing. */
 
-/* Marketing tools/blog — landing typography (Barlow body, Cormorant titles, DM Mono labels). */
-.tools-route.aegis-landing {
-  font-family: Barlow, ui-sans-serif, system-ui, sans-serif;
-  --aegis-ink: var(--aegis-text);
-  --aegis-ink-muted: var(--aegis-text-secondary);
-  --aegis-ink-subtle: var(--aegis-text-secondary);
-  --aegis-surface-elevated: #ffffff;
-  --aegis-gold: var(--aegis-bronze);
-  --aegis-copper: var(--aegis-bronze-hover);
-  --aegis-cardline: var(--aegis-hairline);
-  --aegis-cardline-hover: var(--aegis-bronze);
+.tools-route {
+  --aegis-bronze: #bc9746;
+  --aegis-bronze-hover: #d4ad5c;
+  --aegis-bronze-ink: #bc9746;
+  --aegis-ink: #f3f4f6;
+  --aegis-ink-muted: #9ca3af;
+  --aegis-ink-subtle: #6b7280;
+  --aegis-surface-elevated: rgba(255, 255, 255, 0.06);
+  --aegis-gold: var(--aegis-gold, #c9a24b);
+  --aegis-copper: #bc9746;
+  --aegis-cardline: rgba(255, 255, 255, 0.1);
+  --aegis-cardline-hover: rgba(188, 151, 70, 0.45);
 }
 
-/* Portaled Radix dialogs — must carry landing tokens (not under .tools-route). */
-.aegis-tools-dialog.aegis-landing {
-  --aegis-page: #f3eeec;
-  --aegis-text: #121212;
-  --aegis-muted: #4a4a4f;
-  --aegis-text-secondary: #5c5c61;
-  --aegis-hairline: #e4e4e7;
-  --aegis-bronze: #d19d7b;
-  --aegis-bronze-hover: #c38155;
-  --aegis-bronze-ink: #8a5a3c;
-  border-color: var(--aegis-hairline) !important;
-  background: #fff !important;
-  color: var(--aegis-text) !important;
-  box-shadow: 0 12px 40px rgba(18, 18, 18, 0.12) !important;
-  backdrop-filter: none !important;
+/* Portaled profile / CEO dialog from tools */
+.aegis-tools-dialog {
+  --aegis-page: #0a0a0b;
+  --aegis-text: #f3f4f6;
+  --aegis-text-secondary: #9ca3af;
+  --aegis-hairline: rgba(255, 255, 255, 0.1);
+  --aegis-bronze: #bc9746;
+  --aegis-bronze-hover: #d4ad5c;
+  --aegis-bronze-ink: #bc9746;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: #121212 !important;
+  color: #f3f4f6 !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: blur(12px) !important;
 }
 
 .aegis-tools-dialog .text-muted-foreground {
-  color: var(--aegis-text-secondary) !important;
+  color: #9ca3af !important;
 }
 
 .aegis-tools-dialog .text-foreground {
-  color: var(--aegis-text) !important;
+  color: #f3f4f6 !important;
 }
 
 .aegis-tools-dialog [role="slider"] {
-  border-color: var(--aegis-bronze) !important;
-  background: #fff !important;
+  border-color: #bc9746 !important;
+  background: #0a0a0b !important;
 }
 
 .aegis-tools-dialog .bg-secondary {
-  background-color: var(--aegis-hairline) !important;
+  background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
 .aegis-tools-dialog .bg-primary {
-  background-color: var(--aegis-bronze) !important;
+  background-color: #bc9746 !important;
 }
 
 .aegis-tools-dialog-overlay {
-  background: rgba(18, 18, 18, 0.35) !important;
+  background: rgba(0, 0, 0, 0.65) !important;
   backdrop-filter: blur(4px) !important;
 }
 
 .aegis-tools-dialog button[class*="absolute"][class*="right-2"] {
-  color: var(--aegis-text-secondary) !important;
+  color: #9ca3af !important;
 }
 
 .aegis-tools-dialog button[class*="absolute"][class*="right-2"]:hover {
-  color: var(--aegis-text) !important;
-}
-
-/* Legacy gauge / SVG strokes — map to app theme (no isolated obsidian stack). */
-.tools-route {
-  --aegis-ink: hsl(var(--foreground));
-  --aegis-ink-muted: hsl(var(--muted-foreground));
-  --aegis-ink-subtle: hsl(var(--muted-foreground) / 0.75);
-  --aegis-surface-elevated: hsl(var(--muted));
-  --aegis-gold: hsl(var(--primary));
-  --aegis-copper: hsl(var(--secondary));
-  --aegis-cardline: hsl(var(--border) / 0.45);
-  --aegis-cardline-hover: hsl(var(--primary) / 0.45);
+  color: #f3f4f6 !important;
 }

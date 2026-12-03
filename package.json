@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "guides:emit-condensed": "npx tsx scripts/emit-condensed-guide-html.ts",
+    "guides:emit-ceo-7d": "npm run guides:emit-condensed",
+    "build": "npm run guides:emit-condensed && vite build",
     "build:dev": "vite build --mode development",
     "build:mobile": "vite build && npx cap sync",
     "cap:assets": "npx capacitor-assets generate",
@@ -25,6 +27,7 @@
     "qa:public": "node scripts/public-routes-smoke.mjs",
     "qa:member": "node scripts/member-routes-audit.mjs --out .cursor/member-routes-audit.json",
     "qa:paths": "npm run qa:public && npm run qa:member",
+    "sitemap": "npx tsx scripts/generate-sitemap.ts",
     "qa:member:auto": "node scripts/qa-member-authenticated.mjs"
   },
   "dependencies": {

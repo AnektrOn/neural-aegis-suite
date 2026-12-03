@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>cout-reel-coaching-dirigeant-annuel-condensed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+  @page { size: A4 portrait; margin: 16mm 15mm 18mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 210mm;
+    max-width: 210mm;
+    height: auto;
+    overflow: visible;
+  }
+  body {
+    font-family: "Barlow", "Segoe UI", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.68;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  img, svg, table, pre, blockquote, ul, ol, dl, p, li, h1, h2, h3, h4, section, article, main {
+    max-width: 100%;
+  }
+  img { height: auto; border-radius: 3px; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 22mm 20mm 24mm;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4mm 8mm;
+    margin-bottom: 0;
+  }
+  .brand {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    min-width: 0;
+    flex: 1 1 60%;
+    overflow-wrap: break-word;
+  }
+  .cover-lang {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.5mm;
+    border: 1px solid currentColor;
+    border-radius: 99px;
+    flex: 0 1 auto;
+  }
+  .cover-hero { padding: 18mm 0; min-width: 0; }
+  .cover-glyph-wrap {
+    width: 16mm;
+    height: 16mm;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 13pt;
+    margin-bottom: 8mm;
+  }
+  .cover-orientation {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin: 0 0 4mm;
+  }
+  .cover-user {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34pt;
+    line-height: 1.12;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-foot { min-width: 0; }
+  .cover-foot h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    font-weight: 400;
+    line-height: 1.35;
+    margin: 0 0 5mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+  .cover-dossier {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 7mm;
+    overflow-wrap: break-word;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    line-height: 1.65;
+    margin: 0 0 8mm;
+  }
+  .cover-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.5mm;
+    margin: 0 0 10mm;
+  }
+  .cover-chips span {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 1.6mm 3.2mm;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+  .cover-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8mm 12mm;
+    margin: 0;
+    padding-top: 8mm;
+    border-top: 1px solid currentColor;
+  }
+  .cover-fact {
+    flex: 1 1 calc(50% - 8mm);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cover-fact .k {
+    display: block;
+    font-family: "DM Mono", monospace;
+    font-size: 7pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0 0 2.5mm;
+  }
+  .cover-fact .v { display: block; font-size: 10.5pt; overflow-wrap: break-word; }
+
+  .sheet { padding: 0; width: 210mm; }
+  .score-sheet {
+    width: 210mm;
+    padding: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover-score {
+    font-family: "DM Mono", monospace;
+    font-size: 8.5pt;
+    letter-spacing: 0.06em;
+    margin: 4mm 0 0;
+    opacity: 0.9;
+  }
+  .score-kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.04em;
+    margin: 0 0 8mm;
+  }
+  .score-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7mm;
+    justify-items: stretch;
+  }
+  .score-radar {
+    width: min(100%, 138mm);
+    margin: 0 auto;
+  }
+  .score-radar-svg { width: 100%; height: auto; display: block; }
+  .score-table { width: 100%; font-size: 9pt; margin: 0; table-layout: auto; }
+  .score-table th { padding: 2mm 2.5mm; }
+  .score-table td { padding: 2.2mm 2.5mm; }
+  .score-rank, .score-num { font-family: "DM Mono", monospace; white-space: nowrap; }
+  .score-table th:nth-child(3), .score-table td:nth-child(3),
+  .score-table th:nth-child(4), .score-table td:nth-child(4) { text-align: right; width: 18mm; }
+  .score-table tbody tr:nth-child(-n+3) td { font-weight: 500; }
+  .doc { width: 100%; }
+  .doc + .doc { break-before: page; page-break-before: always; padding-top: 2mm; }
+  .doc-banner { margin: 0 0 10mm; padding-bottom: 6mm; }
+  .doc-banner .kicker {
+    font-family: "DM Mono", monospace;
+    font-size: 8pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 4mm;
+  }
+  .doc-banner h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18pt;
+    line-height: 1.35;
+    margin: 0 0 4mm;
+    border: none;
+    padding: 0;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.38;
+    overflow-wrap: break-word;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h1 { font-size: 18pt; margin: 0 0 7mm; }
+  h2.section-title, h2 {
+    display: block;
+    margin: 11mm 0 6mm;
+    padding-bottom: 3.5mm;
+    font-size: 14pt;
+  }
+  .h-num {
+    font-family: "DM Mono", monospace;
+    font-size: 9pt;
+    letter-spacing: 0.08em;
+    margin-right: 2.5mm;
+  }
+  .h-num::after { content: "."; }
+  h3 {
+    font-size: 12.5pt;
+    margin: 8mm 0 4.5mm;
+  }
+  h4 {
+    font-family: "Barlow", sans-serif;
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 7mm 0 3.5mm;
+  }
+  p {
+    margin: 0 0 4.2mm;
+    orphans: 3;
+    widows: 3;
+  }
+  ul, ol {
+    margin: 1mm 0 6mm;
+    padding: 0 0 0 5.5mm;
+    list-style-position: outside;
+  }
+  li {
+    margin-bottom: 3.2mm;
+    padding-left: 1mm;
+    orphans: 3;
+    widows: 3;
+    overflow-wrap: break-word;
+  }
+  li.task { list-style: none; margin-left: 0; padding-left: 0; }
+  li.task::before { content: "☐  "; }
+  li.task.done::before { content: "☑  "; }
+  blockquote {
+    margin: 6mm 0 8mm;
+    padding: 4.5mm 5.5mm;
+    break-inside: auto;
+  }
+  blockquote p { margin: 0 0 3mm; }
+  blockquote p:last-child { margin: 0; }
+  pre {
+    margin: 5mm 0 7mm;
+    padding: 4.5mm 5mm;
+    font-family: "DM Mono", Menlo, monospace;
+    font-size: 8pt;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  code { font-family: "DM Mono", Menlo, monospace; font-size: 0.88em; }
+  p code, li code { padding: 0.4mm 1.2mm; border-radius: 2px; }
+  hr { border: none; margin: 8mm 0; }
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 5mm 0 8mm;
+    font-size: 9pt;
+  }
+  th, td { text-align: left; padding: 2.6mm 3mm; vertical-align: top; overflow-wrap: break-word; }
+
+  .dossier {
+    margin: 0 0 10mm;
+    padding: 6.5mm 7mm;
+  }
+  .dossier-row {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    gap: 2.5mm 5mm;
+    padding: 3mm 0;
+  }
+  .dossier-row + .dossier-row { border-top: 1px solid currentColor; }
+  .dossier-row dt {
+    font-family: "DM Mono", monospace;
+    font-size: 7.5pt;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  .dossier-row dd { margin: 0; min-width: 0; overflow-wrap: break-word; }
+
+  .locale-block { margin: 5mm 0 8mm; }
+  .locale-en { padding: 1.5mm 0 1.5mm 4.5mm; }
+  .locale-h { font-size: 12.5pt !important; margin-top: 0 !important; }
+
+  ol.points {
+    list-style: decimal;
+    list-style-position: inside;
+    padding: 0;
+    margin: 4mm 0 8mm;
+  }
+  ol.points > li,
+  .point {
+    display: block;
+    margin: 0 0 7mm;
+    padding: 5.5mm 6mm 6mm;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  .point-title {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin: 0 0 3mm;
+    padding: 0;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .point-body {
+    margin: 0;
+    padding: 0;
+  }
+  ol.points > li > strong:first-child {
+    display: block;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 12pt;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 2.8mm;
+  }
+  ul > li {
+    break-inside: auto;
+    page-break-inside: auto;
+    margin-bottom: 4.5mm;
+  }
+
+
+  body { color: #1f1b16; background: #fffdf8; }
+  .sheet { background: #fffdf8; }
+  .score-sheet { background: #fffdf8; }
+  h2.section-title, h2 { border-bottom: 1px solid #d8c49a; color: #14110e; }
+  .h-num { color: #8a6a28; }
+  h3 { color: #4a4032; }
+  a { color: #8a6a28; }
+  hr { border-top: 1px solid #e6dcc8; }
+  blockquote { border-left: 2px solid #c4a35a; background: #f7f1e6; color: #4a4338; }
+  pre, p code, li code { background: #f3eee3; }
+  th { background: #f3eee3; color: #2c261e; font-size: 8pt; letter-spacing: 0.08em; text-transform: uppercase; }
+  td { border-bottom: 1px solid #eee6d6; }
+  .cover { background: linear-gradient(180deg, #f4ead6 0%, #fffdf8 72%); color: #1f1b16; }
+  .cover .brand, .cover-lang, .cover-glyph-wrap, .cover-orientation, .cover-dossier, .cover-score { color: #8a6a28; }
+  .cover-lang, .cover-glyph-wrap { border-color: #d8c49a; }
+  .cover-facts { border-top-color: #d8c49a; }
+  .cover-chips span { color: #6a5c45; border-color: #d8c49a; }
+  .cover-fact .k { color: #8a6a28; }
+  .dossier { background: #f7f1e6; }
+  .dossier-row + .dossier-row { border-top-color: #e6dcc8; }
+  .dossier-row dt { color: #8a6a28; }
+  .locale-en { border-left: 2px solid #d8c49a; color: #5a5348; }
+  ol.points > li { background: #f7f1e6; border-left: 2px solid #c4a35a; }
+  .doc-banner { border-bottom: 1px solid #d8c49a; }
+  .doc-banner .kicker { color: #8a6a28; }
+
+
+  @media screen {
+    html { background: #171717 !important; }
+    body {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      width: 210mm !important;
+      max-width: 210mm !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      background: transparent !important;
+    }
+    .cover {
+      margin: 0;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .sheet, .score-sheet {
+      padding: 20mm 18mm 24mm !important;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    }
+    .score-sheet { min-height: 297mm; }
+  }
+  @media print {
+    html, body {
+      display: block;
+      width: auto !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .cover { margin: 0; box-shadow: none; }
+    .sheet, .score-sheet { padding: 0 !important; box-shadow: none; min-height: 0; }
+    .score-sheet:first-child { padding: 16mm 15mm 18mm !important; }
+  }
+</style>
+</head>
+<body>
+  <section class="cover">
+    <header class="cover-head">
+      <div class="brand">Protocole Nomos · AEGIS · Léo Conesa</div>
+      <div class="cover-lang">FR</div>
+    </header>
+    <div class="cover-hero">
+      <div class="cover-glyph-wrap">🦅</div>
+      
+      
+      
+    </div>
+    <footer class="cover-foot">
+      <h1>Coût réel du coaching dirigeant — Audit 7 jours (condensed)</h1>
+      <p class="cover-dossier">cout-reel-coaching-dirigeant-annuel-condensed</p>
+      
+      
+      <div class="cover-facts"><div class="cover-fact"><span class="k">Stade</span><span class="v">brouillon</span></div><div class="cover-fact"><span class="k">Domaine</span><span class="v">BUS</span></div></div>
+    </footer>
+  </section>
+  
+  <main class="sheet">
+    <article class="doc"><h2 class="section-title"><span class="h-text">Auditez votre coaching dirigeant en 7 jours : calculez son coût réel (et les heures d'arbitrage couvertes)</span></h2>
+<p>
+Par <strong>Léo Conesa</strong> · Updated Décembre 2026 · Suite cognitive <strong>AEGIS</strong> (<a href="https://aegis.humancatalystbeacon.com">aegis.humancatalystbeacon.com</a>)
+</p>
+<h2 class="section-title"><span class="h-text">Page 1 — Verdict d'abord : l'essentiel en 60 secondes</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Le diagnostic</dt><dd>Un forfait annuel de coaching exécutif affiché à 20 000 €–35 000 € représente en réalité un run-rate complet de <strong>24 000 € à 72 000 € par an</strong> (honoraires + temps dirigeant + déplacements + récontextualisation) pour seulement <strong>12 à 24 heures d'arbitrage effectif</strong> couvertes.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>La règle d'audit</dt><dd>Avant tout renouvellement, calculez votre taux horaire effectif d'arbitrage (souvent <strong>1 500 € à 3 800 €/h</strong>) et mesurez le taux de répétition des sujets non tranchés sur 2 trimestres.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>La sortie par le haut</dt><dd>Ne payez plus 2 500 €/mois pour compenser l'absence de système. Gardez l'humain pour les transitions rares et installez une <strong>trace décisionnelle continue (t0→t1)</strong> qui couvre 100 % de vos arbitrages P1–P5.</dd></div>
+</dl>
+<table><thead><tr><th>Indicateur clé</th><th>Valeur / Seuil</th><th>Impact opérationnel</th></tr></thead><tbody><tr><td>Run-rate annuel réel</td><td>24 000 € – 72 000 €/an</td><td>Honoraires + temps dirigeant + trajets</td></tr><tr><td>Heures d'arbitrage couvertes</td><td>12 à 24 h/an</td><td>Soit 1 500 € à 3 800 €/h d'arbitrage réel</td></tr><tr><td>Couverture hors séance</td><td>&amp;lt; 2 % du temps</td><td>Crises du soir et du week-end non couvertes</td></tr></tbody></table>
+<dl class="dossier">
+<div class="dossier-row"><dt>Utilisez le calculateur AEGIS</dt><dd><a href="https://aegis.humancatalystbeacon.com/tools/executive-coaching-cost-calculator/run">Executive Coaching Cost Calculator</a></dd></div>
+</dl>
+<p>
+Un coaching classique représente un run-rate de 24 000 € à 72 000 €/an pour seulement 12 à 24 heures d'arbitrage effectif. Calculez votre coût horaire réel en 3 minutes avant de signer un renouvellement.
+</p>
+<h2 class="section-title"><span class="h-text">Page 2 — Partie 1 : Fondations (Checklist d'audit en 10 points)</span></h2>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Compter le nombre exact de sessions réellement tenues sur 12 mois.</strong></p><p class="point-body">Rendez-vous effectués après reports et annulations.</p></li>
+<li class="point"><p class="point-title"><strong>Calculer le coût facial par heure de session.</strong></p><p class="point-body">Honoraires annuels HT divisés par les heures de face-à-face effectif.</p></li>
+<li class="point"><p class="point-title"><strong>Ajouter le temps de déplacement et de sas logistique.</strong></p><p class="point-body">Trajets A/R + attente (1 h 30 à 2 h 30/session) valorisés à votre taux dirigeant.</p></li>
+<li class="point"><p class="point-title"><strong>Mesurer le temps de préparation et de mise à niveau contextuelle.</strong></p><p class="point-body">Minutes consommées à « réexpliquer le contexte » des 4 dernières semaines.</p></li>
+<li class="point"><p class="point-title"><strong>Isoler les heures d'« arbitrage » réellement couvertes.</strong></p><p class="point-body">Temps consacré à trancher un dossier P1–P2 vs récit général.</p></li>
+<li class="point"><p class="point-title"><strong>Calculer le taux horaire effectif de l'arbitrage.</strong></p><p class="point-body">Coût total annuel divisé par les heures d'arbitrage réel obtenues.</p></li>
+<li class="point"><p class="point-title"><strong>Auditer la couverture intersession (soirs et week-ends).</strong></p><p class="point-body">Crises survenues entre deux séances sans filet.</p></li>
+<li class="point"><p class="point-title"><strong>Vérifier l'existence d'une trace écrite des décisions.</strong></p><p class="point-body">Registre daté avec hypothèse et revue, ou simple mémoire orale ?</p></li>
+<li class="point"><p class="point-title"><strong>Mesurer le taux de répétition des mêmes sujets sur 2 trimestres.</strong></p><p class="point-body">Un blocage débattu 2 trimestres sans verdict entretient le symptôme.</p></li>
+<li class="point"><p class="point-title"><strong>Chiffrer le coût d'inaction entre deux séances.</strong></p><p class="point-body">Perte sur les dossiers mis en attente via le <a href="https://aegis.humancatalystbeacon.com/tools/cost-of-delayed-decision-calculator/run">Cost of Delayed Decision Calculator</a>.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 3 — Les 3 coûts invisibles &amp; Summary Part 1</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Taxe de récontextualisation</dt><dd>20 min par séance = 6 h/an payées uniquement pour résumer le mois écoulé.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Asymétrie temporelle des crises</dt><dd>Les urgences surviennent le mardi soir, pas le jour de la séance mensuelle (<a href="https://aegis.humancatalystbeacon.com/blog/7-jours-reprendre-main-arbitrages-du-soir">7 jours pour reprendre la main sur vos arbitrages du soir</a>).</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Absence de mémoire longitudinale (t0→t1)</dt><dd>Sans registre écrit, impossible de mesurer la progression objective.</dd></div>
+</dl>
+<h3>Summary Part 1 — 5 vérifications avant de signer un renouvellement</h3>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Sessions réellement tenues comptées :</strong></p><p class="point-body">Nombre exact d'heures réalisées vs payées connu.</p></li>
+<li class="point"><p class="point-title"><strong>Temps caché additionné :</strong></p><p class="point-body">Déplacements et récontextualisation intégrés dans le calcul.</p></li>
+<li class="point"><p class="point-title"><strong>Heures d'arbitrage isolées :</strong></p><p class="point-body">Heures ayant servi à trancher un dossier P1–P2 mesurées.</p></li>
+<li class="point"><p class="point-title"><strong>Run-rate annuel calculé :</strong></p><p class="point-body">Coût global (24–72 k€/an) chiffré sur le calculateur.</p></li>
+<li class="point"><p class="point-title"><strong>Taux de répétition vérifié :</strong></p><p class="point-body">Aucun sujet majeur ne tourne en boucle depuis plus d'un trimestre.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 4 — Comparatif : Coaching mensuel vs Intensif ComEx vs Trace décisionnelle AEGIS</span></h2>
+<table><thead><tr><th>Critère opérationnel</th><th>Coaching individuel mensuel</th><th>Coaching intensif / ComEx</th><th>Trace décisionnelle Exocortex AEGIS</th></tr></thead><tbody><tr><td>Run-rate annuel complet</td><td>24 000 € à 42 000 €/an</td><td>45 000 € à 72 000 €/an</td><td>4 200 € à 14 400 €/an (Matrice / Ultra + LOGOS)</td></tr><tr><td>Points de contact</td><td>10 à 12 séances/an (15–18 h)</td><td>20 à 24 séances/an + séminaires</td><td>Continu (registre quotidien + vocal à la demande)</td></tr><tr><td>Heures d'arbitrage / an</td><td>8 à 14 heures effectives</td><td>16 à 24 heures effectives</td><td>100 % des arbitrages P1–P5 tracés toute l'année</td></tr><tr><td>Coût horaire d'arbitrage</td><td>1 800 € à 3 200 €/h</td><td>2 000 € à 3 800 €/h</td><td>&amp;lt; 120 €/h d'arbitrage structuré</td></tr><tr><td>Déplacements dirigeant</td><td>15 à 30 heures/an</td><td>30 à 50 heures/an</td><td>0 heure (100 % asynchrone &amp;amp; vocal)</td></tr><tr><td>Continuité (t0→t1)</td><td>Faible (amnésie intersession)</td><td>Moyenne (notes dispersées)</td><td>Totale (historique daté, biais, People Board 3D)</td></tr></tbody></table>
+<p>
+Benchmark complémentaire : <a href="https://aegis.humancatalystbeacon.com/blog/cout-coaching-dirigeant-2026-roi">Combien coûte un coaching de dirigeant en 2026 ?</a>
+</p>
+<h2 class="section-title"><span class="h-text">Page 5 — Trois cas chiffrés (€ et heures)</span></h2>
+<p>
+<strong>Cas 1 : CEO SaaS B2B (28 salariés, 3 M€ ARR) — Forfait 2 200 € HT/mois</strong>
+</p>
+<p>
+10 séances tenues (15 h) + 22 h de trajets/prépa (5 500 €) = <strong>7,5 h d'arbitrage effectif</strong> sur l'année. Run-rate : <strong>31 900 €/an</strong> (4 253 €/h d'arbitrage). Bascule vers registre continu → <strong>17 500 €/an économisés</strong>.
+</p>
+<p>
+<strong>Cas 2 : Fondatrice services (55 salariés, 6 M€ CA) — Coaching + ComEx</strong>
+</p>
+<p>
+42 000 € HT + 38 h de logistique (11 400 €) + 16 000 € de décisions RH différées = <strong>69 400 €/an</strong> pour 21 h d'arbitrage. Passage à 4 sessions ciblées/an (8 000 €) + Matrice P1–P5.
+</p>
+<p>
+<strong>Cas 3 : Cofondateur Série A (40 salariés) — 14 séances visio (21 000 € HT)</strong>
+</p>
+<p>
+0 trace écrite : 4 sujets identiques discutés 5 fois en 9 mois. Run-rate <strong>24 200 €/an</strong>. Complément via Registre de délégation souveraine + LOGOS.
+</p>
+<h2 class="section-title"><span class="h-text">Page 6 — Partie 2 : Quand renouveler, quand arrêter &amp; Trace décisionnelle</span></h2>
+<h3>Quand renouveler ?</h3>
+<p>
+Uniquement si : coût/h d'arbitrage <strong>&amp;lt; 1 800 €/h</strong>, taux de répétition <strong>&amp;lt; 20 %</strong> sur 2 trimestres, et travail sur votre trace écrite (pas de récit à chaud).
+</p>
+<h3>Quand arrêter ou passer au format ponctuel ?</h3>
+<p>
+Si <strong>&amp;gt; 30 %</strong> de la séance sert à résumer le contexte, si vos urgences tombent hors séance, ou si le run-rate dépasse <strong>35 000 €/an</strong> sans baisse de votre charge décisionnelle.
+</p>
+<h3>Compléter par une trace décisionnelle continue (t0→t1)</h3>
+<ul>
+<li><strong>Registre P1–P5 immuable</strong> (hypothèse, risque, revue à 30/90 j).</li>
+<li><strong>People Board 3D</strong> pour décoder les nœuds politiques sans attendre un mois.</li>
+<li><strong>LOGOS + Diagnostic 30 questions</strong> (<a href="https://aegis.humancatalystbeacon.com/quiz">/quiz</a>) : LOGOS pour débriefer à chaud en 10 min entre deux séances ; /quiz avant de réengager 24–72 k€.</li>
+</ul>
+<h2 class="section-title"><span class="h-text">Page 7 — Summary Part 2 : les 7 règles d'or du ROI dirigeant</span></h2>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Audit annuel systématique :</strong></p><p class="point-body">Aucun renouvellement sans passage par l'<a href="https://aegis.humancatalystbeacon.com/tools/executive-coaching-cost-calculator/run">Executive Coaching Cost Calculator</a>.</p></li>
+<li class="point"><p class="point-title"><strong>Zéro séance sans ordre du jour écrit :</strong></p><p class="point-body">Vos 3 arbitrages P1 envoyés 24 heures avant chaque session.</p></li>
+<li class="point"><p class="point-title"><strong>Séparation sparring vs registre :</strong></p><p class="point-body">La trace écrite vit dans votre exocortex, jamais chez le prestataire seul.</p></li>
+<li class="point"><p class="point-title"><strong>Plafond sur la récontextualisation :</strong></p><p class="point-body">Maximum 10 minutes de mise à jour en début de session.</p></li>
+<li class="point"><p class="point-title"><strong>Couverture intersession assurée :</strong></p><p class="point-body">LOGOS prend le relais à chaud les soirs et semaines critiques.</p></li>
+<li class="point"><p class="point-title"><strong>Test 30 questions avant reconduction :</strong></p><p class="point-body">Validation de vos angles morts sur <a href="https://aegis.humancatalystbeacon.com/quiz">/quiz</a> avant de réengager 24–72 k€.</p></li>
+<li class="point"><p class="point-title"><strong>Revue t0→t1 à 90 jours :</strong></p><p class="point-body">Mesure de la baisse réelle de vos dossiers reportés après chaque trimestre.</p></li>
+</ol>
+<h2 class="section-title"><span class="h-text">Page 8 — Foire aux questions (FAQ)</span></h2>
+<dl class="dossier">
+<div class="dossier-row"><dt>Pourquoi inclure mes déplacements et mon temps ?</dt><dd>Une séance de 90 min qui bloque une demi-journée coûte souvent autant en temps dirigeant qu'en honoraires.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Un coaching à 24–72 k€/an est-il toujours trop cher ?</dt><dd>Non, s'il débloque des arbitrages majeurs dans les temps et évite la taxe de récontextualisation.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Peut-on garder son coach avec AEGIS ?</dt><dd>Oui : AEGIS/LOGOS assurent la continuité quotidienne, et le coach humain intervient 4 à 6 fois/an sur dossier structuré.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Comment mesurer les « heures d'arbitrage couvertes » ?</dt><dd>Comptez sur vos 5 dernières séances combien de décisions ont abouti à un verdict daté sous 48 h.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Différence entre coach humain et LOGOS ?</dt><dd>Présence ponctuelle mensuelle vs débriefing à chaud en 10 min connecté à l'historique t0→t1.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>AEGIS remplace-t-il un suivi médical, thérapeutique ou juridique ?</dt><dd>Non. Suite cognitive d'aide à la décision uniquement.</dd></div>
+</dl>
+<h2 class="section-title"><span class="h-text">Page 9 — Conclusion, 3 CTA &amp; Disclaimer</span></h2>
+<ol class="points">
+<li class="point"><p class="point-title"><strong>Chiffrez votre run-rate actuel :</strong></p><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/tools/executive-coaching-cost-calculator/run">Executive Coaching Cost Calculator</a></p></li>
+<li class="point"><p class="point-title"><strong>Passez le diagnostic gratuit en 30 questions :</strong></p><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/quiz">aegis.humancatalystbeacon.com/quiz</a></p></li>
+<li class="point"><p class="point-title"><strong>Installez votre trace décisionnelle et testez LOGOS :</strong></p><p class="point-body"><a href="https://aegis.humancatalystbeacon.com/pricing">aegis.humancatalystbeacon.com/pricing</a></p></li>
+</ol>
+<dl class="dossier">
+<div class="dossier-row"><dt>Avertissement (Disclaimer)</dt><dd>Les calculateurs, grilles d'audit, matrices P1–P5, diagnostics et contenus publiés sur AEGIS (aegis.humancatalystbeacon.com) constituent exclusivement des outils d'aide à la décision, d'organisation cognitive et de gouvernance pour CEO et fondateurs. Ils ne constituent en aucun cas un conseil juridique, fiscal, financier réglementé, ni un avis médical, psychologique ou thérapeutique.</dd></div>
+</dl>
+<dl class="dossier">
+<div class="dossier-row"><dt>Article complet</dt><dd><a href="https://aegis.humancatalystbeacon.com/blog/cout-reel-coaching-dirigeant-annuel">coût réel coaching dirigeant — audit 7 jours</a></dd></div>
+</dl></article>
+  </main>
+</body>
+</html>
