@@ -186,10 +186,17 @@ export function QuantumNebulaHeroV3({
     );
     camera.position.set(0, 0, visual.cameraDistance);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      powerPreference: "high-performance",
-    });
+    // WebGL can be unavailable (GPU blocked, hardware acceleration off, remote
+    // desktop): skip the animation instead of crashing the whole page.
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
     renderer.setSize(mount.clientWidth, mount.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setClearColor(bgHex, 1);

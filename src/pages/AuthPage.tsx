@@ -386,6 +386,19 @@ export default function AuthPage() {
               )}
 
               <form onSubmit={submitHandler} className="space-y-3">
+                {mode === "signup" && (
+                  <div className="space-y-1">
+                    <label className={labelCls}>{t("auth.guest.firstName")}</label>
+                    <input
+                      type="text"
+                      value={firstName}
+                      onChange={(e) => setFirstName(e.target.value)}
+                      autoComplete="given-name"
+                      className={inputCls}
+                    />
+                  </div>
+                )}
+
                 {showEmailField && (
                   <div className="space-y-1">
                     <label className={labelCls}>
