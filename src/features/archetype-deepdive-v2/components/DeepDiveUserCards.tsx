@@ -559,7 +559,12 @@ export function DeepDiveUserCards({
         const section = sectionById[tab.id];
         if (!section) return null;
         return (
-          <TabsContent key={tab.id} value={tab.id} className="mt-0 focus-visible:outline-none">
+          <TabsContent
+            key={tab.id}
+            value={tab.id}
+            forceMount
+            className="mt-0 focus-visible:outline-none"
+          >
             {section}
           </TabsContent>
         );

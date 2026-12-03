@@ -1,5 +1,6 @@
-import html2canvas from "html2canvas";
+import html2canvas from "html2canvas-pro";
 import jsPDF from "jspdf";
+import { chooseExportPageBreaks } from "./exportDeepDivePagination";
 
 /** Desktop landscape — readable when shared */
 const DESKTOP_EXPORT_WIDTH_PX = 1280;
@@ -350,57 +351,31 @@ function unlockParentLayout(source: HTMLElement): (() => void) | null {
   };
 }
 
-async function captureReport(source: HTMLElement): Promise<HTMLCanvasElement> {
-  injectCaptureStyles();
-  document.body.classList.add("deep-dive-jpeg-capture-active");
-  source.classList.add("deep-dive-jpeg-capture-active");
-  stackFlipCardFaces(source);
-  syncRechartsDimensions(source);
-
-  const scrollY = window.scrollY;
-  const restoreParent = unlockParentLayout(source);
-  window.scrollTo(0, 0);
-
-  try {
-    if (document.fonts?.ready) await document.fonts.ready;
-    await waitForLayout();
-    syncRechartsDimensions(source);
-    await waitForLayout();
-
-    const width = DESKTOP_EXPORT_WIDTH_PX;
-    const height = Math.max(source.scrollHeight, source.offsetHeight);
-
-    return html2canvas(source, {
-      backgroundColor: EXPORT_DARK_BG,
-      scale: EXPORT_SCALE,
-      useCORS: true,
-      logging: false,
-      allowTaint: false,
-      scrollX: 0,
-      scrollY: -window.scrollY,
-      x: 0,
-      y: 0,
-      width,
-      height,
-      windowWidth: width,
-      windowHeight: height,
-      onclone: applyCloneExportPrep,
-      ignoreElements: (el) =>
-        el instanceof HTMLElement &&
-        (el.hasAttribute("data-export-hide") ||
-          el.classList.contains("visitor-report-sticky-bar") ||
-          el.classList.contains("deep-dive-radar-tooltip")),
-    });
-  } finally {
-    restoreParent?.();
-    source.classList.remove("deep-dive-jpeg-capture-active");
-    document.body.classList.remove("deep-dive-jpeg-capture-active");
-    removeCaptureStyles();
-    window.scrollTo(0, scrollY);
-  }
+interface CapturedReport {
+  tiles: HTMLCanvasElement[];
+  /** Safe page-boundary offsets in CSS pixels, measured after all tabs are visible. */
+  pageBreakCandidates: number[];
 }
 
-async function captureReportTiled(source: HTMLElement): Promise<HTMLCanvasElement[]> {
+function measurePageBreakCandidates(source: HTMLElement): number[] {
+  const rootRect = source.getBoundingClientRect();
+  const totalHeight = Math.max(source.scrollHeight, source.offsetHeight);
+  const blocks = source.querySelectorAll(
+    "[data-export-avoid-break], .deep-dive-hero, .deep-dive-section, .neural-card, .flip-card, .flip-face, .flip-face-back",
+  );
+  const candidates = [rootRect.height];
+
+  blocks.forEach((block) => {
+    const rect = block.getBoundingClientRect();
+    if (rect.height <= 0) return;
+    const bottom = rect.bottom - rootRect.top + 8;
+    if (bottom > 0 && bottom < totalHeight) candidates.push(bottom);
+  });
+
+  return candidates;
+}
+
+async function captureReport(source: HTMLElement): Promise<CapturedReport> {
   injectCaptureStyles();
   document.body.classList.add("deep-dive-jpeg-capture-active");
   source.classList.add("deep-dive-jpeg-capture-active");
@@ -418,6 +393,7 @@ async function captureReportTiled(source: HTMLElement): Promise<HTMLCanvasElemen
     await waitForLayout();
 
     const totalHeight = Math.max(source.scrollHeight, source.offsetHeight);
+    const pageBreakCandidates = measurePageBreakCandidates(source);
     const width = DESKTOP_EXPORT_WIDTH_PX;
     const tiles: HTMLCanvasElement[] = [];
 
@@ -446,7 +422,8 @@ async function captureReportTiled(source: HTMLElement): Promise<HTMLCanvasElemen
       });
       tiles.push(tile);
     }
-    return tiles;
+
+    return { tiles, pageBreakCandidates };
   } finally {
     restoreParent?.();
     source.classList.remove("deep-dive-jpeg-capture-active");
@@ -461,14 +438,6 @@ function buildExportFilename(stem: string, kind: string, ext: string, part?: num
   const safe = slugify(stem) || "deep-dive";
   const suffix = part != null ? `-part-${part}` : "";
   return `aegis-deepdive-${kind}-${safe}-${date}${suffix}.${ext}`;
-}
-
-async function captureAllTiles(element: HTMLElement): Promise<HTMLCanvasElement[]> {
-  const height = Math.max(element.scrollHeight, element.offsetHeight);
-  if (height <= MAX_CANVAS_TILE_HEIGHT_PX) {
-    return [await captureReport(element)];
-  }
-  return captureReportTiled(element);
 }
 
 function stitchTiles(tiles: HTMLCanvasElement[]): HTMLCanvasElement {
@@ -489,34 +458,83 @@ function stitchTiles(tiles: HTMLCanvasElement[]): HTMLCanvasElement {
   return stitched;
 }
 
-function canvasToPagedPdf(canvas: HTMLCanvasElement, pdf: jsPDF, marginMm = 8): void {
+function canvasToPagedPdf(
+  canvas: HTMLCanvasElement,
+  pdf: jsPDF,
+  profileLabel: string,
+  kind: "user" | "admin",
+  isFR: boolean,
+  pageBreakCandidates: number[],
+): void {
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();
-  const contentW = pageW - marginMm * 2;
-  const contentH = pageH - marginMm * 2;
-  const imgWmm = contentW;
-  const imgHmm = (canvas.height / canvas.width) * imgWmm;
-  const sliceHmm = contentH;
-  const totalPages = Math.max(1, Math.ceil(imgHmm / sliceHmm));
+  const marginX = 10;
+  const contentY = 16;
+  const footerY = pageH - 10;
+  const contentW = pageW - marginX * 2;
+  const contentH = footerY - contentY - 4;
+  const scale = canvas.width / DESKTOP_EXPORT_WIDTH_PX;
+  const totalHeightCss = canvas.height / scale;
+  const pageHeightCss = DESKTOP_EXPORT_WIDTH_PX * (contentH / contentW);
+  const breaks = chooseExportPageBreaks(totalHeightCss, pageHeightCss, pageBreakCandidates);
+  const totalPages = breaks.length - 1;
+  const reportType = kind === "admin"
+    ? (isFR ? "LECTURE ADMIN" : "ADMIN READING")
+    : (isFR ? "RAPPORT PERSONNEL" : "PERSONAL REPORT");
+
+  pdf.setProperties({
+    title: `AEGIS — Deep Dive — ${profileLabel}`,
+    subject: reportType,
+    creator: "AEGIS",
+  });
 
   for (let page = 0; page < totalPages; page++) {
     if (page > 0) pdf.addPage();
     pdf.setFillColor(12, 18, 24);
     pdf.rect(0, 0, pageW, pageH, "F");
 
-    const srcY = (page * sliceHmm / imgHmm) * canvas.height;
-    const srcH = Math.min((sliceHmm / imgHmm) * canvas.height, canvas.height - srcY);
+    pdf.setFont("helvetica", "bold");
+    pdf.setFontSize(7);
+    pdf.setTextColor(212, 175, 55);
+    pdf.text("AEGIS  /  DEEP DIVE", marginX, 8);
+    pdf.setFont("helvetica", "normal");
+    pdf.setTextColor(185, 169, 148);
+    pdf.text(reportType, pageW - marginX, 8, { align: "right" });
+    pdf.setDrawColor(60, 66, 70);
+    pdf.line(marginX, 11, pageW - marginX, 11);
 
+    const srcY = Math.round(breaks[page] * scale);
+    const srcH = Math.min(
+      Math.round((breaks[page + 1] - breaks[page]) * scale),
+      canvas.height - srcY,
+    );
     const slice = document.createElement("canvas");
     slice.width = canvas.width;
-    slice.height = Math.ceil(srcH);
+    slice.height = Math.max(1, srcH);
     const ctx = slice.getContext("2d")!;
     ctx.fillStyle = EXPORT_DARK_BG;
     ctx.fillRect(0, 0, slice.width, slice.height);
     ctx.drawImage(canvas, 0, srcY, canvas.width, srcH, 0, 0, canvas.width, srcH);
 
-    const renderHmm = (srcH / canvas.width) * imgWmm;
-    pdf.addImage(slice.toDataURL("image/png"), "PNG", marginMm, marginMm, imgWmm, renderHmm);
+    const renderHmm = (srcH / canvas.width) * contentW;
+    pdf.addImage(
+      slice.toDataURL("image/jpeg", 0.92),
+      "JPEG",
+      marginX,
+      contentY,
+      contentW,
+      renderHmm,
+      undefined,
+      "FAST",
+    );
+
+    pdf.setDrawColor(60, 66, 70);
+    pdf.line(marginX, footerY - 3, pageW - marginX, footerY - 3);
+    pdf.setFont("helvetica", "normal");
+    pdf.setFontSize(7);
+    pdf.setTextColor(185, 169, 148);
+    pdf.text(profileLabel, marginX, footerY + 1, { maxWidth: contentW - 30 });
+    pdf.text(`${page + 1} / ${totalPages}`, pageW - marginX, footerY + 1, { align: "right" });
   }
 }
 
@@ -531,7 +549,7 @@ export async function exportDeepDivePng(
   opts: DeepDiveVisualExportOpts = {},
 ): Promise<void> {
   const kind = opts.kind ?? "user";
-  const tiles = await captureAllTiles(element);
+  const { tiles } = await captureReport(element);
 
   if (tiles.length === 1) {
     triggerDownload(
@@ -555,10 +573,17 @@ export async function exportDeepDiveVisualPdf(
   opts: DeepDiveVisualExportOpts = {},
 ): Promise<void> {
   const kind = opts.kind ?? "user";
-  const tiles = await captureAllTiles(element);
+  const { tiles, pageBreakCandidates } = await captureReport(element);
   const stitched = stitchTiles(tiles);
-  const pdf = new jsPDF("p", "mm", "a4");
-  canvasToPagedPdf(stitched, pdf);
+  const pdf = new jsPDF("p", "mm", "a4", true);
+  canvasToPagedPdf(
+    stitched,
+    pdf,
+    profileLabel,
+    kind,
+    opts.isFR ?? true,
+    pageBreakCandidates,
+  );
   pdf.save(buildExportFilename(profileLabel, kind, "pdf"));
 }
 
@@ -568,7 +593,7 @@ export async function exportDeepDiveJpeg(
   opts: DeepDiveVisualExportOpts = {},
 ): Promise<void> {
   const kind = opts.kind ?? "user";
-  const tiles = await captureAllTiles(element);
+  const { tiles } = await captureReport(element);
 
   if (tiles.length === 1) {
     triggerDownload(
