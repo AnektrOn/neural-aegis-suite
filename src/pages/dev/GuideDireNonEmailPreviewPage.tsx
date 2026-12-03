@@ -77,7 +77,7 @@ function InboxChrome({ children }: { children: ReactNode }) {
 function EmailCardBody({ firstName }: { firstName: string }) {
   return (
     <article className="bg-[#f8f6f1] px-7 py-8 text-[hsl(42,8%,28%)]">
-      <AegisLogo className="mb-4 h-[72px] w-[72px]" variant="dark" />
+      <AegisLogo className="mb-4 h-[72px] w-[72px]" variant="black" />
       <h2 className="text-[22px] font-bold leading-snug text-[hsl(60,5%,7%)]">
         La matrice pour dire non sans fermer de portes
       </h2>

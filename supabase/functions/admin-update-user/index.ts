@@ -162,14 +162,28 @@ Deno.serve(async (req) => {
       const displayName =
         (target.user?.user_metadata?.display_name as string | undefined) || targetEmail;
 
-      const { error: mailErr } = await adminClient.functions.invoke("send-email-notification", {
-        body: {
+      const mailResponse = await fetch(`${supabaseUrl}/functions/v1/send-email-notification`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${serviceKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
           type: "password_setup",
           user_id: userId,
           data: { link: setPasswordUrl, display_name: displayName },
-        },
+        }),
       });
-      if (mailErr) return json({ error: mailErr.message }, 400);
+      const mailResult = await mailResponse.json().catch(() => ({}));
+      if (!mailResponse.ok || mailResult?.error) {
+        const message = typeof mailResult?.error === "string"
+          ? mailResult.error
+          : `Email service returned HTTP ${mailResponse.status}`;
+        return json({ error: message }, 502);
+      }
+      if (mailResult?.delivery?.sent !== true) {
+        return json({ error: "Email transport unavailable" }, 502);
+      }
 
       return json({ ok: true, sent_to: targetEmail, redirect_to: redirectTo });
     }

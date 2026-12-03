@@ -12,7 +12,7 @@ const pages: ComparativePageMeta[] = comparativePageCatalog.map((entry) => {
   return { ...entry, renderBody };
 });
 
-const byPath = new Map(pages.map((p) => [p.path, p]));
+const byPath = new Map<string, ComparativePageMeta>(pages.map((p) => [p.path, p]));
 
 export function listComparativePages(): ComparativePageMeta[] {
   return [...pages].sort(
