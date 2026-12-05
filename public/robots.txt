@@ -24,16 +24,13 @@ Disallow: /auth
 Disallow: /dashboard
 Disallow: /start
 Disallow: /onboarding
-Disallow: /welcome
 Disallow: /visitor
 Disallow: /redeem
-Disallow: /intro
 Disallow: /reset-password
 Disallow: /create-password
 Disallow: /account-deleted
 Disallow: /checkout/
 Disallow: /invite/
-Disallow: /tools/profile
 Disallow: /capture
 Disallow: /persona
 Disallow: /mood
