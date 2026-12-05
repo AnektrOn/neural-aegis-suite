@@ -1,6 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { sendTemplateEmail } from '../_shared/transactional-email-templates/send-email.ts'
+import { claimGuideDelivery } from './delivery-claim.ts'
 
 const ALLOWED_TEMPLATES = new Set([
   'guide-7j-arbitrages-soir',
@@ -68,31 +69,17 @@ Deno.serve(async (req) => {
   const admin = createClient(supabaseUrl, serviceKey)
   const eventKey = `${template}:${locale}:${email}`
 
-  const { error: claimError } = await admin.from('activity_email_deliveries').insert({
-    event_key: eventKey,
-    recipient_email: email,
-    status: 'sending',
-  })
-
-  if (claimError) {
-    const isDup = claimError.code === '23505'
-    if (isDup) {
-      const { data: existing } = await admin
-        .from('activity_email_deliveries')
-        .select('status, sent_at')
-        .eq('event_key', eventKey)
-        .eq('recipient_email', email)
-        .maybeSingle()
-
-      if (existing?.status === 'sent') {
-        return new Response(
-          JSON.stringify({ success: true, alreadySent: true }),
-          { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-        )
-      }
-    }
-    console.error('guide email claim failed', claimError.message)
-    return new Response(JSON.stringify({ error: 'Could not queue send' }), {
+  const claim = await claimGuideDelivery(admin, eventKey, email)
+  if (claim.state === 'sent') {
+    return new Response(JSON.stringify({ success: true, alreadySent: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+  if (claim.state !== 'claimed') {
+    return new Response(JSON.stringify({
+      error: claim.state === 'busy' ? 'Email send in progress. Please retry later.' : 'Could not queue send',
+    }), {
       status: 503,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
@@ -109,6 +96,8 @@ Deno.serve(async (req) => {
       .update({ status: 'sent', sent_at: new Date().toISOString() })
       .eq('event_key', eventKey)
       .eq('recipient_email', email)
+      .eq('created_at', claim.claimedAt)
+      .eq('status', 'sending')
 
     return new Response(JSON.stringify({ success: true }), {
       status: 200,
@@ -122,6 +111,8 @@ Deno.serve(async (req) => {
       .update({ status: 'failed', error_message: message })
       .eq('event_key', eventKey)
       .eq('recipient_email', email)
+      .eq('created_at', claim.claimedAt)
+      .eq('status', 'sending')
 
     return new Response(JSON.stringify({ error: 'Email delivery failed' }), {
       status: 502,
