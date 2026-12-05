@@ -149,6 +149,12 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
     }[];
 
     if (comparativePages.length) {
+      const comparativesLastmod =
+        comparativePages
+          .map((p) => p.lastVerified ?? p.publishedAt?.slice(0, 10))
+          .filter(Boolean)
+          .sort()
+          .reverse()[0] ?? undefined;
       pages.push({
         route: "/comparatifs",
         indexable: true,
@@ -159,6 +165,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
         canonical: "https://aegis.humancatalystbeacon.com/comparatifs",
         ogLocale: "fr_FR",
         ogImage: SEO_OG_IMAGE,
+        lastmod: comparativesLastmod,
         prerenderBody: `<main><h1>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.h1)}</h1><p>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.description)}</p><ul>${comparativePages
           .map(
             (p) =>

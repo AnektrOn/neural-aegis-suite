@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
 import { COMPARATIVES_HUB_SEO, COMPARATIVES_HUB_UI } from "./comparativeHubCopy";
 import { listComparativeCatalogPages } from "./comparativePageCatalog";
 import { ComparativeLayout } from "./components/ComparativeLayout";
@@ -25,11 +25,7 @@ export default function ComparativesHubPage() {
 
   return (
     <ComparativeLayout>
-      <Helmet>
-        <title>{`${seo.title} | AEGIS`}</title>
-        <meta name="description" content={seo.description} />
-        <link rel="canonical" href={canonical} />
-      </Helmet>
+      <PublicMarketingHelmet title={seo.title} description={seo.description} canonical={canonical} />
 
       <main className={comparativePageMain}>
         <header className="max-w-3xl">

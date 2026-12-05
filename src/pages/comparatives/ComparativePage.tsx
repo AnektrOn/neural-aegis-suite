@@ -2,7 +2,7 @@ import { Link, Navigate, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronLeft } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { useSyncPrerenderMetaDescription } from "@/seo/syncPrerenderDescription";
+import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
 import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
 import { blogBackLink } from "@/pages/blog/blogDesign";
 import { ComparativeLayout } from "./components/ComparativeLayout";
@@ -11,6 +11,7 @@ import { ComparativeFaq } from "./components/ComparativeFaq";
 import { ComparativeHero } from "./components/ComparativeHero";
 import { ComparativeNextSteps } from "./components/ComparativeNextSteps";
 import { ComparativeSideNav } from "./components/ComparativeSideNav";
+import { ComparativeRelatedLinks } from "./components/ComparativeRelatedLinks";
 import { ComparativeTakeaways } from "./components/ComparativeTakeaways";
 import { getComparativeByPath } from "./comparativeRegistry";
 import {
@@ -37,7 +38,6 @@ export default function ComparativePage() {
   }
 
   const seo = page.seo[locale];
-  const hasPrerenderDescription = useSyncPrerenderMetaDescription(seo.description);
   const canonical = `${AEGIS_TOOLS_SITE_URL}${page.path}`;
   const takeaways = page.takeaways[locale];
   const faq = page.faq[locale];
@@ -46,7 +46,8 @@ export default function ComparativePage() {
   const toolLabel = tool ? tool.label[locale] : undefined;
   const toc = page.toc?.[locale] ?? [];
 
-  const faqJsonLd = {
+  const structuredData = {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faq.map((item) => ({
       "@type": "Question",
@@ -55,40 +56,16 @@ export default function ComparativePage() {
     })),
   };
 
-  const graphJsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        name: "AEGIS & LOGOS",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Web",
-        offers: {
-          "@type": "Offer",
-          price: "130.00",
-          priceCurrency: "EUR",
-          priceValidUntil: "2027-12-31",
-        },
-        description:
-          locale === "fr"
-            ? "Exocortex décisionnel souverain et sparring vocal socratique pour dirigeants."
-            : "Sovereign decision exocortex and socratic voice sparring for executives.",
-      },
-      faqJsonLd,
-    ],
-  };
-
   return (
     <ComparativeLayout>
+      <PublicMarketingHelmet
+        title={seo.title}
+        description={seo.description}
+        canonical={canonical}
+        ogType="article"
+      />
       <Helmet>
-        <title>{`${seo.title} | AEGIS`}</title>
-        {hasPrerenderDescription ? null : <meta name="description" content={seo.description} />}
-        <link rel="canonical" href={canonical} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.description} />
-        <script type="application/ld+json">{JSON.stringify(graphJsonLd)}</script>
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
       </Helmet>
 
       <main className={comparativePageMain}>
@@ -123,6 +100,10 @@ export default function ComparativePage() {
           <div className={comparativeBottomGrid}>
             <ComparativeFaq items={faq} locale={locale} />
             <ComparativeNextSteps locale={locale} toolHref={toolHref} toolLabel={toolLabel} />
+          </div>
+
+          <div className="mt-10">
+            <ComparativeRelatedLinks locale={locale} currentId={page.id} />
           </div>
 
           <ComparativeAuditCta locale={locale} />

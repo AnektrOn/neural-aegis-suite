@@ -1,7 +1,8 @@
 import { useCallback, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ExternalLink, FileText } from "lucide-react";
-import { Helmet } from "react-helmet-async";
+import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
+import { GuideCondensedSiteLinks } from "./GuideCondensedSiteLinks";
 import guideMarkdown from "../../../content/guides/cout-reel-coaching-dirigeant-annuel-condensed.md?raw";
 import { openMdPdfPrintWindow } from "@/features/md-pdf/exportMarkdownPdf";
 import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
@@ -41,13 +42,7 @@ export default function CoutReelCoachingDirigeantAnnuelCondensedPage() {
 
   return (
     <div className="min-h-screen bg-[#0e0f0c] text-white">
-      <Helmet>
-        <title>{`${SEO.title} | AEGIS`}</title>
-        <meta name="description" content={SEO.description} />
-        <link rel="canonical" href={canonical} />
-        <meta property="og:title" content={SEO.title} />
-        <meta property="og:description" content={SEO.description} />
-      </Helmet>
+      <PublicMarketingHelmet title={SEO.title} description={SEO.description} canonical={canonical} />
 
       <header className="border-b border-white/10 px-4 py-6 sm:px-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#BC9746]">
@@ -98,6 +93,7 @@ export default function CoutReelCoachingDirigeantAnnuelCondensedPage() {
           </ul>
         </div>
       </main>
+      <GuideCondensedSiteLinks currentPath={ROUTE} />
     </div>
   );
 }

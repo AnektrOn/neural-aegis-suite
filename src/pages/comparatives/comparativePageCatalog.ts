@@ -35,7 +35,7 @@ export const comparativePageCatalog: Omit<ComparativePageMeta, "renderBody">[] =
     },
     seo: {
       fr: {
-        title: "Alternative Souveraine à Rewind & Limitless AI : l'exocortex privé dirigeant",
+        title: "Alternative Rewind & Limitless : exocortex dirigeant",
         description:
           "Fatigué de la capture cloud passive et des risques de confidentialité ? Découvrez comment AEGIS transforme la mémoire orale et textuelle en décisions souveraines sur serveur dédié.",
       },
@@ -198,7 +198,7 @@ export const comparativePageCatalog: Omit<ComparativePageMeta, "renderBody">[] =
     },
     seo: {
       fr: {
-        title: "Coaching Exécutif vs LOGOS : Sparring Partner Décisionnel Souverain 24/7",
+        title: "Coaching exécutif vs LOGOS — sparring 24/7",
         description:
           "Pourquoi payer 28 000 €/an pour des séances bimensuelles confortables ? Découvrez comment LOGOS et AEGIS offrent une confrontation socratique instantanée dès 110 €/mois.",
       },
@@ -503,7 +503,7 @@ export const comparativePageCatalog: Omit<ComparativePageMeta, "renderBody">[] =
     },
     seo: {
       fr: {
-        title: "Notion Second Brain vs AEGIS : PKM vs exocortex décisionnel dirigeant",
+        title: "Notion second brain vs AEGIS : PKM vs arbitrage",
         description:
           "Votre workspace Notion grossit mais vos arbitrages stagnent ? Comparez second brain, Notion AI et cockpit AEGIS pour trancher sous pression.",
       },
@@ -824,7 +824,7 @@ export const comparativePageCatalog: Omit<ComparativePageMeta, "renderBody">[] =
     },
     seo: {
       fr: {
-        title: "Best PKM second brain 2026 : Notion, Obsidian, Mem vs registre AEGIS",
+        title: "Best PKM second brain 2026 pour dirigeants",
         description:
           "Comparatif 2026 des meilleurs second brain et PKM pour CEOs : notes pondérées, anti-patterns, stack hybride Notion + AEGIS.",
       },
@@ -988,7 +988,7 @@ export const comparativePageCatalog: Omit<ComparativePageMeta, "renderBody">[] =
     },
     seo: {
       fr: {
-        title: "Meilleur assistant IA dirigeant 2026 : comparatif ChatGPT, Claude, AEGIS",
+        title: "Assistants IA dirigeant 2026 : ChatGPT, Claude, AEGIS",
         description:
           "Best executive AI assistant : notes confidentialité, confrontation et registre. ChatGPT Enterprise, Claude, Copilot vs LOGOS et Vault AEGIS.",
       },
