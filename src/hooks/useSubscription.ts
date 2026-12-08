@@ -69,7 +69,7 @@ const subscriptionInflight = new Map<string, Promise<CachedSubscriptionData>>();
 const SUBSCRIPTION_CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
 
 export function useSubscription() {
-  const { user } = useAuth();
+  const { user, session } = useAuth();
   const userId = user?.id ?? null;
   const initialCached = userId ? subscriptionMemCache.get(userId) : null;
   const hasFreshCache = Boolean(initialCached && Date.now() - initialCached.ts < SUBSCRIPTION_CACHE_TTL_MS);
@@ -84,6 +84,34 @@ export function useSubscription() {
     initialCached?.planOverride ?? null,
   );
   const [loading, setLoading] = useState(!hasFreshCache);
+  const [platformLogosAccess, setPlatformLogosAccess] = useState(false);
+  const [rolesLoading, setRolesLoading] = useState(Boolean(userId));
+
+  useEffect(() => {
+    setPlatformLogosAccess(false);
+    const token = session?.access_token;
+    if (!userId || !token) { setRolesLoading(false); return; }
+    let alive = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    setRolesLoading(true);
+    // Use the hydrated session directly: role resolution must not wait on the
+    // subscription client's session lock or its timeout fallback.
+    const check = async (role: "admin" | "superadmin") => {
+      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/has_role`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ _user_id: userId, _role: role }),
+        signal: controller.signal,
+      });
+      return response.ok && await response.json() === true;
+    };
+    void Promise.all([check("superadmin"), check("admin")])
+      .then(roles => { if (alive) setPlatformLogosAccess(roles.some(Boolean)); })
+      .catch(() => { if (alive) setPlatformLogosAccess(false); })
+      .finally(() => { clearTimeout(timeout); if (alive) setRolesLoading(false); });
+    return () => { alive = false; clearTimeout(timeout); controller.abort(); };
+  }, [userId, session?.access_token]);
 
   const fetchSubscription = useCallback(async (force = false) => {
     if (!userId) {
@@ -199,6 +227,7 @@ export function useSubscription() {
   const isPastDue = subscription?.status === "past_due";
   const logosPaidActive = computeActive(logosSubscription);
   const hasLogos =
+    platformLogosAccess ||
     logosPaidActive ||
     (paidActive && isLogosProduct(subscription?.product_id));
 
@@ -206,7 +235,7 @@ export function useSubscription() {
     subscription,
     logosSubscription,
     hasLogos,
-    loading,
+    loading: rolesLoading || loading,
     /** Paid access is currently valid (Paddle or admin override). */
     isActive: tier !== "free",
     /** Payment failed — access is restricted until it is fixed. */

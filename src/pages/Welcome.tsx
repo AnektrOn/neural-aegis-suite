@@ -32,8 +32,16 @@ export default function Welcome() {
     !userId ? true : tourDismissedForUser === userId || isProductTourDone(userId);
 
   const { loading: quizLoading, completed: quizCompleted } = useQuizCompletion();
-  const { hasLogos } = useSubscription();
+  const { hasLogos, loading: logosLoading } = useSubscription();
   const [logosOfferOpen, setLogosOfferOpen] = useState(false);
+  const [logosRequested, setLogosRequested] = useState(false);
+
+  useEffect(() => {
+    if (!logosRequested || logosLoading) return;
+    setLogosRequested(false);
+    if (hasLogos) navigate("/welcome/voice-agent");
+    else setLogosOfferOpen(true);
+  }, [logosRequested, logosLoading, hasLogos, navigate]);
 
   const execOnboardingDone = isExecutiveOnboardingDone(userId);
   const isNativeAndroid =
@@ -74,11 +82,7 @@ export default function Welcome() {
 
   const goDashboard = () => navigate("/dashboard", { replace: true });
   const goVoiceAgent = () => {
-    if (hasLogos) {
-      navigate("/welcome/voice-agent");
-      return;
-    }
-    setLogosOfferOpen(true);
+    setLogosRequested(true);
   };
 
   const completeProductTour = () => {

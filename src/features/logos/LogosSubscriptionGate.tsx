@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { useSubscription } from "@/hooks/useSubscription";
-import { useAdmin } from "@/hooks/use-admin";
 import { LogosAmbassadorOfferDialog } from "@/features/logos/LogosAmbassadorOfferDialog";
 import {
   Dialog,
@@ -26,10 +25,8 @@ export function LogosSubscriptionGate({ agentReady, agentChecked, exitPath, chil
   const { t } = useLanguage();
   const navigate = useNavigate();
   const { hasLogos, loading: subLoading } = useSubscription();
-  const { isAdmin, loading: adminLoading } = useAdmin();
-
-  const loading = subLoading || adminLoading;
-  const entitled = hasLogos || isAdmin;
+  const loading = subLoading;
+  const entitled = hasLogos;
 
   if (loading || !agentChecked) {
     return (

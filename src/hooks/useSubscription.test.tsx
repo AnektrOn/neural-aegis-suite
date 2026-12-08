@@ -4,18 +4,22 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const db = vi.hoisted(() => ({
   rows: [] as Record<string, unknown>[],
   override: null as string | null,
+  roles: [] as string[],
+  userId: "founder-id",
 }));
-vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: { id: "founder-id" } }) }));
+vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: { id: db.userId }, session: { access_token: "test-session" } }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: (table: string) => {
       let product: unknown;
+      let products: unknown[] | undefined;
       let limit: number | undefined;
       const data = () => table === "profiles" ? { plan_override: db.override }
-        : db.rows.filter(row => !product || row.product_id === product).slice(0, limit);
+        : db.rows.filter(row => (!product || row.product_id === product) && (!products || products.includes(row.product_id))).slice(0, limit);
       const query = {
         select: () => query,
         eq: (key: string, value: unknown) => { if (key === "product_id") product = value; return query; },
+        in: (_key: string, values: unknown[]) => { products = values; return query; },
         order: () => query,
         limit: (value: number) => { limit = value; return query; },
         maybeSingle: async () => ({ data: table === "profiles" ? data() : (data() as unknown[])[0] ?? null }),
@@ -40,8 +44,10 @@ const logos = {
 };
 
 describe("independent lifetime and recurring access", () => {
-  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-18T00:00:00Z")); db.rows = []; db.override = null; });
-  afterEach(() => { cleanup(); vi.useRealTimers(); });
+  beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-11-18T00:00:00Z")); db.rows = []; db.override = null; db.roles = []; db.userId = crypto.randomUUID();
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, options: RequestInit) => ({ ok: true, json: async () => db.roles.includes(JSON.parse(String(options.body))._role) })));
+  });
+  afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
   it("keeps Founders Solo lifetime access after the newer LOGOS subscription expires", async () => {
     db.rows = [logos, founder];
@@ -84,6 +90,22 @@ describe("independent lifetime and recurring access", () => {
     const { result } = renderHook(() => useSubscription());
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.tier).toBe("matrix");
+    expect(result.current.hasLogos).toBe(false);
+  });
+
+  it("grants the superadmin LOGOS without a paid subscription", async () => {
+    db.userId = "25d80046-d3f4-43f2-933a-ade961f20e28";
+    db.roles = ["user", "superadmin"];
+    const { result } = renderHook(() => useSubscription());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.subscription).toBeNull();
+    expect(result.current.hasLogos).toBe(true);
+  });
+
+  it("does not grant unpaid company administrators LOGOS", async () => {
+    db.roles = ["company_admin"];
+    const { result } = renderHook(() => useSubscription());
+    await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.hasLogos).toBe(false);
   });
 });

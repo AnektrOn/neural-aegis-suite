@@ -12,6 +12,7 @@
 - Generate shared LOGOS opening batches through the service-only atomic weekly database writer and SQL-only cron; a week-keyed advisory lock prevents duplicate batches without changing personal Drive sources or chooser RPCs.
 
 - Select the strongest currently valid subscription across a member's purchase history for base access; keep LOGOS entitlement separate so cancelling an add-on cannot mask lifetime access.
+- Resolve platform LOGOS access independently in useSubscription through authenticated has_role RPCs using the hydrated session, and wait before showing the Welcome offer; subscription timeouts must not discard server-validated role access.
 
 - Redeem AppSumo codes through the authenticated atomic database function, with private code hashes and Solo lifetime subscription rows; never expose the code catalogue or grant LOGOS through redemption.
 - AppSumo UI calls its authenticated feature function: initial access stays atomic; code-free confirmation retries resolve only the caller's persisted activation. SMTP sends member-first, records per-recipient keys in the private activity delivery ledger, and never lets connection cleanup override the send result, preventing false pending states and duplicate notices.
