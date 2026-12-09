@@ -2,7 +2,10 @@ import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { cn } from "@/lib/utils";
 import { LogosPathCardNebula } from "./LogosPathCardNebula";
-import { logosPathSculptureIndicesForPaths } from "./logosPathSculptureAssets";
+import {
+  logosPathSculptureIndicesForPaths,
+  type LogosPathSculptureIndex,
+} from "./logosPathSculptureAssets";
 
 export type LogosPathDraft = {
   id: string;
@@ -39,7 +42,7 @@ function PathCardBlock({
 }: {
   path: LogosPathDraft;
   index: number;
-  sculptureIndex: number;
+  sculptureIndex: LogosPathSculptureIndex;
   isFR: boolean;
   selected: boolean;
   loading: boolean;
