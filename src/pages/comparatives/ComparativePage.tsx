@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronLeft } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
+import { articleJsonLd, faqPageJsonLd } from "@/seo/schemas";
 import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
 import { blogBackLink } from "@/pages/blog/blogDesign";
 import { ComparativeLayout } from "./components/ComparativeLayout";
@@ -46,15 +47,8 @@ export default function ComparativePage() {
   const toolLabel = tool ? tool.label[locale] : undefined;
   const toc = page.toc?.[locale] ?? [];
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faq.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: { "@type": "Answer", text: item.answer },
-    })),
-  };
+  const published = page.publishedAt;
+  const modified = page.lastVerified ? `${page.lastVerified}T12:00:00.000Z` : published;
 
   return (
     <ComparativeLayout>
@@ -63,9 +57,25 @@ export default function ComparativePage() {
         description={seo.description}
         canonical={canonical}
         ogType="article"
+        datePublished={published}
+        dateModified={modified}
       />
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script type="application/ld+json">
+          {JSON.stringify(
+            articleJsonLd({
+              headline: page.title[locale],
+              description: page.excerpt[locale],
+              url: canonical,
+              datePublished: published,
+              dateModified: modified,
+              inLanguage: locale,
+            }),
+          )}
+        </script>
+        {faq.length > 0 ? (
+          <script type="application/ld+json">{JSON.stringify(faqPageJsonLd(faq))}</script>
+        ) : null}
       </Helmet>
 
       <main className={comparativePageMain}>

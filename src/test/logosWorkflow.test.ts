@@ -37,6 +37,20 @@ describe("LOGOS workflow", () => {
     expect(template.workflow.edges.analyse__blavatsky.target).toBe("blavatsky");
   });
 
+  it("routes catalogue doctrines Machiavel, Haanel, Corneille, Hall from analyse", () => {
+    for (const id of ["machiavel", "haanel", "corneille", "hall"] as const) {
+      expect(template.workflow.nodes[id]).toBeDefined();
+      expect(template.workflow.edges[`analyse__${id}`].target).toBe(id);
+      expect(template.workflow.edges[`${id}__triage`].target).toBe("triage");
+    }
+    const balance = template.workflow.nodes.prism_myss_balance as {
+      additional_knowledge_base?: { name?: string }[];
+    };
+    const names = (balance.additional_knowledge_base ?? []).map((r) => r.name);
+    expect(names).toContain("04_RAPPORT_PRISME_MYSS_ARCHETYPES_BALANCE_LEVEL1.md");
+    expect(names).not.toContain("03_DOCTRINE_CLINIQUE_CAROLINE_MYSS.md");
+  });
+
   it("pins UI client tools on guide_somatique, checkin, analyse", () => {
     const guide = template.workflow.nodes.guide_somatique as {
       additional_tool_ids?: string[];

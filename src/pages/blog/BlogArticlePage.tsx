@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { useSyncPrerenderMetaDescription } from "@/seo/syncPrerenderDescription";
+import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
+import { blogPostingJsonLd } from "@/seo/schemas";
 import { Calendar, ChevronLeft, Clock } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { AEGIS_TOOLS_SITE_URL } from "@/lib/toolsSite";
@@ -35,8 +36,8 @@ export default function BlogArticlePage() {
   }
 
   const seo = article.seo[locale];
-  const hasPrerenderDescription = useSyncPrerenderMetaDescription(seo.description);
   const canonical = `${AEGIS_TOOLS_SITE_URL}${article.path}`;
+  const published = article.publishedAt;
   const dateLabel = new Date(article.publishedAt).toLocaleDateString(
     locale === "en" ? "en-US" : "fr-FR",
     { year: "numeric", month: "long", day: "numeric" },
@@ -45,27 +46,26 @@ export default function BlogArticlePage() {
 
   return (
     <BlogLayout>
+      <PublicMarketingHelmet
+        title={seo.title}
+        description={seo.description}
+        canonical={canonical}
+        ogType="article"
+        datePublished={published}
+        dateModified={published}
+      />
       <Helmet>
-        <title>{`${seo.title} | AEGIS`}</title>
-        {hasPrerenderDescription ? null : <meta name="description" content={seo.description} />}
-        <link rel="canonical" href={canonical} />
-        <meta property="og:type" content="article" />
-        <meta property="og:url" content={canonical} />
-        <meta property="og:title" content={seo.title} />
-        <meta property="og:description" content={seo.description} />
-        <meta name="twitter:card" content="summary" />
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            headline: article.title[locale],
-            description: article.excerpt[locale],
-            datePublished: article.publishedAt,
-            author: { "@type": "Organization", name: "AEGIS · Protocole Nomos" },
-            publisher: { "@type": "Organization", name: "AEGIS", url: AEGIS_TOOLS_SITE_URL },
-            mainEntityOfPage: canonical,
-            inLanguage: locale,
-          })}
+          {JSON.stringify(
+            blogPostingJsonLd({
+              headline: article.title[locale],
+              description: article.excerpt[locale],
+              url: canonical,
+              datePublished: published,
+              dateModified: published,
+              inLanguage: locale,
+            }),
+          )}
         </script>
       </Helmet>
 

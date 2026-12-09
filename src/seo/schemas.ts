@@ -40,6 +40,56 @@ export function webPageJsonLd(params: {
   };
 }
 
+export function blogPostingJsonLd(params: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified?: string;
+  inLanguage: string;
+}) {
+  const org = organizationJsonLd();
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: params.headline,
+    description: params.description,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified ?? params.datePublished,
+    author: { "@type": "Person", name: "Léo Conesa" },
+    publisher: { "@type": "Organization", name: org.name, url: org.url, logo: org.logo },
+    mainEntityOfPage: { "@type": "WebPage", "@id": params.url },
+    url: params.url,
+    image: SEO_OG_IMAGE,
+    inLanguage: params.inLanguage,
+  };
+}
+
+export function articleJsonLd(params: {
+  headline: string;
+  description: string;
+  url: string;
+  datePublished: string;
+  dateModified?: string;
+  inLanguage: string;
+}) {
+  const org = organizationJsonLd();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: params.headline,
+    description: params.description,
+    datePublished: params.datePublished,
+    dateModified: params.dateModified ?? params.datePublished,
+    author: { "@type": "Organization", name: org.name, url: org.url },
+    publisher: { "@type": "Organization", name: org.name, url: org.url, logo: org.logo },
+    mainEntityOfPage: { "@type": "WebPage", "@id": params.url },
+    url: params.url,
+    image: SEO_OG_IMAGE,
+    inLanguage: params.inLanguage,
+  };
+}
+
 export function faqPageJsonLd(items: { question: string; answer: string }[]) {
   return {
     "@context": "https://schema.org",

@@ -9,10 +9,11 @@ import AegisLogo from "@/components/AegisLogo";
 const WelcomeLandingNebula = lazy(() =>
   import("./WelcomeLandingNebula").then((m) => ({ default: m.WelcomeLandingNebula })),
 );
-const SilentDemoPlayer = lazy(() =>
-  import("./SilentDemoPlayer").then((m) => ({ default: m.SilentDemoPlayer })),
+const WelcomeLandingLogosPreview = lazy(() =>
+  import("./WelcomeLandingLogosPreview").then((m) => ({ default: m.WelcomeLandingLogosPreview })),
 );
 import {
+  LANDING_LOGOS_DEMO_UI,
   PRICING_TIERS,
   QUICK_TOOLS,
   QUIZ_REVELATIONS,
@@ -333,7 +334,7 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
           </div>
         </section>
 
-        {/* —— DÉMO VOCALE —— */}
+        {/* —— APERÇU LOGOS (welcome + chemins) —— */}
         <section
           id="demo-vocale"
           aria-labelledby="welcome-demo-heading"
@@ -342,32 +343,30 @@ export const WelcomeView: React.FC<WelcomeViewProps> = ({ onStartAudit }) => {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="mx-auto max-w-xl text-center lg:max-w-2xl">
               <p className="font-display text-[10px] uppercase tracking-[0.32em] text-[#BC9746]">
-                {isFR ? "Démo vocale" : "Voice demo"}
+                {t(LANDING_LOGOS_DEMO_UI.sectionEyebrow, isFR)}
               </p>
               <h2
                 id="welcome-demo-heading"
                 className="mt-4 font-cormorant-display text-3xl text-white sm:text-4xl"
               >
-                {isFR ? "LOGOS en action : entendez un arbitrage réel." : "LOGOS in action: hear a real trade-off."}
+                {t(LANDING_LOGOS_DEMO_UI.sectionTitle, isFR)}
               </h2>
               <p className="mt-3 font-body text-sm leading-relaxed" style={{ color: WELCOME_MUTED }}>
-                {isFR
-                  ? "Extrait réel — tréso, associé, veto. Aucun document."
-                  : "Real excerpt — cash, partner, veto. No documents."}
+                {t(LANDING_LOGOS_DEMO_UI.sectionBody, isFR)}
               </p>
             </div>
-            <div className="mx-auto mt-12 max-w-xl">
+            <div className="mx-auto mt-12 max-w-2xl">
               <Suspense
                 fallback={
                   <div
-                    className="flex min-h-[220px] items-center justify-center rounded-2xl border border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.2em] text-[#9CA3AF]"
+                    className="flex min-h-[min(52vh,480px)] items-center justify-center rounded-2xl border border-white/10 bg-black/40 text-[10px] uppercase tracking-[0.2em] text-[#9CA3AF]"
                     aria-hidden
                   >
-                    {isFR ? "Chargement démo…" : "Loading demo…"}
+                    {isFR ? "Chargement aperçu…" : "Loading preview…"}
                   </div>
                 }
               >
-                <SilentDemoPlayer locale={isFR ? "fr" : "en"} />
+                <WelcomeLandingLogosPreview isFR={isFR} />
               </Suspense>
             </div>
           </div>

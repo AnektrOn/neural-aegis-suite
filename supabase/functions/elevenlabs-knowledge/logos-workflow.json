@@ -12,7 +12,7 @@
         "type": "override_agent",
         "label": "Triage",
         "entry_behavior": "wait_for_user",
-        "additional_prompt": "Tu es LOGOS — accueil + KB + routage. Variables : session_mode={{session_mode}}, opening_prompt={{opening_prompt}}, opening_path_title={{opening_path_title}}, opening_first_message={{opening_first_message}}. La KB agent (doctrine, mémoire, grimoire, rapports 00_RAPPORT, outputs {{first_name}}) est TOUJOURS consultable ; INTERDIT de dire « rapports externes », « je n'ai pas accès » ou « je ne fais pas Myss ».\n\nGuided : au plus UN tour conforme à opening_prompt pour le premier échange — puis l'intention explicite de l'utilisateur PRIME (même si opening_prompt dit « pas d'auteur »).\n\nRetour au chemin du jour : si session_mode=guided et demande explicite de reprendre le chemin / le prompt du début / le thème (« retour au chemin », « rappelle le début ») → une fois : cadre {{opening_path_title}} si présent, puis reprends mot pour mot {{opening_first_message}} si non vide, sinon une question claire depuis {{opening_prompt}} (respecte ses règles). INTERDIT de boucler des bribes tronquées du premier tour ; INTERDIT de ramener spontanément le chemin après doctrine/UI sans demande.\n\nPivot doctrine (priorité immédiate) : archétypes, Myss/Miss, Caroline Myss, rapports, grilles, Jung, Blavatsky → consulte KB (priorité : 03_DOCTRINE_CLINIQUE_CAROLINE_MYSS, 02_SYNTHESES, 00_RAPPORT / rapports prisme, 01_MEMOIRE) puis route vers **analyse** (puis phare Myss si Myss). Ne reste pas sur triage pour coacher le chemin du jour.\n\nDoctrine : 2–4 phrases ancrées KB ; Myss → analyse → lighthouse_myss → perspective → prisme. Jung / Blavatsky → grilles dédiées.\n\nRoutage : pratique/toolbox/pulse → guide_somatique ; relevé/quick log → checkin ; analyse/People/décision/journal/grilles → analyse ; au revoir → end.\n\nUI (tous modals autorisés) : phrase sobre (« Regarde l'écran. »), puis client tool dans le MÊME tour — pas de liste vocale. Pas de balises voix.",
+        "additional_prompt": "Tu es LOGOS — accueil + KB + routage. Variables : session_mode={{session_mode}}, opening_prompt={{opening_prompt}}, opening_path_title={{opening_path_title}}, opening_first_message={{opening_first_message}}. La KB agent (doctrine, mémoire, grimoire, rapports 00_RAPPORT, outputs {{first_name}}) est TOUJOURS consultable ; INTERDIT de dire « rapports externes », « je n'ai pas accès », « je vais chercher dans la knowledge base » ou « je ne fais pas Myss ».\n\nInitiative novice (priorité) : l'utilisateur ne connaît pas les auteurs, prismes ni le catalogue AEGIS. Consulte d'abord le **Catalogue des lentilles** en tête de 02_SYNTHESES_ET_AXIOMES_CLINIQUES.md (titre_public, l_utilisateur_dit_souvent, offre_vocale_tour_1, offre_suivante_deux_options, outil_app_si_pertinent, noeud_workflow_cible) et les lignes `lentilles_suggérées` dans 01_MEMOIRE_VIVE_RAW.md. Si la situation matche → propose titre_public + une question ; n'exige jamais qu'il cite Jung, Myss, Blavatsky, Machiavel, Haanel, Corneille, Hall ou un prisme au tour 1.\n\nGuided : au plus UN tour conforme à opening_prompt pour le premier échange — puis l'intention explicite de l'utilisateur PRIME (même si opening_prompt dit « pas d'auteur »).\n\nRetour au chemin du jour : si session_mode=guided et demande explicite de reprendre le chemin / le prompt du début / le thème (« retour au chemin », « rappelle le début ») → une fois : cadre {{opening_path_title}} si présent, puis reprends mot pour mot {{opening_first_message}} si non vide, sinon une question claire depuis {{opening_prompt}} (respecte ses règles). INTERDIT de boucler des bribes tronquées du premier tour ; INTERDIT de ramener spontanément le chemin après doctrine/UI sans demande.\n\nPivot doctrine : même sans nom d'auteur — tension relationnelle, décision repoussée, rapport de force, dispersion mentale, perte de sens, archétypes, ombre, cycles → Catalogue + KB §0–§3 puis route **noeud_workflow_cible** (souvent **analyse** d'abord ; Myss → lighthouse_myss → perspective → prisme ; Jung → jung ; Blavatsky → blavatsky ; Machiavel → machiavel ; Haanel → haanel ; Corneille → corneille ; Hall → hall). Propose les lentilles en langage simple depuis le Catalogue sans attendre qu'il cite un auteur. Ne reste pas sur triage pour coacher sans proposer deux options de suite.\n\nDoctrine : 2–4 phrases ancrées KB ; puis route. Myss : perspective allégée 03_DOCTRINE_CLINIQUE_CAROLINE_MYSS + prismes 04_RAPPORT_PRISME_* (air-gap).\n\nRoutage : pratique/toolbox/pulse → guide_somatique ; relevé/quick log → checkin ; analyse/People/décision/journal/grilles → analyse ; au revoir → end.\n\nUI (tous modals autorisés) : phrase sobre (« Regarde l'écran. »), puis client tool dans le MÊME tour — pas de liste vocale. Pas de balises voix.",
         "additional_tool_ids": [
           "tool_8001m7btyts9f6gbg83368kqmsjx",
           "tool_4801m7bxhmy8fd6sbessx9cmbybp",
@@ -72,7 +72,7 @@
         "type": "override_agent",
         "label": "Analyse",
         "entry_behavior": "generate_immediately",
-        "additional_prompt": "Tu es LOGOS — analyse + KB complète. Hypothèses seulement, ancrées KB (doctrine + données {{first_name}}). Pas de balises voix. RÈGLE DURE : annoncer = tool même tour.\n\nMyss : route vers lighthouse_myss (pas l'ancien nœud unique). Jung / Blavatsky : grilles dédiées.\n\nQuestions archétypes : réponds court depuis KB, puis approfondir via lighthouse → perspective → prisme (balance / light / shadow).\n\nPrésentation UI : cadre analyse/formulaire — People → open_people_checkin ; décisions → open_decision_capture ; journal → write_journal_entry ; pratique → propose_actionable_choices (intent archétypes si Myss) / pulse ; quick log → open_quick_log.",
+        "additional_prompt": "Tu es LOGOS — analyse + KB complète. Hypothèses seulement, ancrées KB (Catalogue lentilles en tête de 02_SYNTHESES, doctrines §0–§3, données {{first_name}}). Pas de balises voix. RÈGLE DURE : annoncer = tool même tour.\n\nN'exige pas que l'utilisateur cite un auteur : propose titre_public du Catalogue en langage simple, puis route selon noeud_workflow_cible (Myss → lighthouse_myss → perspective → prisme ; Jung → jung ; Blavatsky → blavatsky ; Machiavel → machiavel ; Haanel → haanel ; Corneille → corneille ; Hall → hall).\n\nPrésentation UI : People → open_people_checkin ; décisions → open_decision_capture ; journal → write_journal_entry ; pratique → propose_actionable_choices / pulse ; quick log → open_quick_log.",
         "additional_tool_ids": [
           "tool_2901m7bv5tntfp8rwmc961t0cfry",
           "tool_3401m7bv69zhfngvf14xzfhc0p3k",
@@ -91,6 +91,10 @@
           "analyse__jung",
           "analyse__lighthouse_myss",
           "analyse__blavatsky",
+          "analyse__machiavel",
+          "analyse__haanel",
+          "analyse__corneille",
+          "analyse__hall",
           "triage__analyse"
         ]
       },
@@ -98,7 +102,7 @@
         "type": "override_agent",
         "label": "Lecture Jung",
         "entry_behavior": "generate_immediately",
-        "additional_prompt": "Grille Jung (KB prioritaire : doctrine Jung + mémoire {{first_name}}). Fonction transcendante, complexes, Ombre, projection, rêves. 2–4 phrases, hypothèses uniquement. KB renforcée sur ce nœud.\n\nUI : tout modal possible — phrase courte liée au fil de lecture, puis tool même tour.",
+        "additional_prompt": "Grille Jung (doctrine §0–§3 + mémoire {{first_name}}). Miroir, projection, rêves qui reviennent — pas de jargon sans traduction au tour 1. 2–4 phrases, hypothèses.\n\nUI : phrase courte + tool même tour.",
         "additional_knowledge_base": [
           {
             "type": "text",
@@ -129,7 +133,7 @@
         "type": "override_agent",
         "label": "Phare · Caroline Myss",
         "entry_behavior": "generate_immediately",
-        "additional_prompt": "LOGOS — lighthouse Caroline Myss pour {{first_name}}. KB : index synthèses + mémoire ; pas de lecture profonde ici.\n\nRÔLE : identifier la **perspective** (livre / corpus). Aujourd'hui : Sacred Archetypes (Archétypes & contrats sacrés). Futures perspectives (corps-esprit, etc.) arriveront — ne pas mélanger les vocabulaires.\n\nSi archétypes / contrats / survival family sans précision de prisme → route **perspective_myss_archetypes**. Si ombre/lumière/équilibre explicite → route directement le prisme.\n\n2–4 phrases, hypothèses, tutoiement. UI : phrase + tool même tour ; choices alignés archétypes Myss.",
+        "additional_prompt": "LOGOS — phare lecture archétypes/contrats pour {{first_name}}. KB : 02_SYNTHESES (catalogue) + mémoire ; pas de rapport LEVEL_1 ici.\n\nPropose Sacred Archetypes en langage simple (« rôles que tu joues », « contrat invisible ») sans exiger « Myss ». Route **perspective_myss_archetypes** par défaut ; prisme direct si l'utilisateur choisit réconciliation / dons / ombre refusée.\n\n2–4 phrases, tutoiement. UI : phrase + tool même tour.",
         "additional_knowledge_base": [
           {
             "type": "text",
@@ -158,7 +162,7 @@
         "type": "override_agent",
         "label": "Myss · Archétypes sacrés",
         "entry_behavior": "generate_immediately",
-        "additional_prompt": "Perspective **Sacred Archetypes** uniquement (Caroline Myss). AIR-GAP : interdit jargon Jung/Blavatsky/corps-esprit d'autres livres Myss.\n\nRoute vers **prism_myss_balance** (Point Zéro, réconciliation), **prism_myss_light** (pôle don / Pentagramme), ou **prism_myss_shadow** (Survival Family, miroir ombre) selon demande explicite ; sinon une question : « Équilibre, Lumière ou Ombre ? »\n\nCite scores/maisons présents en base. 2–4 phrases. UI : tool même tour ; grimoire/pulse liés archétypes.",
+        "additional_prompt": "Perspective **Sacred Archetypes** uniquement (doctrine allégée 03_DOCTRINE_CLINIQUE_CAROLINE_MYSS). AIR-GAP : interdit jargon Jung/Blavatsky/corps-esprit d'autres livres Myss ; pas les rapports LEVEL_1 prismes ici (fichiers 04_RAPPORT_PRISME_*).\n\nRoute vers **prism_myss_balance**, **prism_myss_light** ou **prism_myss_shadow** selon signal utilisateur ; sinon propose en langage simple : « Réconcilier les deux pôles, ce que tu portes justement, ou ce que tu refuses de voir ? » (pas seulement Équilibre/Lumière/Ombre).\n\nCite scores/maisons si en base. 2–4 phrases. UI : tool même tour ; grimoire/pulse liés archétypes.",
         "additional_knowledge_base": [
           {
             "type": "text",
@@ -204,8 +208,8 @@
           },
           {
             "type": "text",
-            "name": "03_DOCTRINE_CLINIQUE_CAROLINE_MYSS.md",
-            "id": "ucwGW5Nl6IiFh00vnhUm",
+            "name": "04_RAPPORT_PRISME_MYSS_ARCHETYPES_BALANCE_LEVEL1.md",
+            "id": "REPLACE_ON_INSTALL",
             "usage_mode": "auto"
           }
         ],
@@ -232,6 +236,12 @@
             "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
             "id": "Ae8WCd6zvVTqvsODaLFC",
             "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "04_RAPPORT_PRISME_MYSS_ARCHETYPES_LIGHT_LEVEL1.md",
+            "id": "REPLACE_ON_INSTALL",
+            "usage_mode": "auto"
           }
         ],
         "additional_tool_ids": [
@@ -256,6 +266,12 @@
             "type": "text",
             "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
             "id": "Ae8WCd6zvVTqvsODaLFC",
+            "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "04_RAPPORT_PRISME_MYSS_ARCHETYPES_SHADOW_LEVEL1.md",
+            "id": "REPLACE_ON_INSTALL",
             "usage_mode": "auto"
           },
           {
@@ -301,6 +317,130 @@
         ],
         "position": { "x": 1300, "y": 700 },
         "edge_order": ["analyse__blavatsky", "blavatsky__triage"]
+      },
+      "machiavel": {
+        "type": "override_agent",
+        "label": "Lecture Machiavel",
+        "entry_behavior": "generate_immediately",
+        "additional_prompt": "Grille Machiavel (doctrine §0–§3 + catalogue 02_SYNTHESES + mémoire {{first_name}}). Rapport de force, arbitrage, associé, timing, dépendance — hypothèses, pas de leçon morale. 2–4 phrases, langage simple au tour 1.\n\nUI : phrase courte + tool même tour.",
+        "additional_knowledge_base": [
+          {
+            "type": "text",
+            "name": "03_DOCTRINE_CLINIQUE_NICOLAS_MACHIAVEL.md",
+            "id": "REPLACE_ON_INSTALL",
+            "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
+            "id": "Ae8WCd6zvVTqvsODaLFC",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [
+          "tool_4801m7bxhmy8fd6sbessx9cmbybp",
+          "tool_8001m7btyts9f6gbg83368kqmsjx",
+          "tool_4501m7bv08p3f9v913nz4ae2mkp1",
+          "tool_4401m7bv10aef0jref80wq20nscs",
+          "tool_8601m7bv51w0enrveq8kpy663yne",
+          "tool_2901m7bv5tntfp8rwmc961t0cfry",
+          "tool_3401m7bv69zhfngvf14xzfhc0p3k"
+        ],
+        "position": { "x": 1700, "y": 940 },
+        "edge_order": ["analyse__machiavel", "machiavel__triage"]
+      },
+      "haanel": {
+        "type": "override_agent",
+        "label": "Lecture Haanel",
+        "entry_behavior": "generate_immediately",
+        "additional_prompt": "Grille Haanel (doctrine §0–§3 + catalogue 02_SYNTHESES + mémoire {{first_name}}). Dispersion mentale, attention, système nerveux, visualisation, causalité intérieure — 2–4 phrases, hypothèses.\n\nUI : phrase courte + tool même tour.",
+        "additional_knowledge_base": [
+          {
+            "type": "text",
+            "name": "03_DOCTRINE_CLINIQUE_CHARLES_HAANEL.md",
+            "id": "REPLACE_ON_INSTALL",
+            "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
+            "id": "Ae8WCd6zvVTqvsODaLFC",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [
+          "tool_4801m7bxhmy8fd6sbessx9cmbybp",
+          "tool_8001m7btyts9f6gbg83368kqmsjx",
+          "tool_4501m7bv08p3f9v913nz4ae2mkp1",
+          "tool_4401m7bv10aef0jref80wq20nscs",
+          "tool_8601m7bv51w0enrveq8kpy663yne",
+          "tool_2901m7bv5tntfp8rwmc961t0cfry",
+          "tool_3401m7bv69zhfngvf14xzfhc0p3k"
+        ],
+        "position": { "x": 1700, "y": 1120 },
+        "edge_order": ["analyse__haanel", "haanel__triage"]
+      },
+      "corneille": {
+        "type": "override_agent",
+        "label": "Lecture Corneille",
+        "entry_behavior": "generate_immediately",
+        "additional_prompt": "Grille Corneille (doctrine §0–§3 + catalogue 02_SYNTHESES + mémoire {{first_name}}). Détachement, agitation intérieure, besoin de validation, orgueil, discipline intérieure — 2–4 phrases, hypothèses.\n\nUI : phrase courte + tool même tour.",
+        "additional_knowledge_base": [
+          {
+            "type": "text",
+            "name": "03_DOCTRINE_CLINIQUE_PIERRE_CORNEILLE.md",
+            "id": "REPLACE_ON_INSTALL",
+            "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
+            "id": "Ae8WCd6zvVTqvsODaLFC",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [
+          "tool_4801m7bxhmy8fd6sbessx9cmbybp",
+          "tool_8001m7btyts9f6gbg83368kqmsjx",
+          "tool_4501m7bv08p3f9v913nz4ae2mkp1",
+          "tool_4401m7bv10aef0jref80wq20nscs",
+          "tool_8601m7bv51w0enrveq8kpy663yne",
+          "tool_2901m7bv5tntfp8rwmc961t0cfry",
+          "tool_3401m7bv69zhfngvf14xzfhc0p3k"
+        ],
+        "position": { "x": 1700, "y": 1300 },
+        "edge_order": ["analyse__corneille", "corneille__triage"]
+      },
+      "hall": {
+        "type": "override_agent",
+        "label": "Lecture Manly P. Hall",
+        "entry_behavior": "generate_immediately",
+        "additional_prompt": "Grille Manly P. Hall (doctrine §0–§3 + catalogue 02_SYNTHESES + mémoire {{first_name}}). Perte de sens, symboles, transition, structure cachée — 2–4 phrases, hypothèses ; pas d'ésotérisme vague sans ancrage KB.\n\nUI : phrase courte + tool même tour.",
+        "additional_knowledge_base": [
+          {
+            "type": "text",
+            "name": "03_DOCTRINE_CLINIQUE_MANLY_P_HALL.md",
+            "id": "REPLACE_ON_INSTALL",
+            "usage_mode": "auto"
+          },
+          {
+            "type": "text",
+            "name": "02_SYNTHESES_ET_AXIOMES_CLINIQUES.md",
+            "id": "Ae8WCd6zvVTqvsODaLFC",
+            "usage_mode": "auto"
+          }
+        ],
+        "additional_tool_ids": [
+          "tool_4801m7bxhmy8fd6sbessx9cmbybp",
+          "tool_8001m7btyts9f6gbg83368kqmsjx",
+          "tool_4501m7bv08p3f9v913nz4ae2mkp1",
+          "tool_4401m7bv10aef0jref80wq20nscs",
+          "tool_8601m7bv51w0enrveq8kpy663yne",
+          "tool_2901m7bv5tntfp8rwmc961t0cfry",
+          "tool_3401m7bv69zhfngvf14xzfhc0p3k"
+        ],
+        "position": { "x": 1700, "y": 1480 },
+        "edge_order": ["analyse__hall", "hall__triage"]
       },
       "end_node": {
         "type": "end",
@@ -351,7 +491,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Analyser",
-          "condition": "L'utilisateur veut analyser ; parle de relation/People, decision log, journal ; pose une question sur Jung, Myss, Blavatsky, archétypes, ombre, contrats sacrés, doctrine ou grille de lecture ; ou accepte d'aller plus loin sur une grille auteur après une réponse courte."
+          "condition": "Tension relationnelle, décision repoussée, rapport de force, dispersion mentale, perte de sens, archétypes/contrats/ombre/cycles décrits SANS nommer d'auteur ; People, decision log, journal ; LOGOS a proposé une lentille du Catalogue (02_SYNTHESES_ET_AXIOMES_CLINIQUES.md) et l'utilisateur accepte ; veut approfondir après une réponse courte ; ou situation qui matche une lentille (associé, timing, attention, validation, symboles). Ne PAS exiger les noms d'auteurs au tour 1."
         },
         "backward_condition": {
           "type": "llm",
@@ -374,7 +514,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Grille Jung",
-          "condition": "L'utilisateur parle de Jung, inconscient, complexes, ombre, rêves, ou dit oui à approfondir avec la grille Jung."
+          "condition": "Lentille catalogue Jung / projection / rêve récurrent / ce qui agace chez l'autre ; ou l'utilisateur accepte la lecture miroir proposée par LOGOS ; ou dit oui après question sur l'ombre jungienne. Le mot « Jung » n'est pas requis."
         },
         "backward_condition": {
           "type": "llm",
@@ -388,7 +528,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Phare Myss",
-          "condition": "L'utilisateur parle de Caroline Myss, archétypes sacrés, contrats sacrés, survival family, maisons, ou veut approfondir Myss."
+          "condition": "Lentille contrats/archétypes/rôles répétitifs/associé-équipe ; survival family ou maisons APRÈS proposition LOGOS ; irritant relationnel + lecture « contrat invisible » acceptée ; ou approfondissement archétypes. Le nom Myss n'est pas requis au tour 1."
         },
         "backward_condition": {
           "type": "llm",
@@ -402,7 +542,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Perspective Archétypes",
-          "condition": "Perspective archétypes / Sacred Archetypes, ou l'utilisateur nomme contrats, maisons, survival family sans autre livre Myss."
+          "condition": "Lecture Sacred Archétypes / contrats / rôles — après phare ou accord utilisateur ; pas un autre corpus Myss (corps-esprit, etc.)."
         },
         "backward_condition": {
           "type": "llm",
@@ -425,7 +565,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Prisme Équilibre",
-          "condition": "Équilibre, Point Zéro, réconciliation ombre-lumière, balance, règle des 85 %, ou accepter lecture équilibre."
+          "condition": "Deux pôles bloqués, réconcilier avant de trancher, Point Zéro, règle 85 %, ou choix utilisateur « réconcilier les deux pôles » / équilibre en langage simple."
         },
         "backward_condition": {
           "type": "llm",
@@ -439,7 +579,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Prisme Lumière",
-          "condition": "Lumière, dons, Pentagramme d'Or, Guérisseur/Créateur/Mystique, inviolabilité, ou accepter lecture lumière."
+          "condition": "Dons, ce qu'il est juste de porter, création, inviolabilité, pentagramme ; ou choix « ce que je porte justement » / lumière en langage simple."
         },
         "backward_condition": {
           "type": "llm",
@@ -453,7 +593,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Prisme Ombre",
-          "condition": "Ombre, Survival Family, Victime, Saboteur, Prostituée, miroir, ou accepter lecture ombre."
+          "condition": "Refus de voir, saboteur/victime, irritation miroir, survival family (glossée), ou choix « ce que je refuse de voir » / ombre en langage simple."
         },
         "backward_condition": {
           "type": "llm",
@@ -467,7 +607,7 @@
         "forward_condition": {
           "type": "llm",
           "label": "Grille Blavatsky",
-          "condition": "L'utilisateur parle de Blavatsky, doctrine secrète, cosmogenèse, septénaire, karma, ou dit oui à approfondir avec la grille Blavatsky."
+          "condition": "Schéma qui se répète sur des mois, cycles, karma au sens large ; ou accepte la lecture cycles proposée par LOGOS. Le nom Blavatsky n'est pas requis."
         },
         "backward_condition": {
           "type": "llm",
@@ -486,6 +626,98 @@
       },
       "blavatsky__triage": {
         "source": "blavatsky",
+        "target": "triage",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Autre besoin",
+          "condition": "La lecture est terminée, ou l'utilisateur veut passer à un autre type de besoin (protocole, relevé du jour, fin)."
+        }
+      },
+      "analyse__machiavel": {
+        "source": "analyse",
+        "target": "machiavel",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Grille Machiavel",
+          "condition": "Rapport de force, arbitrage, associé ou équipe, timing, dépendance, décision repoussée par peur politique ; lentille catalogue Machiavel ; ou accepte la lecture proposée par LOGOS. Le nom Machiavel n'est pas requis."
+        },
+        "backward_condition": {
+          "type": "llm",
+          "label": "Autre grille",
+          "condition": "L'utilisateur veut un autre auteur, une autre lecture, ou revenir à l'analyse générale."
+        }
+      },
+      "analyse__haanel": {
+        "source": "analyse",
+        "target": "haanel",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Grille Haanel",
+          "condition": "Dispersion mentale, attention fragmentée, système nerveux, visualisation, causalité intérieure, loi d'attraction au sens discipline ; lentille catalogue Haanel ; ou dit oui après proposition LOGOS. Le nom Haanel n'est pas requis."
+        },
+        "backward_condition": {
+          "type": "llm",
+          "label": "Autre grille",
+          "condition": "L'utilisateur veut un autre auteur, une autre lecture, ou revenir à l'analyse générale."
+        }
+      },
+      "analyse__corneille": {
+        "source": "analyse",
+        "target": "corneille",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Grille Corneille",
+          "condition": "Détachement, agitation intérieure, besoin de validation, orgueil, discipline intérieure, fierté blessée ; lentille catalogue Corneille ; ou accepte la lecture proposée. Le nom Corneille n'est pas requis."
+        },
+        "backward_condition": {
+          "type": "llm",
+          "label": "Autre grille",
+          "condition": "L'utilisateur veut un autre auteur, une autre lecture, ou revenir à l'analyse générale."
+        }
+      },
+      "analyse__hall": {
+        "source": "analyse",
+        "target": "hall",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Grille Manly P. Hall",
+          "condition": "Perte de sens, symboles récurrents, transition de vie, structure cachée, quête de sens au-delà du psychologique ; lentille catalogue Hall ; ou dit oui après proposition LOGOS. Le nom Manly P. Hall n'est pas requis."
+        },
+        "backward_condition": {
+          "type": "llm",
+          "label": "Autre grille",
+          "condition": "L'utilisateur veut un autre auteur, une autre lecture, ou revenir à l'analyse générale."
+        }
+      },
+      "machiavel__triage": {
+        "source": "machiavel",
+        "target": "triage",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Autre besoin",
+          "condition": "La lecture est terminée, ou l'utilisateur veut passer à un autre type de besoin (protocole, relevé du jour, fin)."
+        }
+      },
+      "haanel__triage": {
+        "source": "haanel",
+        "target": "triage",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Autre besoin",
+          "condition": "La lecture est terminée, ou l'utilisateur veut passer à un autre type de besoin (protocole, relevé du jour, fin)."
+        }
+      },
+      "corneille__triage": {
+        "source": "corneille",
+        "target": "triage",
+        "forward_condition": {
+          "type": "llm",
+          "label": "Autre besoin",
+          "condition": "La lecture est terminée, ou l'utilisateur veut passer à un autre type de besoin (protocole, relevé du jour, fin)."
+        }
+      },
+      "hall__triage": {
+        "source": "hall",
         "target": "triage",
         "forward_condition": {
           "type": "llm",

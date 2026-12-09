@@ -68,6 +68,53 @@ const subscriptionMemCache = new Map<string, CachedSubscriptionData>();
 const subscriptionInflight = new Map<string, Promise<CachedSubscriptionData>>();
 const SUBSCRIPTION_CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
 
+type PlatformLogosRoleCache = { access: boolean; ts: number };
+const platformLogosRoleMemCache = new Map<string, PlatformLogosRoleCache>();
+const platformLogosRoleInflight = new Map<string, Promise<boolean>>();
+const PLATFORM_LOGOS_ROLE_TTL_MS = 5 * 60 * 1000;
+
+async function fetchPlatformLogosAccess(userId: string, token: string): Promise<boolean> {
+  const cached = platformLogosRoleMemCache.get(userId);
+  if (cached && Date.now() - cached.ts < PLATFORM_LOGOS_ROLE_TTL_MS) {
+    return cached.access;
+  }
+
+  let p = platformLogosRoleInflight.get(userId);
+  if (!p) {
+    p = (async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 15000);
+      try {
+        // Use the hydrated session directly: role resolution must not wait on the
+        // subscription client's session lock or its timeout fallback.
+        const check = async (role: "admin" | "superadmin") => {
+          const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/has_role`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify({ _user_id: userId, _role: role }),
+            signal: controller.signal,
+          });
+          return response.ok && (await response.json()) === true;
+        };
+        const access = (await Promise.all([check("superadmin"), check("admin")])).some(Boolean);
+        platformLogosRoleMemCache.set(userId, { access, ts: Date.now() });
+        return access;
+      } catch {
+        return platformLogosRoleMemCache.get(userId)?.access ?? false;
+      } finally {
+        clearTimeout(timeout);
+        platformLogosRoleInflight.delete(userId);
+      }
+    })();
+    platformLogosRoleInflight.set(userId, p);
+  }
+  return p;
+}
+
 export function useSubscription() {
   const { user, session } = useAuth();
   const userId = user?.id ?? null;
@@ -84,34 +131,49 @@ export function useSubscription() {
     initialCached?.planOverride ?? null,
   );
   const [loading, setLoading] = useState(!hasFreshCache);
-  const [platformLogosAccess, setPlatformLogosAccess] = useState(false);
-  const [rolesLoading, setRolesLoading] = useState(Boolean(userId));
+
+  const initialRoleCached = userId ? platformLogosRoleMemCache.get(userId) : null;
+  const hasFreshRoleCache = Boolean(
+    initialRoleCached && Date.now() - initialRoleCached.ts < PLATFORM_LOGOS_ROLE_TTL_MS,
+  );
+  const sessionReady = Boolean(session?.access_token);
+
+  const [platformLogosAccess, setPlatformLogosAccess] = useState(
+    hasFreshRoleCache ? initialRoleCached!.access : false,
+  );
+  const [rolesLoading, setRolesLoading] = useState(
+    Boolean(userId && sessionReady && !hasFreshRoleCache),
+  );
 
   useEffect(() => {
-    setPlatformLogosAccess(false);
-    const token = session?.access_token;
-    if (!userId || !token) { setRolesLoading(false); return; }
+    if (!userId) {
+      setPlatformLogosAccess(false);
+      setRolesLoading(false);
+      return;
+    }
+    if (!sessionReady) return;
+
+    const roleCached = platformLogosRoleMemCache.get(userId);
+    if (roleCached && Date.now() - roleCached.ts < PLATFORM_LOGOS_ROLE_TTL_MS) {
+      setPlatformLogosAccess(roleCached.access);
+      setRolesLoading(false);
+      return;
+    }
+
     let alive = true;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
     setRolesLoading(true);
-    // Use the hydrated session directly: role resolution must not wait on the
-    // subscription client's session lock or its timeout fallback.
-    const check = async (role: "admin" | "superadmin") => {
-      const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/has_role`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ _user_id: userId, _role: role }),
-        signal: controller.signal,
+    const token = session!.access_token;
+    void fetchPlatformLogosAccess(userId, token)
+      .then((access) => {
+        if (alive) setPlatformLogosAccess(access);
+      })
+      .finally(() => {
+        if (alive) setRolesLoading(false);
       });
-      return response.ok && await response.json() === true;
+    return () => {
+      alive = false;
     };
-    void Promise.all([check("superadmin"), check("admin")])
-      .then(roles => { if (alive) setPlatformLogosAccess(roles.some(Boolean)); })
-      .catch(() => { if (alive) setPlatformLogosAccess(false); })
-      .finally(() => { clearTimeout(timeout); if (alive) setRolesLoading(false); });
-    return () => { alive = false; clearTimeout(timeout); controller.abort(); };
-  }, [userId, session?.access_token]);
+  }, [userId, sessionReady]);
 
   const fetchSubscription = useCallback(async (force = false) => {
     if (!userId) {

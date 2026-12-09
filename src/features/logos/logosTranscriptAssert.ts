@@ -1,5 +1,7 @@
 /** QA harness: detect LOGOS UI failures in ElevenLabs export transcripts. */
 
+import { META_KB_PHRASE_PATTERNS } from "./welcomePathDialogue";
+
 export type TranscriptTurn = {
   role: string;
   message?: string | null;
@@ -76,6 +78,17 @@ export function assertLogosTranscript(data: TranscriptExport): LogosTranscriptVi
         turnIndex: i,
         detail: `node=${node} message snippet: ${msg.slice(0, 120)}`,
       });
+    }
+
+    for (const re of META_KB_PHRASE_PATTERNS) {
+      if (re.test(msg)) {
+        violations.push({
+          code: "meta_kb_spoken",
+          turnIndex: i,
+          detail: `node=${node} ${msg.slice(0, 120)}`,
+        });
+        break;
+      }
     }
 
     if (

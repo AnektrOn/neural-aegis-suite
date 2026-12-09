@@ -12,6 +12,7 @@ import {
   type SeoPageRecord,
 } from "../src/seo/seoPages";
 import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
+import { articleJsonLd, blogPostingJsonLd, faqPageJsonLd, organizationJsonLd } from "../src/seo/schemas";
 import { SEO_OG_IMAGE } from "../src/seo/site";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -48,6 +49,13 @@ export function renderSeoHtml(template: string, page: SeoPageRecord): string {
     /<script type="application\/ld\+json">\s*\{[^]*?"@type":"SoftwareApplication"[^]*?\}\s*<\/script>\s*/g,
     "",
   );
+
+  if (page.jsonLd?.length) {
+    const ldScripts = page.jsonLd
+      .map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`)
+      .join("\n    ");
+    out = out.replace("</head>", `    ${ldScripts}\n  </head>`);
+  }
 
   return out.replace(
     /<div id="root"><\/div>/,
@@ -145,6 +153,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
       seo: { fr: { title: string; description: string } };
       publishedAt?: string;
       lastVerified?: string;
+      faq?: { fr: { question: string; answer: string }[] };
       renderBody: (locale: "fr") => unknown;
     }[];
 
@@ -166,6 +175,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
         ogLocale: "fr_FR",
         ogImage: SEO_OG_IMAGE,
         lastmod: comparativesLastmod,
+        jsonLd: [organizationJsonLd()],
         prerenderBody: `<main><h1>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.h1)}</h1><p>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.description)}</p><ul>${comparativePages
           .map(
             (p) =>
@@ -174,6 +184,12 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           .join("")}</ul><p><a href="/quiz">Diagnostic AEGIS</a></p></main>`,
       });
       for (const p of comparativePages) {
+        const canonical = `https://aegis.humancatalystbeacon.com${p.path}`;
+        const published = p.publishedAt ?? `${p.lastVerified ?? "2026-12-03"}T12:00:00.000Z`;
+        const modified = p.lastVerified
+          ? `${p.lastVerified}T12:00:00.000Z`
+          : published;
+        const faqFr = p.faq?.fr ?? [];
         pages.push({
           route: p.path,
           indexable: true,
@@ -181,10 +197,21 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           description: p.seo.fr.description,
           ogTitle: p.seo.fr.title,
           h1: p.title.fr,
-          canonical: `https://aegis.humancatalystbeacon.com${p.path}`,
+          canonical,
           ogLocale: "fr_FR",
           ogImage: SEO_OG_IMAGE,
           lastmod: (p.lastVerified ?? p.publishedAt)?.slice(0, 10),
+          jsonLd: [
+            articleJsonLd({
+              headline: p.title.fr,
+              description: p.excerpt.fr,
+              url: canonical,
+              datePublished: published,
+              dateModified: modified,
+              inLanguage: "fr",
+            }),
+            ...(faqFr.length ? [faqPageJsonLd(faqFr)] : []),
+          ],
           prerenderBody: `<article><h1>${esc(p.title.fr)}</h1><p>${esc(p.excerpt.fr)}</p>${renderToStaticMarkup(
             createElement(StaticRouter, { location: p.path }, p.renderBody("fr") as ReactNode),
           )}</article>`,
@@ -208,6 +235,8 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           .join("")}</ul></main>`,
       });
       for (const a of articles) {
+        const canonical = `https://aegis.humancatalystbeacon.com${a.path}`;
+        const published = a.publishedAt ?? "2026-01-01T12:00:00.000Z";
         pages.push({
           route: a.path,
           indexable: true,
@@ -215,10 +244,20 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
           description: a.seo.fr.description,
           ogTitle: a.seo.fr.title,
           h1: a.title.fr,
-          canonical: `https://aegis.humancatalystbeacon.com${a.path}`,
+          canonical,
           ogLocale: "fr_FR",
           ogImage: SEO_OG_IMAGE,
           lastmod: a.publishedAt?.slice(0, 10),
+          jsonLd: [
+            blogPostingJsonLd({
+              headline: a.title.fr,
+              description: a.excerpt.fr,
+              url: canonical,
+              datePublished: published,
+              dateModified: published,
+              inLanguage: "fr",
+            }),
+          ],
           prerenderBody: `<article><h1>${esc(a.title.fr)}</h1><p>${esc(a.excerpt.fr)}</p>${renderToStaticMarkup(
             createElement(StaticRouter, { location: a.path }, a.renderBody("fr") as ReactNode),
           )}</article>`,

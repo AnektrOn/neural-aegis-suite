@@ -42,15 +42,20 @@ Aujourd’hui les trois rapports LEVEL_1 vivent encore **dans un seul** `03_DOCT
 | `03_MATRICE_DES_5_CATEGORIES.md` | `perspective_myss_archetypes` | Graines / catégories choix UI |
 | `02_SYNTHESES_ET_AXIOMES_CLINIQUES.md` | `lighthouse_myss` (+ optionnel une ligne synthèse par prisme sur les feuilles) | Index rapide, pas les rapports complets |
 
-**État actuel du repo** (`logos-workflow.json` pilote) — à corriger après tes uploads :
+**État repo** (`logos-workflow.json` pilote, déc. 2025) :
 
-| Nœud | KB scopée actuelle | Prochaine cible |
-|------|-------------------|-----------------|
-| `prism_myss_balance` | `02_SYNTHESES` + **toute** la doctrine Myss | `02_SYNTHESES` (extrait balance si tu veux) + **fichier balance LEVEL_1** uniquement |
-| `prism_myss_light` | `02_SYNTHESES` seul | **fichier light LEVEL_1** (+ synthèse light optionnelle) |
-| `prism_myss_shadow` | `02_SYNTHESES` + `04_ONTOLOGIE…` | **fichier shadow LEVEL_1** + `04_ONTOLOGIE…` |
+| Nœud | KB scopée (noms fichiers) |
+|------|---------------------------|
+| `perspective_myss_archetypes` | `03_DOCTRINE_CLINIQUE_CAROLINE_MYSS.md` (allégé perspective) + `03_MATRICE_DES_5_CATEGORIES.md` |
+| `prism_myss_balance` | `02_SYNTHESES…` + `04_RAPPORT_PRISME_MYSS_ARCHETYPES_BALANCE_LEVEL1.md` |
+| `prism_myss_light` | `02_SYNTHESES…` + `04_RAPPORT_PRISME_MYSS_ARCHETYPES_LIGHT_LEVEL1.md` |
+| `prism_myss_shadow` | `02_SYNTHESES…` + `04_RAPPORT_PRISME_MYSS_ARCHETYPES_SHADOW_LEVEL1.md` + `04_ONTOLOGIE_ARCHETYPES_ET_OMBRE.md` |
 
-Les `id` (`Ae8WCd6zvVTqvsODaLFC`, etc.) dans le JSON sont **propres au workspace ElevenLabs** : après sync, récupérer les IDs affichés dans la KB agent et les mettre à jour dans le JSON + push workflow.
+**Catalogue des lentilles** : en tête de `02_SYNTHESES_ET_AXIOMES_CLINIQUES.md` (12 lentilles + mapping 5 catégories Welcome). Triage workflow s’y réfère explicitement.
+
+**Doctrines Machiavel, Haanel, Corneille, Hall** : nœuds `machiavel`, `haanel`, `corneille`, `hall` (depuis `analyse`) ; KB scopée = `03_DOCTRINE_CLINIQUE_*` + `02_SYNTHESES…` (catalogue). `noeud_workflow_cible` dans le Catalogue pointe vers ces ids.
+
+**IDs ElevenLabs** : `install_logos_workflow` (edge `elevenlabs-knowledge`) **résout les `id` par nom** depuis la KB attachée à l’agent. Si un fichier manque après sync Drive → erreur `missing_kb` listant les noms. Pas besoin de committer les nouveaux IDs des `04_RAPPORT_*` à la main.
 
 ## Pilote
 

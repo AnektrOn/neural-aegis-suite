@@ -25,6 +25,8 @@ export type SeoPageRecord = {
   prerenderBody: string;
   faq?: SeoFaqItem[];
   lastmod?: string;
+  /** Injected into prerendered HTML head for crawlers that skip JS. */
+  jsonLd?: object[];
 };
 
 export const HOME_SEO_COPY = {
@@ -348,6 +350,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       canonical: seoCanonical(GUIDE_CEO_7D_CONDENSED_SEO.route),
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
+      lastmod: "2026-12-03",
       prerenderBody: `<main><h1>${GUIDE_CEO_7D_CONDENSED_SEO.h1}</h1><p>${GUIDE_CEO_7D_CONDENSED_SEO.description}</p><p><a href="/guides/ceo-decision-fatigue-7-day-reset-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/7-jours-reprendre-main-arbitrages-du-soir">Article complet</a> · <a href="/tools/ceo-decision-fatigue-index/run">Calculateur fatigue CEO</a></p><p><a href="/comparatifs">Comparatifs AEGIS</a> · <a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed">Guide coaching (PDF)</a> · <a href="/guides/matrice-dire-non-fondateur-condensed">Guide dire non (PDF)</a> · <a href="/guides/cout-un-mois-decision-reportee-condensed">Guide coût du report (PDF)</a></p></main>`,
     },
     {
@@ -360,6 +363,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       canonical: seoCanonical(GUIDE_DELAY_1M_CONDENSED_SEO.route),
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
+      lastmod: "2026-12-03",
       prerenderBody: `<main><h1>${GUIDE_DELAY_1M_CONDENSED_SEO.h1}</h1><p>${GUIDE_DELAY_1M_CONDENSED_SEO.description}</p><p><a href="/guides/cout-un-mois-decision-reportee-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/cout-un-mois-decision-reportee">Article complet</a> · <a href="/tools/cost-of-delayed-decision-calculator/run">Calculateur coût du report</a></p><p><a href="/comparatifs">Comparatifs AEGIS</a> · <a href="/guides/ceo-decision-fatigue-7-day-reset-condensed">Guide fatigue CEO (PDF)</a> · <a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed">Guide coaching (PDF)</a> · <a href="/guides/matrice-dire-non-fondateur-condensed">Guide dire non (PDF)</a></p></main>`,
     },
     {
@@ -372,6 +376,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       canonical: seoCanonical(GUIDE_DIRE_NON_CONDENSED_SEO.route),
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
+      lastmod: "2026-12-03",
       prerenderBody: `<main><h1>${GUIDE_DIRE_NON_CONDENSED_SEO.h1}</h1><p>${GUIDE_DIRE_NON_CONDENSED_SEO.description}</p><p><a href="/guides/matrice-dire-non-fondateur-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/matrice-dire-non-fondateur">Article complet</a> · <a href="/tools/founder-prioritization-matrix/run">Founder Prioritization Matrix</a></p><p><a href="/comparatifs">Comparatifs AEGIS</a> · <a href="/guides/ceo-decision-fatigue-7-day-reset-condensed">Guide fatigue CEO (PDF)</a> · <a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed">Guide coaching (PDF)</a> · <a href="/guides/cout-un-mois-decision-reportee-condensed">Guide coût du report (PDF)</a></p></main>`,
     },
     {
@@ -384,6 +389,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       canonical: seoCanonical(GUIDE_COACHING_REEL_CONDENSED_SEO.route),
       ogLocale: SEO_DEFAULT_LOCALE,
       ogImage: SEO_OG_IMAGE,
+      lastmod: "2026-12-03",
       prerenderBody: `<main><h1>${GUIDE_COACHING_REEL_CONDENSED_SEO.h1}</h1><p>${GUIDE_COACHING_REEL_CONDENSED_SEO.description}</p><p><a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/cout-reel-coaching-dirigeant-annuel">Article complet</a> · <a href="/tools/executive-coaching-cost-calculator/run">Calculateur coaching</a> · <a href="/vs/executive-coaching">Coaching vs LOGOS</a></p><p><a href="/comparatifs">Comparatifs AEGIS</a> · <a href="/guides/ceo-decision-fatigue-7-day-reset-condensed">Guide fatigue CEO (PDF)</a> · <a href="/guides/matrice-dire-non-fondateur-condensed">Guide dire non (PDF)</a> · <a href="/guides/cout-un-mois-decision-reportee-condensed">Guide coût du report (PDF)</a></p></main>`,
     },
   ];

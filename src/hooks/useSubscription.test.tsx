@@ -6,8 +6,11 @@ const db = vi.hoisted(() => ({
   override: null as string | null,
   roles: [] as string[],
   userId: "founder-id",
+  accessToken: "test-session",
 }));
-vi.mock("@/contexts/AuthContext", () => ({ useAuth: () => ({ user: { id: db.userId }, session: { access_token: "test-session" } }) }));
+vi.mock("@/contexts/AuthContext", () => ({
+  useAuth: () => ({ user: { id: db.userId }, session: { access_token: db.accessToken } }),
+}));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: (table: string) => {
@@ -107,5 +110,19 @@ describe("independent lifetime and recurring access", () => {
     const { result } = renderHook(() => useSubscription());
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.hasLogos).toBe(false);
+  });
+
+  it("does not flip loading when only the session access token changes", async () => {
+    db.rows = [founder];
+    const fetchMock = vi.mocked(fetch);
+    const { result, rerender } = renderHook(() => useSubscription());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const callsAfterInitialLoad = fetchMock.mock.calls.length;
+
+    db.accessToken = "refreshed-session-token";
+    rerender();
+
+    expect(result.current.loading).toBe(false);
+    expect(fetchMock.mock.calls.length).toBe(callsAfterInitialLoad);
   });
 });

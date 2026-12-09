@@ -17,6 +17,20 @@ describe("assertLogosTranscript", () => {
     expect(violations.some((v) => v.code === "announce_ui_without_tool")).toBe(true);
   });
 
+  it("flags spoken meta-KB phrases (R1)", () => {
+    const violations = assertLogosTranscript({
+      transcript: [
+        {
+          role: "agent",
+          message: "Je vais chercher dans la knowledge base pour les archétypes.",
+          tool_calls: [],
+          agent_metadata: { workflow_node_id: "triage" },
+        },
+      ],
+    });
+    expect(violations.some((v) => v.code === "meta_kb_spoken")).toBe(true);
+  });
+
   it("passes when tool is invoked", () => {
     const violations = assertLogosTranscript({
       transcript: [

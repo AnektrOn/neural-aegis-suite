@@ -89,6 +89,68 @@ export const QUIZ_REVELATIONS: Bilingual[] = [
   },
 ];
 
+/** Aperçu landing — trois chemins LOGOS (titres + ouverture type batch quotidien). */
+export const LANDING_LOGOS_DEMO_PATHS: {
+  id: string;
+  category: string;
+  title: Bilingual;
+  openingPrompt: Bilingual;
+}[] = [
+  {
+    id: "demo-cap",
+    category: "cap_decision",
+    title: { fr: "Arbitrage cap table", en: "Cap table arbitration" },
+    openingPrompt: {
+      fr: "« Je repousse la confrontation depuis six semaines. Où est la vraie ligne rouge avant le board ? »",
+      en: "“I’ve postponed the confrontation for six weeks. Where is the real red line before the board?”",
+    },
+  },
+  {
+    id: "demo-relation",
+    category: "miroir_relationnel",
+    title: { fr: "Tension associé & veto", en: "Partner tension & veto" },
+    openingPrompt: {
+      fr: "« Je noie mes nuits dans la tréso pour ne pas affronter son veto. Qu’est-ce que j’évite vraiment ? »",
+      en: "“I drown my nights in runway math to avoid his veto. What am I actually avoiding?”",
+    },
+  },
+  {
+    id: "demo-ombre",
+    category: "miroir_ombre",
+    title: { fr: "Ombre sous pression", en: "Shadow under pressure" },
+    openingPrompt: {
+      fr: "« Mon conseil voit le Sauveur, mon équipe le Contrôleur. Quel automatismes je refuse de nommer ? »",
+      en: "“My board sees the Savior, my team the Controller. Which reflex am I refusing to name?”",
+    },
+  },
+];
+
+export const LANDING_LOGOS_DEMO_UI = {
+  sectionEyebrow: { fr: "Aperçu LOGOS", en: "LOGOS preview" } satisfies Bilingual,
+  sectionTitle: {
+    fr: "Comme à l’accueil : bienvenue, puis trois chemins.",
+    en: "Like at welcome: greeting, then three paths.",
+  } satisfies Bilingual,
+  sectionBody: {
+    fr: "Pas d’extrait audio marketing. L’expérience réelle : particules au repos, votre prénom, et les prompts du jour (08h, 12h, 18h) pour ouvrir la session vocale.",
+    en: "No marketing audio clip. The real flow: particles at rest, your first name, and today’s prompts (8am, noon, 6pm) to open the voice session.",
+  } satisfies Bilingual,
+  demoGreetingName: { fr: "Alexandre", en: "Alex" } satisfies Bilingual,
+  pathsHeading: { fr: "Choisis ton chemin", en: "Choose your path" } satisfies Bilingual,
+  pathsSub: {
+    fr: "Exemples de prompts génériques — les vôtres sont calibrés sur votre profil.",
+    en: "Generic prompt examples — yours are calibrated to your profile.",
+  } satisfies Bilingual,
+  slotLabels: {
+    fr: ["Matin · 08h", "Midi · 12h", "Soir · 18h"],
+    en: ["Morning · 8am", "Noon · 12pm", "Evening · 6pm"],
+  },
+  ownPath: {
+    fr: "Je connais mon propre chemin",
+    en: "I know my own path",
+  } satisfies Bilingual,
+} as const;
+
 export const QUICK_TOOLS: { label: Bilingual; href: string }[] = [
   {
     label: {

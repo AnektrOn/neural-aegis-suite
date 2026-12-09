@@ -1,6 +1,7 @@
 /** Session-start injection for LOGOS opening paths (KB untouched). */
 
 import type { HookOptions } from "@elevenlabs/react";
+import { appendWelcomeDialogueCharter } from "./welcomePathDialogue";
 import type { VoiceKnowledgeLocator } from "@/services/agentSessionService";
 
 type SdkAgentOverrides = NonNullable<NonNullable<HookOptions["overrides"]>["agent"]>;
@@ -59,6 +60,8 @@ export type LogosPathInjectionSource = {
   openingPrompt: string;
   firstMessage: string;
   titleFr?: string;
+  /** Cron category slug — appends Welcome dialogue charter to opening_prompt. */
+  category?: string;
 };
 
 /** Guided path: behavior var + spoken first message override. */
@@ -67,6 +70,10 @@ export function buildGuidedLogosInjection(
   firstName?: string,
   aegisUserId?: string,
 ): LogosOpeningInjection {
+  const openingPrompt = appendWelcomeDialogueCharter(
+    path.openingPrompt.trim(),
+    path.category,
+  );
   return {
     dynamicVariables: {
       ...(firstName ? { first_name: firstName } : {}),
@@ -77,7 +84,7 @@ export function buildGuidedLogosInjection(
         ? { opening_first_message: path.firstMessage.trim() }
         : {}),
       session_mode: "guided",
-      opening_prompt: path.openingPrompt.trim(),
+      opening_prompt: openingPrompt,
     },
     overrides: {
       agent: {

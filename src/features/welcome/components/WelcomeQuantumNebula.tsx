@@ -8,10 +8,10 @@ export const WELCOME_NEBULA_VISUAL_TUNING: Partial<QuantumNebulaVisualTuning> = 
   cameraDistance: 3.6,
 };
 
-export function WelcomeQuantumNebula() {
+export function WelcomeQuantumNebula({ contained = false }: { contained?: boolean }) {
   return (
     <QuantumNebula
-      fullscreen
+      fullscreen={!contained}
       theme="auto"
       state="repos"
       audioSrc={null}

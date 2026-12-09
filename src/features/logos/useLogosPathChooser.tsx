@@ -86,6 +86,7 @@ export function useLogosPathChooser({ enabled, isFR, firstName, userId }: Option
           {
             id: full.id,
             titleFr: full.titleFr,
+            category: full.category,
             openingPrompt: full.openingPrompt,
             firstMessage: full.firstMessage,
           },

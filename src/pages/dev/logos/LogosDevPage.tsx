@@ -8,6 +8,7 @@ import { useLogosPathChooser } from "@/features/logos/useLogosPathChooser";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { LogosDevModalsPanel } from "./LogosDevModalsPanel";
+import { WelcomePathDialoguePretest } from "./WelcomePathDialoguePretest";
 
 /**
  * Lab mirror of Welcome → Agent path chooser.
@@ -18,7 +19,7 @@ export default function LogosDevPage() {
   const { locale } = useLanguage();
   const isFR = locale === "fr";
 
-  const { liveOverlay } = useLogosPathChooser({
+  const { liveOverlay, openingPaths } = useLogosPathChooser({
     enabled: Boolean(user?.id),
     isFR,
     firstName: "toi",
@@ -67,6 +68,9 @@ export default function LogosDevPage() {
             requirePathChoice
             liveOverlay={liveOverlay}
           />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 max-h-[48vh] overflow-y-auto px-4 pb-4">
+            <WelcomePathDialoguePretest isFR={isFR} firstName="Leo" paths={openingPaths} />
+          </div>
           <LogosDevModalsPanel userId={user.id} locale={locale} isFR={isFR} />
         </LogosVoiceShell>
       )}

@@ -6,8 +6,13 @@ import logosTemplate from "./logos-workflow.json" with { type: "json" };
 import { createVoiceConversationToken, mapVoiceSessionError } from "../_shared/voice-session.ts";
 import { syncVoiceUsageForUser, utcMonthUnixBounds } from "./voice-usage-sync.ts";
 import { buildOnboardingReportAgentBody } from "./onboarding-report-agent.ts";
+import {
+  resolveLogosWorkflowKnowledgeIds,
+  type LogosWorkflow,
+} from "../_shared/logos-workflow-kb-resolve.ts";
 import { mayUseOnboardingDriveOverride, parseDriveFolderId } from "../_shared/onboarding-lab-drive.ts";
 import { fetchOnboardingDriveFilePreview, listOnboardingPackFromDrive } from "../_shared/voice-onboarding-kb.ts";
+import { attachedFolderIds, mergeLiveKnowledgeItems, type LiveKbItem } from "./live-agent-kb.ts";
 
 const ONBOARDING_PREVIEW_EDGE_STAMP = "2026-11-25e";
 
@@ -80,6 +85,42 @@ async function elJson(path: string, init: RequestInit = {}) {
   return text ? JSON.parse(text) : {};
 }
 
+async function elKbItemMissing(kbId: string): Promise<boolean> {
+  const res = await elFetch(`/convai/knowledge-base/${encodeURIComponent(kbId)}`, { method: "GET" });
+  if (res.status === 404) return true;
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`ElevenLabs ${res.status}: ${text}`);
+  }
+  return false;
+}
+
+/** Drop DB ↔ ElevenLabs folder mappings whose provider folder was deleted (e.g. KB purge). */
+async function purgeStaleDriveFolderMappings(
+  admin: Admin,
+  userId: string,
+  agentId: string,
+  driveRootId: string,
+  folderIds: Map<string, string>,
+) {
+  for (const [driveFolderId, elFolderId] of [...folderIds.entries()]) {
+    if (!(await elKbItemMissing(elFolderId))) continue;
+    folderIds.delete(driveFolderId);
+    await admin
+      .from("elevenlabs_drive_folders")
+      .update({
+        elevenlabs_folder_id: null,
+        sync_claim_token: null,
+        sync_claim_expires_at: null,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("user_id", userId)
+      .eq("target_agent_id", agentId)
+      .eq("drive_root_id", driveRootId)
+      .eq("drive_folder_id", driveFolderId);
+  }
+}
+
 async function sha256(text: string) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -119,6 +160,88 @@ async function setAgentKb(agentId: string, mutate: (items: KbItem[]) => KbItem[]
 // deno-lint-ignore no-explicit-any
 type Admin = any;
 
+async function listKbDocuments(params: Record<string, string>): Promise<{ id: string; name: string; type: string }[]> {
+  const out: { id: string; name: string; type: string }[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < 50; page++) {
+    const q = new URLSearchParams({ page_size: "100", ...params });
+    if (cursor) q.set("cursor", cursor);
+    const res = await elJson(`/convai/knowledge-base?${q}`);
+    const docs = (res.documents ?? res.data ?? []) as { id?: string; name?: string; type?: string }[];
+    for (const d of docs) {
+      if (d.id) out.push({ id: d.id, name: d.name ?? d.id, type: d.type ?? "text" });
+    }
+    const next = (res.next_cursor ?? res.next ?? null) as string | null;
+    if (!next || docs.length === 0) break;
+    cursor = next;
+  }
+  return out;
+}
+
+async function fetchLiveAgentKnowledge(agentId: string): Promise<LiveKbItem[]> {
+  const agent = await elJson(`/convai/agents/${encodeURIComponent(agentId)}`);
+  const folderDescendants = new Map<string, { id: string; name: string; type: string }[]>();
+  for (const folderId of attachedFolderIds(agent)) {
+    try {
+      folderDescendants.set(
+        folderId,
+        await listKbDocuments({ ancestor_folder_id: folderId }),
+      );
+    } catch (e) {
+      console.error("listKbDocuments", folderId, e);
+      folderDescendants.set(folderId, []);
+    }
+  }
+  const items = mergeLiveKnowledgeItems(agent, folderDescendants);
+  const verified: LiveKbItem[] = [];
+  for (const item of items) {
+    if (!(await elKbItemMissing(item.id))) verified.push(item);
+  }
+  return verified;
+}
+
+async function detachKbItem(agentId: string, kbId: string) {
+  await setAgentKb(agentId, (items) => items.filter((i) => i.id !== kbId));
+  const agent = await elJson(`/convai/agents/${encodeURIComponent(agentId)}`);
+  const workflow = agent?.workflow;
+  if (workflow?.nodes) {
+    let changed = false;
+    for (const node of Object.values(workflow.nodes) as { additional_knowledge_base?: KbItem[] }[]) {
+      const kb = node.additional_knowledge_base;
+      if (!Array.isArray(kb) || !kb.some((i) => i.id === kbId)) continue;
+      node.additional_knowledge_base = kb.filter((i) => i.id !== kbId);
+      changed = true;
+    }
+    if (changed) {
+      await elJson(`/convai/agents/${encodeURIComponent(agentId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ workflow }),
+      });
+    }
+  }
+  await elFetch(`/convai/knowledge-base/${encodeURIComponent(kbId)}?force=true`, { method: "DELETE" }).catch(
+    () => null,
+  );
+}
+
+async function resolveTargetAgentId(
+  admin: Admin,
+  body: Record<string, unknown>,
+  userId: string | null,
+): Promise<string | null> {
+  const target = body?.target === "main" ? "main" : "user";
+  const explicit = String(body?.agent_id ?? "").trim();
+  if (explicit) return explicit;
+  if (target === "main") {
+    const { data: s } = await admin.from("elevenlabs_settings").select("main_agent_id").eq("id", true).maybeSingle();
+    return s?.main_agent_id ?? null;
+  }
+  if (!userId) return null;
+  const { data: p } = await admin.from("profiles").select("elevenlabs_agent_id").eq("id", userId).maybeSingle();
+  return p?.elevenlabs_agent_id ?? null;
+}
+
 async function attachDriveRoot(agentId: string, rootId: string, rootName: string) {
   const agent = await elJson(`/convai/agents/${agentId}`);
   const items: KbItem[] = agent?.conversation_config?.agent?.prompt?.knowledge_base ?? [];
@@ -151,27 +274,69 @@ async function uploadMarkdown(
   const existing = existingRows?.[0];
 
   if (existing && existing.status === "success" && existing.content_hash === hash && existing.file_name === opts.name) {
-    if (
+    let forceReupload = false;
+    if (existing.elevenlabs_document_id && (await elKbItemMissing(existing.elevenlabs_document_id))) {
+      await admin
+        .from("elevenlabs_documents")
+        .update({
+          elevenlabs_document_id: null,
+          elevenlabs_parent_folder_id: null,
+          status: "failed",
+          error_message: "Document ElevenLabs supprimé — resync",
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", existing.id);
+      forceReupload = true;
+    } else if (
       opts.parentFolderId &&
       existing.elevenlabs_parent_folder_id !== opts.parentFolderId &&
       existing.elevenlabs_document_id
     ) {
-      await elJson(`/convai/knowledge-base/${existing.elevenlabs_document_id}/move`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ move_to: opts.parentFolderId }),
-      });
-      const { error } = await admin
-        .from("elevenlabs_documents")
-        .update({
-          elevenlabs_parent_folder_id: opts.parentFolderId,
-          drive_relative_path: opts.relativePath,
-        })
-        .eq("id", existing.id);
-      if (error) throw error;
-      return { status: "success", documentId: existing.elevenlabs_document_id };
+      if (await elKbItemMissing(opts.parentFolderId)) {
+        await admin
+          .from("elevenlabs_documents")
+          .update({
+            elevenlabs_parent_folder_id: null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", existing.id);
+        forceReupload = true;
+      } else {
+        try {
+          await elJson(`/convai/knowledge-base/${existing.elevenlabs_document_id}/move`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ move_to: opts.parentFolderId }),
+          });
+          const { error } = await admin
+            .from("elevenlabs_documents")
+            .update({
+              elevenlabs_parent_folder_id: opts.parentFolderId,
+              drive_relative_path: opts.relativePath,
+            })
+            .eq("id", existing.id);
+          if (error) throw error;
+          return { status: "success", documentId: existing.elevenlabs_document_id };
+        } catch (moveErr) {
+          const msg = moveErr instanceof Error ? moveErr.message : String(moveErr);
+          if (!msg.includes("404") || !msg.includes("document_not_found")) throw moveErr;
+          await admin
+            .from("elevenlabs_documents")
+            .update({
+              elevenlabs_document_id: null,
+              elevenlabs_parent_folder_id: null,
+              status: "failed",
+              error_message: "Move KB : dossier parent introuvable — resync",
+              updated_at: new Date().toISOString(),
+            })
+            .eq("id", existing.id);
+          forceReupload = true;
+        }
+      }
     }
-    return { status: "skipped", documentId: existing.elevenlabs_document_id };
+    if (!forceReupload) {
+      return { status: "skipped", documentId: existing.elevenlabs_document_id };
+    }
   }
 
   const rowId = existing?.id;
@@ -285,10 +450,13 @@ async function syncUser(admin: Admin, userId: string, offset = 0, batchSize?: nu
       ]),
   );
   const lookup = async (id: string) => folderIds.get(id) ?? null;
+  await purgeStaleDriveFolderMappings(admin, userId, p.elevenlabs_agent_id, p.drive_folder_id, folderIds);
   const existingRootId = folderIds.get(p.drive_folder_id);
   const root = tree.folders[0];
   // Also repair resumed batches: workspace folders alone are invisible in the agent's list.
-  if (existingRootId && root) await attachDriveRoot(p.elevenlabs_agent_id, existingRootId, root.name);
+  if (existingRootId && root && !(await elKbItemMissing(existingRootId))) {
+    await attachDriveRoot(p.elevenlabs_agent_id, existingRootId, root.name);
+  }
   // Folder units precede document units, keeping preparation within the same short batches.
   const units = [...tree.folders.map((folder) => ({ folder })), ...tree.files.map((file) => ({ file }))];
   const batch = units.slice(offset, batchSize ? offset + batchSize : undefined);
@@ -524,11 +692,25 @@ Deno.serve(async (req) => {
         if (!p?.elevenlabs_agent_id) return json({ error: "Cet utilisateur n'a pas d'agent ElevenLabs" }, 400);
         const agentId = p.elevenlabs_agent_id;
         const before = await elJson(`/convai/agents/${agentId}`);
+        const agentKb: { type?: string; name?: string; id?: string; usage_mode?: string }[] =
+          before?.conversation_config?.agent?.prompt?.knowledge_base ?? [];
+        const { workflow: resolvedWorkflow, missing: missingKb } =
+          resolveLogosWorkflowKnowledgeIds(logosTemplate.workflow as LogosWorkflow, agentKb);
+        if (missingKb.length > 0) {
+          return json(
+            {
+              error:
+                "Documents KB absents sur l'agent — resync Drive → ElevenLabs puis réessaie install_logos_workflow.",
+              missing_kb: missingKb,
+            },
+            400,
+          );
+        }
         await elJson(`/convai/agents/${agentId}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            workflow: logosTemplate.workflow,
+            workflow: resolvedWorkflow,
             conversation_config: {
               agent: {
                 first_message: logosTemplate.first_message,
@@ -647,15 +829,29 @@ Deno.serve(async (req) => {
         return json({ results });
       }
 
+      case "list_agent_knowledge": {
+        const agentId = await resolveTargetAgentId(admin, body, userId);
+        if (!agentId) return json({ error: "Agent introuvable pour cette cible" }, 400);
+        const items = await fetchLiveAgentKnowledge(agentId);
+        return json({ ok: true, agent_id: agentId, items, fetched_at: new Date().toISOString() });
+      }
+
+      case "delete_kb_item": {
+        const kbId = String(body?.kb_id ?? "").trim();
+        if (!kbId) return json({ error: "kb_id requis" }, 400);
+        const agentId = await resolveTargetAgentId(admin, body, userId);
+        if (!agentId) return json({ error: "Agent introuvable pour cette cible" }, 400);
+        await detachKbItem(agentId, kbId);
+        await admin.from("elevenlabs_documents").delete().eq("elevenlabs_document_id", kbId);
+        return json({ ok: true });
+      }
+
       case "delete_document": {
         const docId = String(body?.document_row_id ?? "");
         const { data: row } = await admin.from("elevenlabs_documents").select("*").eq("id", docId).maybeSingle();
         if (!row) return json({ error: "Document introuvable" }, 404);
         if (row.elevenlabs_document_id) {
-          await setAgentKb(row.target_agent_id, (items) => items.filter((i) => i.id !== row.elevenlabs_document_id));
-          await elFetch(`/convai/knowledge-base/${row.elevenlabs_document_id}?force=true`, { method: "DELETE" }).catch(
-            () => null,
-          );
+          await detachKbItem(row.target_agent_id, row.elevenlabs_document_id);
         }
         await admin.from("elevenlabs_documents").delete().eq("id", docId);
         return json({ ok: true });

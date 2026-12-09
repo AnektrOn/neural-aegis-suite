@@ -89,7 +89,7 @@ export const TOOLS_REGISTRY: ToolRegistryCore[] = [
     hubBlurb: "15 k€–39 k€/an + 150 h : le vrai prix de votre cercle.",
     webAppName: "Peer Network ROI Calculator",
     seo: {
-      title: "ROI cercles de pairs (YPO, Vistage, EO) | Coût réel | AEGIS",
+      title: "ROI cercles de pairs YPO / Vistage | AEGIS",
       description:
         "Estimez le coût complet des cercles de dirigeants (cotisation 15k$-39k$/an + 150h de réunions obligatoires). Évaluez votre retour sur temps investi.",
     },
@@ -120,7 +120,7 @@ export const TOOLS_REGISTRY: ToolRegistryCore[] = [
     hubBlurb: "Votre Notion est-il un cimetière de notes ?",
     webAppName: "Second Brain Waste Audit",
     seo: {
-      title: "Audit gaspillage second brain | Notes mortes & temps perdu | AEGIS",
+      title: "Audit gaspillage second brain | AEGIS",
       description:
         "Testez l'efficacité de votre second cerveau en 4 questions. Calculez votre taux de notes mortes et le temps perdu en maintenance passive.",
     },
@@ -244,7 +244,7 @@ export const TOOLS_REGISTRY: ToolRegistryCore[] = [
     hubBlurb: "Que conseilleriez-vous à un pair sur cette décision ?",
     webAppName: "Decision Bias Reframe Tool",
     seo: {
-      title: "Débloquer une décision difficile | Friend Reframe dirigeants | AEGIS",
+      title: "Friend Reframe : débloquer une décision | AEGIS",
       description:
         "Outil Friend Reframe : trois questions pour débloquer une décision difficile — conseil à un pair, lentille successeur, enjeux divisés par deux.",
     },

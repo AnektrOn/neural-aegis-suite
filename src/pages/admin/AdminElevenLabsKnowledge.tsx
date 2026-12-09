@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Bot, FileText, FolderSync, Loader2, RefreshCw, Search, Trash2, Upload } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Bot, FileText, FolderSync, Loader2, RefreshCw, Search, Trash2, Upload, Workflow } from "lucide-react";
 import { toast } from "sonner";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
@@ -17,17 +17,12 @@ interface UserRow {
   elevenlabs_sync_enabled: boolean;
   last_synced_at: string | null;
 }
-interface DocRow {
+interface LiveKbRow {
   id: string;
-  user_id: string | null;
-  target_agent_id: string;
-  source_type: string;
-  file_name: string;
-  elevenlabs_document_id: string | null;
-  status: string;
-  error_message: string | null;
-  uploaded_at: string | null;
-  created_at: string;
+  name: string;
+  type: string;
+  scope: "agent_prompt" | "workflow" | "folder_tree";
+  workflow_node?: string;
 }
 type Pending = { name: string; text: string; status: "pending" | "uploading" | "success" | "skipped" | "failed"; error?: string };
 
@@ -39,6 +34,9 @@ async function call(body: Record<string, unknown>) {
       try {
         const j = await error.context.json();
         msg = j?.error ?? msg;
+        if (Array.isArray(j?.missing_kb) && j.missing_kb.length) {
+          msg = `${msg} — manquant : ${j.missing_kb.join(", ")}`;
+        }
       } catch { /* ignore */ }
     }
     throw new Error(msg);
@@ -53,6 +51,11 @@ const btn = "px-4 py-2 rounded-xl border border-border/30 text-xs uppercase trac
 const fmt = (d: string | null) => (d ? new Date(d).toLocaleString("fr-FR") : "—");
 const STATUS_LABEL: Record<string, string> = {
   pending: "En attente", uploading: "Envoi…", success: "Réussi", skipped: "Inchangé (ignoré)", failed: "Échec",
+};
+const SCOPE_LABEL: Record<LiveKbRow["scope"], string> = {
+  agent_prompt: "Prompt agent",
+  workflow: "Nœud workflow",
+  folder_tree: "Dossier Drive (EL)",
 };
 
 function UploadBox({ onUpload, disabled }: { onUpload: (docs: Pending[]) => Promise<Pending[]>; disabled: boolean }) {
@@ -133,42 +136,83 @@ function UploadBox({ onUpload, disabled }: { onUpload: (docs: Pending[]) => Prom
   );
 }
 
-function DocList({ docs, onDelete }: { docs: DocRow[]; onDelete: (id: string) => void }) {
-  if (!docs.length) return <p className="text-sm text-muted-foreground">Aucun document.</p>;
+function LiveKbList({
+  items,
+  fetchedAt,
+  loading,
+  onRefresh,
+  onDelete,
+}: {
+  items: LiveKbRow[];
+  fetchedAt: string | null;
+  loading: boolean;
+  onRefresh: () => void;
+  onDelete: (kbId: string) => void;
+}) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead className="text-left text-xs uppercase tracking-wider text-muted-foreground">
-          <tr><th className="py-2 pr-3">Fichier</th><th className="pr-3">ID ElevenLabs</th><th className="pr-3">Envoi</th><th className="pr-3">Statut</th><th className="pr-3">Source</th><th /></tr>
-        </thead>
-        <tbody>
-          {docs.map((d) => (
-            <tr key={d.id} className="border-t border-border/10 align-top">
-              <td className="py-2 pr-3 text-foreground">{d.file_name}</td>
-              <td className="pr-3 font-mono text-xs text-muted-foreground break-all">{d.elevenlabs_document_id ?? "—"}</td>
-              <td className="pr-3 text-muted-foreground">{fmt(d.uploaded_at)}</td>
-              <td className={`pr-3 ${d.status === "failed" ? "text-destructive" : "text-foreground"}`}>
-                {STATUS_LABEL[d.status] ?? d.status}
-                {d.error_message && <div className="text-xs text-destructive/80 break-all">{d.error_message}</div>}
-              </td>
-              <td className="pr-3 text-muted-foreground">{d.source_type === "drive_file" ? "Drive" : "Manuel"}</td>
-              <td>
-                <button type="button" onClick={() => onDelete(d.id)} className="text-destructive/80 hover:text-destructive" aria-label="Supprimer">
-                  <Trash2 size={14} />
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-2 text-xs text-muted-foreground">Pour remplacer un document, renvoyez un fichier portant le même nom : l'ancien est remplacé.</p>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <span>Source : API ElevenLabs (KB réelle de l&apos;agent).</span>
+        {fetchedAt ? <span>Dernière lecture : {fmt(fetchedAt)}</span> : null}
+        <button type="button" className={btn} disabled={loading} onClick={onRefresh}>
+          {loading ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />} Actualiser
+        </button>
+      </div>
+      {!items.length ? (
+        <p className="text-sm text-muted-foreground">Aucun document dans la KB ElevenLabs de cet agent.</p>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead className="text-left text-xs uppercase tracking-wider text-muted-foreground">
+              <tr>
+                <th className="py-2 pr-3">Fichier</th>
+                <th className="pr-3">ID ElevenLabs</th>
+                <th className="pr-3">Type</th>
+                <th className="pr-3">Rattaché via</th>
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((d) => (
+                <tr key={d.id} className="border-t border-border/10 align-top">
+                  <td className="py-2 pr-3 text-foreground">{d.name}</td>
+                  <td className="pr-3 font-mono text-xs text-muted-foreground break-all">{d.id}</td>
+                  <td className="pr-3 text-muted-foreground">{d.type}</td>
+                  <td className="pr-3 text-muted-foreground">
+                    {SCOPE_LABEL[d.scope]}
+                    {d.workflow_node ? ` (${d.workflow_node})` : ""}
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      onClick={() => onDelete(d.id)}
+                      className="text-destructive/80 hover:text-destructive"
+                      aria-label="Supprimer"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">
+        Suppression : détache le document de l&apos;agent (prompt + nœuds workflow) puis le retire de la KB ElevenLabs.
+      </p>
     </div>
   );
 }
 
 export default function AdminElevenLabsKnowledge() {
   const [users, setUsers] = useState<UserRow[]>([]);
-  const [docs, setDocs] = useState<DocRow[]>([]);
+  const [liveKb, setLiveKb] = useState<LiveKbRow[]>([]);
+  const [liveKbFetchedAt, setLiveKbFetchedAt] = useState<string | null>(null);
+  const [liveKbLoading, setLiveKbLoading] = useState(false);
+  const [mainLiveKb, setMainLiveKb] = useState<LiveKbRow[]>([]);
+  const [mainLiveKbFetchedAt, setMainLiveKbFetchedAt] = useState<string | null>(null);
+  const [mainLiveKbLoading, setMainLiveKbLoading] = useState(false);
   const [mainAgent, setMainAgent] = useState("");
   const [mainAgentSaved, setMainAgentSaved] = useState<string | null>(null);
   const [onboardingAgentSaved, setOnboardingAgentSaved] = useState<string | null>(null);
@@ -192,7 +236,7 @@ export default function AdminElevenLabsKnowledge() {
   } | null>(null);
 
   const load = useCallback(async () => {
-    const [{ data: u }, { data: d }, { data: s }] = await Promise.all([
+    const [{ data: u }, { data: s }] = await Promise.all([
       supabase
         .from("profiles")
         .select(
@@ -200,7 +244,6 @@ export default function AdminElevenLabsKnowledge() {
         )
         .order("display_name")
         .limit(1000),
-      supabase.from("elevenlabs_documents").select("*").order("created_at", { ascending: false }).limit(2000),
       supabase
         .from("elevenlabs_settings")
         .select("main_agent_id, onboarding_report_agent_id")
@@ -208,10 +251,31 @@ export default function AdminElevenLabsKnowledge() {
         .maybeSingle(),
     ]);
     setUsers((u ?? []) as UserRow[]);
-    setDocs((d ?? []) as DocRow[]);
     setMainAgentSaved(s?.main_agent_id ?? null);
     setMainAgent(s?.main_agent_id ?? "");
     setOnboardingAgentSaved(s?.onboarding_report_agent_id ?? null);
+  }, []);
+
+  const loadLiveKb = useCallback(async (target: "user" | "main", userId?: string) => {
+    const setLoading = target === "main" ? setMainLiveKbLoading : setLiveKbLoading;
+    const setItems = target === "main" ? setMainLiveKb : setLiveKb;
+    const setFetched = target === "main" ? setMainLiveKbFetchedAt : setLiveKbFetchedAt;
+    setLoading(true);
+    try {
+      const res = await call({
+        action: "list_agent_knowledge",
+        target,
+        ...(target === "user" && userId ? { user_id: userId } : {}),
+      });
+      setItems((res?.items ?? []) as LiveKbRow[]);
+      setFetched((res?.fetched_at as string) ?? new Date().toISOString());
+    } catch (e) {
+      setItems([]);
+      setFetched(null);
+      throw e;
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => { load(); }, [load]);
@@ -224,7 +288,10 @@ export default function AdminElevenLabsKnowledge() {
     setDriveEnabled(!!selected?.elevenlabs_sync_enabled);
     setUserAgentId(selected?.elevenlabs_agent_id ?? "");
     setSelectedVoiceBudget(null);
+    setLiveKb([]);
+    setLiveKbFetchedAt(null);
     if (!selected?.id || !selected.elevenlabs_agent_id) return;
+    void loadLiveKb("user", selected.id).catch((e) => toast.error((e as Error).message));
     let cancelled = false;
     void fetchVoiceUsageBudget(selected.id).then((b) => {
       if (!cancelled && b) {
@@ -238,15 +305,16 @@ export default function AdminElevenLabsKnowledge() {
     return () => {
       cancelled = true;
     };
-  }, [selected?.id, selected?.drive_folder_id, selected?.elevenlabs_sync_enabled, selected?.elevenlabs_agent_id]);
+  }, [selected?.id, selected?.drive_folder_id, selected?.elevenlabs_sync_enabled, selected?.elevenlabs_agent_id, loadLiveKb]);
 
-  const docsByUser = useMemo(() => {
-    const m = new Map<string, DocRow[]>();
-    for (const d of docs) if (d.user_id) m.set(d.user_id, [...(m.get(d.user_id) ?? []), d]);
-    return m;
-  }, [docs]);
-  const mainDocs = docs.filter((d) => !d.user_id && mainAgentSaved && d.target_agent_id === mainAgentSaved);
-  const userDocs = selected ? (docsByUser.get(selected.id) ?? []).filter((d) => d.target_agent_id === selected.elevenlabs_agent_id) : [];
+  useEffect(() => {
+    if (!mainAgentSaved) {
+      setMainLiveKb([]);
+      setMainLiveKbFetchedAt(null);
+      return;
+    }
+    void loadLiveKb("main").catch((e) => toast.error((e as Error).message));
+  }, [mainAgentSaved, loadLiveKb]);
 
   const filtered = users.filter((u) => {
     const q = query.trim().toLowerCase();
@@ -261,6 +329,8 @@ export default function AdminElevenLabsKnowledge() {
   const upload = (target: "user" | "main") => async (items: Pending[]) => {
     const res = await call({ action: "upload", target, user_id: selected?.id, documents: items.map((i) => ({ name: i.name, text: i.text })) });
     await load();
+    if (target === "main" && mainAgentSaved) await loadLiveKb("main");
+    else if (target === "user" && selected?.id) await loadLiveKb("user", selected.id);
     const results = (res?.results ?? []) as { file: string; status: Pending["status"]; error?: string }[];
     const failed = results.filter((r) => r.status === "failed").length;
     if (failed) toast.error(`${failed} fichier(s) en échec`);
@@ -271,9 +341,19 @@ export default function AdminElevenLabsKnowledge() {
     });
   };
 
-  const del = (id: string) => {
-    if (!confirm("Supprimer ce document de l'agent ElevenLabs ?")) return;
-    run("del", async () => { await call({ action: "delete_document", document_row_id: id }); toast.success("Document supprimé"); await load(); });
+  const delLive = (target: "user" | "main", kbId: string) => {
+    if (!confirm("Supprimer ce document de la KB ElevenLabs et le détacher de l'agent ?")) return;
+    run("del", async () => {
+      await call({
+        action: "delete_kb_item",
+        target,
+        kb_id: kbId,
+        ...(target === "user" && selected?.id ? { user_id: selected.id } : {}),
+      });
+      toast.success("Document supprimé");
+      if (target === "main") await loadLiveKb("main");
+      else if (selected?.id) await loadLiveKb("user", selected.id);
+    });
   };
 
   return (
@@ -338,7 +418,13 @@ export default function AdminElevenLabsKnowledge() {
           <>
             <p className="text-xs text-muted-foreground">Ces fichiers vont uniquement sur l'agent principal, jamais sur les agents des utilisateurs.</p>
             <UploadBox onUpload={upload("main")} disabled={false} />
-            <DocList docs={mainDocs} onDelete={del} />
+            <LiveKbList
+              items={mainLiveKb}
+              fetchedAt={mainLiveKbFetchedAt}
+              loading={mainLiveKbLoading}
+              onRefresh={() => run("live-main", async () => loadLiveKb("main"))}
+              onDelete={(id) => delLive("main", id)}
+            />
           </>
         ) : (
           <p className="text-sm text-muted-foreground">Enregistrez d'abord l'ID de l'agent principal.</p>
@@ -353,20 +439,17 @@ export default function AdminElevenLabsKnowledge() {
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Rechercher un utilisateur" className={`${input} pl-9`} />
           </div>
           <ul className="max-h-[560px] overflow-y-auto space-y-1">
-            {filtered.map((u) => {
-              const ud = docsByUser.get(u.id) ?? [];
-              return (
+            {filtered.map((u) => (
                 <li key={u.id}>
                   <button type="button" onClick={() => setSelectedId(u.id)}
                     className={`w-full rounded-xl px-3 py-2 text-left text-sm transition-colors ${selectedId === u.id ? "bg-primary/10 text-foreground" : "hover:bg-secondary/30 text-muted-foreground"}`}>
                     <div className="text-foreground">{u.display_name || u.id.slice(0, 8)}</div>
                     <div className="text-xs">
-                      {u.elevenlabs_agent_id ? `Agent ✓ · ${ud.length} doc(s)` : "Agent non créé"}
+                      {u.elevenlabs_agent_id ? "Agent ElevenLabs lié" : "Agent non créé"}
                     </div>
                   </button>
                 </li>
-              );
-            })}
+            ))}
           </ul>
         </div>
 
@@ -380,9 +463,10 @@ export default function AdminElevenLabsKnowledge() {
                 <dl className="grid gap-1 text-sm sm:grid-cols-2">
                   <dt className="text-muted-foreground">Agent ElevenLabs</dt>
                   <dd className="font-mono text-xs text-foreground break-all">{selected.elevenlabs_agent_id ?? "Non créé"}</dd>
-                  <dt className="text-muted-foreground">Documents</dt><dd className="text-foreground">{userDocs.length}</dd>
-                  <dt className="text-muted-foreground">Dernier envoi</dt><dd className="text-foreground">{fmt(userDocs[0]?.uploaded_at ?? null)}</dd>
-                  <dt className="text-muted-foreground">Statut du dernier envoi</dt><dd className="text-foreground">{userDocs[0] ? STATUS_LABEL[userDocs[0].status] : "—"}</dd>
+                  <dt className="text-muted-foreground">Documents (KB live)</dt>
+                  <dd className="text-foreground">{liveKbLoading ? "…" : liveKb.length}</dd>
+                  <dt className="text-muted-foreground">Lecture KB</dt>
+                  <dd className="text-foreground">{fmt(liveKbFetchedAt)}</dd>
                   {selected.elevenlabs_agent_id && selectedVoiceBudget ? (
                     <>
                       <dt className="text-muted-foreground">Quota vocal (mois)</dt>
@@ -416,6 +500,48 @@ export default function AdminElevenLabsKnowledge() {
                     {busy === "agent" ? <Loader2 size={12} className="animate-spin" /> : <Bot size={12} />} Créer l'agent ElevenLabs
                   </button>
                 )}
+                {selected.elevenlabs_agent_id ? (
+                  <div className="pt-3 border-t border-border/20 space-y-2">
+                    <p className="text-xs text-muted-foreground">
+                      Applique le template <span className="font-mono">logos-workflow.json</span> (triage, prismes, tools).
+                      Sync Drive d&apos;abord si l&apos;install renvoie des fichiers KB manquants.
+                    </p>
+                    <button
+                      type="button"
+                      className={btn}
+                      disabled={busy === "logos-workflow"}
+                      onClick={() => {
+                        if (
+                          !confirm(
+                            "Installer le workflow LOGOS depuis le repo pour cet utilisateur ? Le graphe actuel sur ElevenLabs sera remplacé.",
+                          )
+                        ) {
+                          return;
+                        }
+                        run("logos-workflow", async () => {
+                          const res = await call({
+                            action: "install_logos_workflow",
+                            user_id: selected.id,
+                          });
+                          const n = Array.isArray(res?.nodes) ? res.nodes.length : null;
+                          toast.success(
+                            n != null
+                              ? `Workflow LOGOS installé (${n} nœuds) — ${String(res.agent_id)}`
+                              : "Workflow LOGOS installé",
+                          );
+                          if (selected.id) await loadLiveKb("user", selected.id);
+                        });
+                      }}
+                    >
+                      {busy === "logos-workflow" ? (
+                        <Loader2 size={12} className="animate-spin" />
+                      ) : (
+                        <Workflow size={12} />
+                      )}
+                      Installer workflow LOGOS
+                    </button>
+                  </div>
+                ) : null}
               </div>
 
               {selected.elevenlabs_agent_id && (
@@ -427,8 +553,18 @@ export default function AdminElevenLabsKnowledge() {
               )}
 
               <div className={card}>
-                <h3 className="text-foreground">Documents de l'utilisateur</h3>
-                <DocList docs={userDocs} onDelete={del} />
+                <h3 className="text-foreground">Documents de l&apos;utilisateur (KB ElevenLabs)</h3>
+                {selected.elevenlabs_agent_id ? (
+                  <LiveKbList
+                    items={liveKb}
+                    fetchedAt={liveKbFetchedAt}
+                    loading={liveKbLoading}
+                    onRefresh={() => run("live-user", async () => loadLiveKb("user", selected.id))}
+                    onDelete={(id) => delLive("user", id)}
+                  />
+                ) : (
+                  <p className="text-sm text-muted-foreground">Créez ou liez un agent pour voir la KB live.</p>
+                )}
               </div>
 
               <div className={card}>
@@ -486,12 +622,12 @@ export default function AdminElevenLabsKnowledge() {
                       const next = Number(res?.next_offset);
                       if (!done && (!Number.isSafeInteger(next) || next <= offset)) throw new Error("La synchronisation n'avance plus.");
                       offset = next;
-                      await load();
                     }
                     const message = `${r.filter((x) => x.status === "success").length} envoyé(s), ${r.filter((x) => x.status === "skipped").length} inchangé(s), ${r.filter((x) => x.status === "failed").length} échec(s)`;
                     if (r.some((x) => x.status === "failed")) toast.error(message);
                     else toast.success(message);
                     await load();
+                    await loadLiveKb("user", selected.id);
                   })}>
                     {busy === "sync" ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />} Synchroniser ce dossier
                   </Button>

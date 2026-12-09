@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { toolsCanonicalPath } from "@/lib/toolsSite";
 import type { ToolFaqItem, ToolSeoMeta } from "./types";
 import { useSyncPrerenderMetaDescription } from "@/seo/syncPrerenderDescription";
+import { SEO_OG_IMAGE } from "@/seo/site";
 
 interface ToolSeoHelmetProps {
   path: string;
@@ -50,9 +51,11 @@ export function ToolSeoHelmet({ path, seo, webAppName, faq }: ToolSeoHelmetProps
       <meta property="og:description" content={seo.description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:type" content="website" />
+      <meta property="og:image" content={SEO_OG_IMAGE} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={seo.title} />
       <meta name="twitter:description" content={seo.description} />
+      <meta name="twitter:image" content={SEO_OG_IMAGE} />
       <script type="application/ld+json">{JSON.stringify(webAppLd)}</script>
       <script type="application/ld+json">{JSON.stringify(faqLd)}</script>
     </Helmet>
