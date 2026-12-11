@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import type StripeNS from "npm:stripe@17";
+import { isInternalRequest } from "../_shared/internalAuth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -26,18 +27,22 @@ Deno.serve(async (req) => {
     const callerClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user: caller } } = await callerClient.auth.getUser();
-    if (!caller) return json({ error: "Unauthorized" }, 401);
-
+    const { data: { user: authedCaller } } = await callerClient.auth.getUser();
     const adminClient = createClient(supabaseUrl, serviceKey);
+    // Service-to-service calls (guest account invite) may only send the password-setup email.
+    const internalCall = !authedCaller && (await isInternalRequest(req, adminClient));
+    if (!authedCaller && !internalCall) return json({ error: "Unauthorized" }, 401);
+    const caller = authedCaller ?? ({ id: "" } as NonNullable<typeof authedCaller>);
+
     const body = await req.json().catch(() => ({}));
     const action = body.action ?? "update";
+    if (internalCall && action !== "reset_password") return json({ error: "Forbidden" }, 403);
     let userId: string | undefined = body.user_id;
 
     const { resolveCallerRoles } = await import("../_shared/b2b-roles.ts");
-    const roles = await resolveCallerRoles(adminClient, caller.id);
-    const isAdmin = roles.isPlatformOperator;
-    const isSuperAdmin = roles.isSuperAdmin;
+    const roles = internalCall ? null : await resolveCallerRoles(adminClient, caller.id);
+    const isAdmin = internalCall || !!roles?.isPlatformOperator;
+    const isSuperAdmin = internalCall || !!roles?.isSuperAdmin;
 
     // Self-delete: any authenticated user may delete their own account (no admin role).
     if (action === "self_delete") {
@@ -169,9 +174,9 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          type: "password_setup",
+          type: internalCall && body.email_type === "guest_account_setup" ? "guest_account_setup" : "password_setup",
           user_id: userId,
-          data: { link: setPasswordUrl, display_name: displayName },
+          data: { link: setPasswordUrl, display_name: displayName, locale: body.locale === "en" ? "en" : "fr" },
         }),
       });
       const mailResult = await mailResponse.json().catch(() => ({}));

@@ -8,6 +8,8 @@ import { NeuralCard } from "@/components/ui/neural-card";
 import AegisLogo from "@/components/AegisLogo";
 import { signupPasswordIssues } from "@/lib/passwordPolicy";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { isGuestUser } from "@/lib/authVisitor";
+import { upgradeGuestToMember } from "@/lib/guestAuth";
 
 const inputCls =
   "w-full bg-bg-base border border-border-active rounded-lg px-3 py-2.5 text-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:border-accent-primary/50 focus:ring-1 focus:ring-accent-primary/20 transition-all duration-200";
@@ -154,6 +156,17 @@ export default function ResetPassword({ setupOnly = false }: ResetPasswordProps)
     }
     setLoading(true);
     try {
+      // A quiz guest who sets a password keeps their results as a full account.
+      const { data: current } = await supabase.auth.getUser();
+      if (isGuestUser(current.user)) {
+        await upgradeGuestToMember(password);
+        toast({
+          title: t("visitor.upgrade.successTitle"),
+          description: t("visitor.upgrade.successDesc"),
+        });
+        navigate("/", { replace: true });
+        return;
+      }
       const { error } = await supabase.auth.updateUser({ password });
       if (error) throw error;
       toast({
@@ -237,8 +250,8 @@ export default function ResetPassword({ setupOnly = false }: ResetPasswordProps)
               <p className="text-xs text-text-tertiary leading-relaxed">
                 {t("resetPassword.adminSetupHint")}
               </p>
-              <Link to="/auth" className="inline-block text-xs text-accent-primary hover:underline">
-                {t("resetPassword.backToLogin")}
+              <Link to="/reset-password" className="inline-block text-xs text-accent-primary hover:underline">
+                {t("resetPassword.requestNewLink")}
               </Link>
             </div>
           ) : (

@@ -313,7 +313,10 @@ serve(async (req) => {
         data.skip_in_app = false;
       }
     }
-    if (type === 'password_setup') {
+    if (type === 'guest_account_setup' && !internal) {
+      return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+    }
+    if (type === 'password_setup' || type === 'guest_account_setup') {
       let ok = false;
       try { ok = new URL(String(data.link)).protocol === 'https:'; } catch { ok = false; }
       if (!ok) return new Response(JSON.stringify({ error: 'Invalid link' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
@@ -396,6 +399,26 @@ serve(async (req) => {
 <hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
 <p style="color:#666;font-size:13px;"><em>Hello, your access is ready. Click the button above to choose your password — the link opens the form directly. It is valid for one hour and can be used once.</em></p>`;
         break;
+      case "guest_account_setup": {
+        const btn = (label: string) => `<p style="margin:28px 0;"><a href="${data?.link}" style="background:#0f766e;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:8px;font-weight:600;display:inline-block;">${label}</a></p>`;
+        const fr = `<h2>Vos résultats AEGIS sont prêts</h2>
+<p>Vous venez de terminer le quiz des archétypes. Pour <strong>conserver vos résultats</strong> et les retrouver à tout moment, créez votre compte en choisissant un mot de passe.</p>
+${btn("Créer mon mot de passe")}
+<p style="color:#666;font-size:13px;">Ce lien est valable 1 heure et ne peut être utilisé qu'une seule fois. S'il a expiré, demandez-en un nouveau depuis votre espace visiteur.</p>`;
+        const en = `<h2>Your AEGIS results are ready</h2>
+<p>You have just completed the archetype quiz. To <strong>keep your results</strong> and come back to them at any time, create your account by choosing a password.</p>
+${btn("Create my password")}
+<p style="color:#666;font-size:13px;">This link is valid for 1 hour and can be used once. If it has expired, request a new one from your visitor space.</p>`;
+        const isEn = raw?.locale === "en";
+        subject = isEn
+          ? "Keep your AEGIS results - create your password"
+          : "Conservez vos résultats AEGIS - créez votre mot de passe";
+        htmlBody = `${isEn ? en : fr}
+<p style="color:#666;font-size:13px;">${isEn ? "If the button does not work, copy this link into your browser:" : "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"}<br /><a href="${data?.link}">${data?.link}</a></p>
+<hr style="border:none;border-top:1px solid #eee;margin:24px 0;" />
+${isEn ? fr : en}`;
+        break;
+      }
       default:
         subject = String(raw?.title || "Notification Aegis").slice(0, 150);
         htmlBody = `<p>${data?.message || "Vous avez une nouvelle notification."}</p>`;

@@ -13,6 +13,7 @@ import {
   archetypeMeta,
 } from "@/features/archetype-assessment/services/assessmentService";
 import VisitorPostQuizOffers from "@/components/visitor/VisitorPostQuizOffers";
+import GuestAccountInviteCard from "@/components/visitor/GuestAccountInviteCard";
 import type { ArchetypeKey } from "@/features/archetype-assessment/domain/types";
 
 export default function VisitorDashboard() {
@@ -122,6 +123,8 @@ export default function VisitorDashboard() {
           <ArrowRight className="w-4 h-4 ml-2" />
         </Button>
       </NeuralCard>
+
+      {quizDone && <GuestAccountInviteCard />}
 
       <VisitorPostQuizOffers surface="dashboard" />
     </div>
