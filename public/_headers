@@ -1,3 +1,40 @@
+# Prerendered marketing HTML — edge cache between deploys (reduces crawler TTFB vs no-cache SPA fallback).
+/tools/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/blog/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/alternatives/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/vs/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/comparatif/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/solutions/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/guides/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/comparatifs
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/mbti-alternative
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/entreprise
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/pricing
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/legal/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

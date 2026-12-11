@@ -5,6 +5,8 @@ import { template as guide7jArbitragesSoir } from './guide-7j-arbitrages-soir.ts
 import { template as guideCoutInaction7j } from './guide-cout-inaction-7j.tsx'
 import { template as guideDireNon7j } from './guide-dire-non-7j.tsx'
 import { template as guideCoachingReel7j } from './guide-coaching-reel-7j.tsx'
+import { template as quizCompletionWelcome } from './quiz-completion-welcome.tsx'
+import { template as level0ReportReady } from './level0-report-ready.tsx'
 
 export interface TemplateEntry {
   component: ComponentType<any>
@@ -30,4 +32,6 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'guide-cout-inaction-7j': guideCoutInaction7j,
   'guide-dire-non-7j': guideDireNon7j,
   'guide-coaching-reel-7j': guideCoachingReel7j,
+  'quiz-completion-welcome': quizCompletionWelcome,
+  'level0-report-ready': level0ReportReady,
 }

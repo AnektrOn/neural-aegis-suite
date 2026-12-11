@@ -4,6 +4,7 @@
  */
 
 import { CRAWLER_DISALLOW_PREFIXES } from "./crawlerPrivatePaths";
+import { mbtiAlternativeSeoRecord } from "./mbtiAlternativeSeo";
 import { SEO_DEFAULT_LOCALE, SEO_OG_IMAGE, seoCanonical } from "./site";
 
 export type SeoFaqItem = { question: string; answer: string };
@@ -285,7 +286,60 @@ export const NOINDEX_STATIC_ROUTES: {
   { route: "/start", title: "Démarrage AEGIS", description: "Parcours d'onboarding exécutif.", robots: "noindex, nofollow" },
   { route: "/onboarding", title: "Onboarding AEGIS", description: "Configuration du compte AEGIS.", robots: "noindex, nofollow" },
   { route: "/welcome", title: "Espace membre AEGIS", description: "Hub membre AEGIS.", robots: "noindex, nofollow" },
-  { route: "/quiz", title: "Questionnaire AEGIS", description: "Diagnostic gratuit — 30 questions sur la façon dont vous décidez.", robots: "noindex, follow" },
+  {
+    route: "/quiz",
+    title: "Diagnostic gratuit en 30 questions | AEGIS",
+    description: "Diagnostic gratuit — 30 questions sur la façon dont vous décidez sous pression.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/legal/privacy",
+    title: "Politique de confidentialité | Protocole Nomos",
+    description:
+      "Comment Protocole Nomos collecte, utilise et protège vos données personnelles dans l'application Aegis.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/legal/terms",
+    title: "Conditions générales | Protocole Nomos",
+    description:
+      "Conditions générales d'utilisation et de vente de l'application Aegis, éditée par Protocole Nomos.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/legal/refund",
+    title: "Politique de remboursement et d'annulation | Protocole Nomos",
+    description:
+      "Rétractation de 30 jours, puis annulation sans remboursement — conditions Aegis de Protocole Nomos.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/legal/mentions",
+    title: "Mentions légales | Protocole Nomos",
+    description: "Informations légales sur l'éditeur du service Aegis (Protocole Nomos).",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/privacy",
+    title: "Politique de confidentialité | Protocole Nomos",
+    description:
+      "Comment Protocole Nomos collecte, utilise et protège vos données personnelles dans l'application Aegis.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/terms",
+    title: "Conditions générales | Protocole Nomos",
+    description:
+      "Conditions générales d'utilisation et de vente de l'application Aegis, éditée par Protocole Nomos.",
+    robots: "noindex, follow",
+  },
+  {
+    route: "/refund",
+    title: "Politique de remboursement et d'annulation | Protocole Nomos",
+    description:
+      "Rétractation de 30 jours, puis annulation sans remboursement — conditions Aegis de Protocole Nomos.",
+    robots: "noindex, follow",
+  },
   { route: "/visitor", title: "Visiteur AEGIS", description: "Espace visiteur AEGIS.", robots: "noindex, nofollow" },
   { route: "/redeem", title: "AEGIS · AppSumo", description: "Activation AppSumo.", robots: "noindex, nofollow" },
   { route: "/intro", title: "Intro AEGIS", description: "Introduction produit.", robots: "noindex, nofollow" },
@@ -297,8 +351,15 @@ export const NOINDEX_STATIC_ROUTES: {
   { route: "/install-android", title: "Installer AEGIS Android", description: "Installation de l'application Android AEGIS.", robots: "noindex, nofollow" },
 ];
 
-export function buildNoindexPrerenderBody(route: string, title: string): string {
-  return `<main data-seo-noindex="true"><h1>${title}</h1><p>Page utilitaire AEGIS (${route}).</p></main>`;
+export function buildNoindexPrerenderBody(
+  route: string,
+  title: string,
+  description?: string,
+): string {
+  const intro =
+    description ??
+    `Page utilitaire AEGIS (${route}).`;
+  return `<main data-seo-noindex="true"><h1>${title}</h1><p>${intro}</p></main>`;
 }
 
 export function getStaticIndexablePages(): SeoPageRecord[] {
@@ -392,6 +453,7 @@ export function getStaticIndexablePages(): SeoPageRecord[] {
       lastmod: "2026-12-03",
       prerenderBody: `<main><h1>${GUIDE_COACHING_REEL_CONDENSED_SEO.h1}</h1><p>${GUIDE_COACHING_REEL_CONDENSED_SEO.description}</p><p><a href="/guides/cout-reel-coaching-dirigeant-annuel-condensed?download=1">Télécharger le PDF condensé</a> · <a href="/blog/cout-reel-coaching-dirigeant-annuel">Article complet</a> · <a href="/tools/executive-coaching-cost-calculator/run">Calculateur coaching</a> · <a href="/vs/executive-coaching">Coaching vs LOGOS</a></p><p><a href="/comparatifs">Comparatifs AEGIS</a> · <a href="/guides/ceo-decision-fatigue-7-day-reset-condensed">Guide fatigue CEO (PDF)</a> · <a href="/guides/matrice-dire-non-fondateur-condensed">Guide dire non (PDF)</a> · <a href="/guides/cout-un-mois-decision-reportee-condensed">Guide coût du report (PDF)</a></p></main>`,
     },
+    mbtiAlternativeSeoRecord(),
   ];
 }
 
@@ -456,7 +518,7 @@ export function buildNoindexPageRecords(toolRunRoutes: string[]): SeoPageRecord[
     canonical: seoCanonical(p.route),
     ogLocale: SEO_DEFAULT_LOCALE,
     ogImage: SEO_OG_IMAGE,
-    prerenderBody: buildNoindexPrerenderBody(p.route, p.title),
+    prerenderBody: buildNoindexPrerenderBody(p.route, p.title, p.description),
   }));
   const runPages = toolRunRoutes.map((route) => ({
     route,

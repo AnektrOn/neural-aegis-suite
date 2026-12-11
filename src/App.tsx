@@ -73,6 +73,7 @@ const BlogHubPage = lazy(() => import("./pages/blog/BlogHubPage"));
 const BlogArticlePage = lazy(() => import("./pages/blog/BlogArticlePage"));
 const ComparativesHubPage = lazy(() => import("./pages/comparatives/ComparativesHubPage"));
 const ComparativePage = lazy(() => import("./pages/comparatives/ComparativePage"));
+const MbtiAlternativePage = lazy(() => import("./pages/MbtiAlternativePage"));
 const ToolIntroPage = lazy(() => import("./pages/tools/ToolIntroPage"));
 const ToolRunDispatcher = lazy(() => import("./pages/tools/ToolRunDispatcher"));
 const ExecutiveDecisionProfilePage = lazy(
@@ -142,6 +143,12 @@ const GuideCoutInactionEmailPreviewPage = lazy(() => import("./pages/dev/GuideCo
 const GuideDireNonEmailPreviewPage = lazy(() => import("./pages/dev/GuideDireNonEmailPreviewPage"));
 const GuideCoachingReelEmailPreviewPage = lazy(
   () => import("./pages/dev/GuideCoachingReelEmailPreviewPage"),
+);
+const QuizCompletionEmailPreviewPage = lazy(
+  () => import("./pages/dev/QuizCompletionEmailPreviewPage"),
+);
+const Level0ReportEmailPreviewPage = lazy(
+  () => import("./pages/dev/Level0ReportEmailPreviewPage"),
 );
 const CeoDecisionFatigue7DayResetCondensedPage = lazy(
   () => import("./pages/guides/CeoDecisionFatigue7DayResetCondensedPage"),
@@ -272,6 +279,8 @@ function isBootGateSkippedPath(pathname: string): boolean {
     pathname.startsWith("/tools") ||
     pathname.startsWith("/blog") ||
     pathname === "/comparatifs" ||
+    pathname === "/mbti-alternative" ||
+    pathname === "/alternative-mbti" ||
     pathname.startsWith("/alternatives/") ||
     pathname.startsWith("/vs/") ||
     pathname.startsWith("/comparatif/") ||
@@ -461,6 +470,22 @@ const App = () => (
                         </DevGate>
                       }
                     />
+                    <Route
+                      path="/dev/email-preview/quiz-completion"
+                      element={
+                        <DevGate>
+                          <QuizCompletionEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
+                    <Route
+                      path="/dev/email-preview/level0-report"
+                      element={
+                        <DevGate>
+                          <Level0ReportEmailPreviewPage />
+                        </DevGate>
+                      }
+                    />
                     <Route path="/dev/promote" element={<DevGate><PromotePage /></DevGate>} />
                     <Route path="/dev/promote/:scene" element={<DevGate><PromotePage /></DevGate>} />
                     <Route path="/dev/intro-v2" element={<DevGate><IntroV2Page /></DevGate>} />
@@ -508,6 +533,18 @@ const App = () => (
                       <ComparativesHubPage />
                     </Suspense>
                   }
+                />
+                <Route
+                  path="/mbti-alternative"
+                  element={
+                    <Suspense fallback={<PageLoader />}>
+                      <MbtiAlternativePage />
+                    </Suspense>
+                  }
+                />
+                <Route
+                  path="/alternative-mbti"
+                  element={<Navigate to="/mbti-alternative" replace />}
                 />
                 <Route
                   path="/alternatives/:slug"

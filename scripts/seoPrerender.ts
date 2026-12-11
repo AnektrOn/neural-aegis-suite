@@ -13,6 +13,7 @@ import {
 } from "../src/seo/seoPages";
 import { buildRobotsTxtBody } from "../src/seo/crawlerPrivatePaths";
 import { articleJsonLd, blogPostingJsonLd, faqPageJsonLd, organizationJsonLd } from "../src/seo/schemas";
+import { MBTI_ALTERNATIVE_HUB_CARD, MBTI_ALTERNATIVE_ROUTE } from "../src/seo/mbtiAlternativeSeo";
 import { SEO_OG_IMAGE } from "../src/seo/site";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -176,7 +177,7 @@ ${t.faq.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join(""
         ogImage: SEO_OG_IMAGE,
         lastmod: comparativesLastmod,
         jsonLd: [organizationJsonLd()],
-        prerenderBody: `<main><h1>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.h1)}</h1><p>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.description)}</p><ul>${comparativePages
+        prerenderBody: `<main><h1>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.h1)}</h1><p>${esc(comparatives.COMPARATIVES_HUB_SEO.fr.description)}</p><ul><li><a href="${MBTI_ALTERNATIVE_ROUTE}">${esc(MBTI_ALTERNATIVE_HUB_CARD.fr.title)}</a> — ${esc(MBTI_ALTERNATIVE_HUB_CARD.fr.excerpt)}</li>${comparativePages
           .map(
             (p) =>
               `<li><a href="${p.path}">${esc(p.title.fr)}</a> — ${esc(p.excerpt.fr)}</li>`,

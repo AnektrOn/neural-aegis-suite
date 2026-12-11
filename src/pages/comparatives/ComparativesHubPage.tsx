@@ -2,6 +2,10 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PublicMarketingHelmet } from "@/seo/PublicMarketingHelmet";
+import {
+  MBTI_ALTERNATIVE_HUB_CARD,
+  MBTI_ALTERNATIVE_ROUTE,
+} from "@/seo/mbtiAlternativeSeo";
 import { COMPARATIVES_HUB_SEO, COMPARATIVES_HUB_UI } from "./comparativeHubCopy";
 import { listComparativeCatalogPages } from "./comparativePageCatalog";
 import { ComparativeLayout } from "./components/ComparativeLayout";
@@ -21,6 +25,7 @@ export default function ComparativesHubPage() {
   const seo = COMPARATIVES_HUB_SEO[locale];
   const ui = COMPARATIVES_HUB_UI[locale];
   const pages = listComparativeCatalogPages();
+  const mbtiHub = MBTI_ALTERNATIVE_HUB_CARD[locale];
   const canonical = `${AEGIS_TOOLS_SITE_URL}/comparatifs`;
 
   return (
@@ -41,6 +46,29 @@ export default function ComparativesHubPage() {
         </header>
 
         <ul className="mt-12 grid gap-5 md:grid-cols-2">
+          <li key="mbti-alternative" className="h-full">
+            <Link
+              to={MBTI_ALTERNATIVE_ROUTE}
+              className={`${toolsBento} flex h-full flex-col p-6 transition hover:border-[#BC9746]/40`}
+            >
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#BC9746]">
+                {mbtiHub.formatLabel}
+              </p>
+              <h2 className="mt-2 text-lg font-semibold text-white">{mbtiHub.title}</h2>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-[#9CA3AF]">{mbtiHub.excerpt}</p>
+              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                {mbtiHub.takeaways.map((t) => (
+                  <li key={t} className="text-xs text-[#D1D5DB]">
+                    · {t}
+                  </li>
+                ))}
+              </ul>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#BC9746]">
+                {ui.readCard}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </span>
+            </Link>
+          </li>
           {pages.map((p) => (
             <li key={p.id} className="h-full">
               <Link

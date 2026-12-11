@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -42,8 +43,8 @@ function formatMinutesRemaining(remainingQuestions: number, t: (key: string, var
 }
 
 const QUIZ_SEO = {
-  title: "Questionnaire AEGIS",
-  description: "Diagnostic gratuit — 30 questions sur la façon dont vous décidez.",
+  title: "Diagnostic gratuit en 30 questions",
+  description: "Diagnostic gratuit — 30 questions sur la façon dont vous décidez sous pression.",
 } as const;
 
 export default function PublicAssessmentFlow() {
@@ -162,6 +163,10 @@ export default function PublicAssessmentFlow() {
         startedAt: session.startedAt,
       });
       guardian?.markQuizComplete();
+      // Fire-and-forget: schedule password setup email even if the tab closes mid-transition.
+      void supabase.functions.invoke("guest-account-invite", {
+        body: { locale: isFR ? "fr" : "en", resend: false },
+      });
       navigate("/visitor/report", { replace: true });
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);

@@ -20,6 +20,7 @@ import { useDeepDiveProfile } from "../hooks/useDeepDiveProfile";
 import { buildUserReport } from "../domain/sampleProfile";
 import { exportDeepDiveVisualPdf, exportDeepDivePng } from "../services/exportDeepDiveScreenshot";
 import VisitorPostQuizOffers from "@/components/visitor/VisitorPostQuizOffers";
+import GuestAccountInviteCard from "@/components/visitor/GuestAccountInviteCard";
 
 export default function VisitorDeepDiveReport() {
   const { user } = useAuth();
@@ -235,7 +236,8 @@ export default function VisitorDeepDiveReport() {
       </div>
 
       {!loading && !error && profile ? (
-        <div data-export-hide className="p-0 sm:p-1">
+        <div data-export-hide className="space-y-6 p-0 sm:p-1">
+          <GuestAccountInviteCard />
           <VisitorPostQuizOffers surface="report" showDeepDiveLink />
         </div>
       ) : null}

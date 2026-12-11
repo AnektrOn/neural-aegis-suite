@@ -9,6 +9,7 @@ export default function PublicFooter() {
     { to: "/tools", label: isFR ? "Outils décisionnels" : "Decision tools" },
     { to: "/blog", label: "Blog" },
     { to: "/comparatifs", label: isFR ? "Comparatifs" : "Comparisons" },
+    { to: "/mbti-alternative", label: isFR ? "Alternative au MBTI" : "MBTI alternative" },
     { to: "/pricing", label: isFR ? "Tarifs" : "Pricing" },
     { to: "/legal/mentions", label: isFR ? "Mentions légales" : "Legal notice" },
     { to: "/legal/terms", label: isFR ? "Conditions générales" : "Terms & Conditions" },
