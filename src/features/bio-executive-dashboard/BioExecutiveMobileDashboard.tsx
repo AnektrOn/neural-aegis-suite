@@ -16,6 +16,7 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import { MobileAppDockBar } from "@/components/MobileAppDockBar";
 import { moodSeriesToPolyline, scoreTrendToPolyline } from "./bioSparkline";
 import { BioExecutiveSignalBanner } from "./BioExecutiveActionTiles";
+import { DashboardMobileActionCarousel } from "./DashboardMobileActionCarousel";
 import { BIO_EXECUTIVE_CAROUSEL_SLOTS } from "./bioExecutiveTiles";
 import { BioExecutiveDesktopTilesGrid, renderBioExecutiveDesktopTile } from "./BioExecutiveDesktopTileGrid";
 import { BioExecutiveLandscapeSplitTiles } from "./BioExecutiveLandscapeSplitTiles";
@@ -81,6 +82,7 @@ export type BioExecutiveMobileDashboardProps = {
   immersiveAppShell?: boolean;
   /** Progressive disclosure: metrics carousel from 40%, habits bento from 60% (mobile). */
   maturityCompletionScore?: number;
+  showAssessmentPrompt?: boolean;
 };
 
 export function BioExecutiveMobileDashboard({
@@ -99,6 +101,7 @@ export function BioExecutiveMobileDashboard({
   exocortexUi = null,
   immersiveAppShell = false,
   maturityCompletionScore = 100,
+  showAssessmentPrompt = false,
 }: BioExecutiveMobileDashboardProps) {
   const { locale, t } = useLanguage();
   const heroLocale = locale === "fr" ? "fr" : "en";
@@ -246,7 +249,7 @@ export function BioExecutiveMobileDashboard({
     });
   }, []);
 
-  useBioExecutiveCarouselPointer(carouselRef, heroPreviewStackedChrome);
+  useBioExecutiveCarouselPointer(carouselRef, !desktopLayout || heroPreviewStackedChrome);
 
   useEffect(() => {
     if (!heroPreviewStackedChrome) return;
@@ -368,6 +371,10 @@ export function BioExecutiveMobileDashboard({
         ? "var(--bio-glow-heart)"
         : "var(--bio-glow-solar)";
 
+  const mobileProdSnap = immersiveAppShell && !desktopLayout && !heroLabEnabled;
+  const mobileSnapSectionClass =
+    "member-mobile-snap-section member-mobile-snap-section--fill max-lg:box-border max-lg:px-3 max-lg:py-4";
+
   return (
     <div
       className={cn(
@@ -396,7 +403,7 @@ export function BioExecutiveMobileDashboard({
           embedInFrame ? "max-w-[1440px] mx-auto rounded-[28px] sm:rounded-[36px] aegis-bio-exec-lab__embed-shadow" : "rounded-none border-0 shadow-none",
           heroPreviewSplitChrome && "aegis-bio-exec-lab__frame--preview-split max-w-none mx-0",
           desktopLayout && !embedInFrame && !immersiveAppShell && "lg:max-w-[1480px] lg:mx-auto lg:my-4 lg:rounded-[32px] lg:border lg:border-[color:var(--bio-frame-border)] lg:shadow-[0_28px_90px_hsl(var(--foreground)/0.07)]",
-          immersiveAppShell && !embedInFrame && "w-full max-w-none rounded-none border-0 shadow-none lg:h-[100dvh] lg:min-h-[100dvh] lg:mx-0 lg:my-0",
+          immersiveAppShell && !embedInFrame && "w-full max-w-none overflow-x-clip rounded-none border-0 shadow-none lg:h-[100dvh] lg:min-h-[100dvh] lg:mx-0 lg:my-0",
         )}
       >
         {!immersiveAppShell || heroLabEnabled ? (
@@ -467,12 +474,14 @@ export function BioExecutiveMobileDashboard({
         >
           <div
             ref={heroColumnRef}
+            {...(mobileProdSnap ? { "data-member-snap-section": "" } : {})}
             className={cn(
               "aegis-bio-exec-lab__column aegis-bio-exec-lab__desktop-hero flex flex-col justify-between relative overflow-hidden lg:overflow-visible border-b lg:border-b-0 lg:border-r",
               !heroOverlayBackdropActive && "isolate",
               heroOverlayBackdropActive && "aegis-bio-exec-lab__desktop-hero--overlay-backdrop",
               desktopLayout ? (heroPreviewSplitChrome ? "col-span-5" : "lg:col-span-7") : "lg:col-span-5",
               heroPreviewSplitChrome && "min-h-0 h-full lg:overflow-hidden lg:mb-0",
+              mobileProdSnap && mobileSnapSectionClass,
             )}
           >
             <div
@@ -527,7 +536,9 @@ export function BioExecutiveMobileDashboard({
                   immersiveAppShell && desktopLayout
                     ? "my-0 min-h-[min(62dvh,640px)] h-full lg:min-h-0"
                     : immersiveAppShell && !desktopLayout
-                      ? "my-0 max-lg:min-h-0"
+                      ? mobileProdSnap
+                        ? "my-0 max-lg:min-h-[min(48dvh,380px)] max-lg:flex-1"
+                        : "my-0 max-lg:min-h-0"
                       : "my-1 sm:my-6 min-h-[290px] sm:min-h-[380px]",
                   heroPreviewStackedChrome && "aegis-bio-exec-lab__hero-stage--preview-compact",
                   heroPreviewSplitChrome && "aegis-bio-exec-lab__hero-stage--preview-split min-h-0 sm:min-h-0",
@@ -653,6 +664,7 @@ export function BioExecutiveMobileDashboard({
                     desktopLayout ? "lg:col-span-5" : "lg:col-span-4",
                   ),
               heroPreviewStackedChrome && "aegis-bio-exec-lab__content-column--preview-compact",
+              mobileProdSnap && "max-lg:gap-0 max-lg:p-0",
             )}
           >
             {heroPreviewSplitChrome ? (
@@ -662,11 +674,19 @@ export function BioExecutiveMobileDashboard({
             ) : (
             <>
             <div
+              {...(mobileProdSnap ? { "data-member-snap-section": "" } : {})}
+              className={cn(
+                mobileProdSnap && mobileSnapSectionClass,
+                mobileProdSnap && "member-mobile-snap-feed__metrics",
+              )}
+            >
+            <div
               className={cn(
                 "aegis-bio-exec-lab__metrics-deck flex flex-col min-h-0",
                 heroPreviewStackedChrome
                   ? "aegis-bio-exec-lab__metrics-deck--preview flex-1 gap-1 min-h-0"
                   : "gap-3",
+                mobileProdSnap && "member-mobile-snap-section__body flex-1 justify-center",
               )}
             >
             {desktopLayout && !heroPreviewStackedChrome && !heroPreviewSplitChrome ? (
@@ -685,7 +705,7 @@ export function BioExecutiveMobileDashboard({
             {showMetricsCarousel && (!desktopLayout || heroPreviewStackedChrome) ? (
             <div
               className={cn(
-                "aegis-bio-exec-lab__metrics-carousel-shell relative min-h-0 min-w-0",
+                "aegis-bio-exec-lab__metrics-carousel-shell relative min-h-0 min-w-0 max-w-full overflow-x-clip",
                 heroPreviewStackedChrome &&
                   "aegis-bio-exec-lab__metrics-carousel-shell--preview flex min-h-0 flex-1 flex-col",
               )}
@@ -693,7 +713,7 @@ export function BioExecutiveMobileDashboard({
               <div
                 ref={carouselRef}
                 className={cn(
-                  "aegis-bio-exec-lab__lab-mobile-carousel flex flex-row flex-nowrap gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1 -mx-3 px-3 sm:mx-0 sm:px-0 min-w-0 touch-pan-x cursor-grab active:cursor-grabbing",
+                  "aegis-bio-exec-lab__lab-mobile-carousel flex flex-row flex-nowrap gap-3 overflow-x-auto overscroll-x-contain snap-x snap-mandatory pb-1 px-0.5 min-w-0 max-w-full touch-pan-x cursor-grab active:cursor-grabbing",
                   !heroPreviewStackedChrome && "lg:hidden",
                   heroPreviewStackedChrome &&
                     "aegis-bio-exec-lab__lab-mobile-carousel--preview mx-0 min-h-0 flex-1 self-stretch px-1.5 pb-0",
@@ -760,6 +780,7 @@ export function BioExecutiveMobileDashboard({
             </div>
             ) : null}
             </div>
+            </div>
 
             {desktopLayout && !heroPreviewStackedChrome ? (
               <div className="aegis-bio-exec-lab__lab-desktop-tiles flex flex-col gap-4">
@@ -789,7 +810,15 @@ export function BioExecutiveMobileDashboard({
               </div>
             ) : null}
 
-            {showHabitsBentoGrid && !desktopLayout ? (
+            {!desktopLayout ? (
+            <div
+              {...(mobileProdSnap ? { "data-member-snap-section": "" } : {})}
+              className={cn(
+                mobileProdSnap && mobileSnapSectionClass,
+                mobileProdSnap && "member-mobile-snap-feed__actions gap-3",
+              )}
+            >
+            {showHabitsBentoGrid ? (
             <div className="grid grid-cols-2 lg:grid-cols-2 gap-2.5 lg:gap-4">
               <div className="aegis-bio-exec-lab__bento aegis-bio-exec-lab__bento-habits aegis-bio-exec-lab__shell-bento-card col-span-1 rounded-[22px] sm:rounded-[24px] p-3.5 sm:p-4 relative overflow-hidden flex flex-col justify-between shadow-sm transition-all duration-500">
                 <div className="flex items-center justify-between text-xs aegis-bio-exec-lab__bento-subtle">
@@ -900,6 +929,14 @@ export function BioExecutiveMobileDashboard({
                   </NavLink>
                 </div>
               </div>
+            </div>
+            ) : null}
+
+              <DashboardMobileActionCarousel
+                viewModel={viewModel}
+                showAssessmentPrompt={showAssessmentPrompt}
+                className="mt-1"
+              />
             </div>
             ) : null}
             </>

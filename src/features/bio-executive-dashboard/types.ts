@@ -27,6 +27,7 @@ export type BioExecutivePulseCardTile = {
   title: string;
   isNew: boolean;
   addedLabel: string;
+  principleCode?: string;
 };
 
 export type BioExecutiveToolboxInbox = {

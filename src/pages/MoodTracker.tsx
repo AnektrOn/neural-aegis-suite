@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useLayoutEffect } from "react";
+import { scrollMemberMainToTop } from "@/layouts/useMemberMainScroll";
 import { motion, AnimatePresence } from "framer-motion";
 import { Brain, Moon, Flame, UtensilsCrossed, Plus, Minus, Sparkles, TrendingUp, CheckCircle2 } from "lucide-react";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip } from "recharts";
@@ -59,6 +60,18 @@ export default function MoodTracker() {
   const [loading, setLoading] = useState(false);
   const isMobile = useIsMobile();
   const [mobileTab, setMobileTab] = useState<"log" | "trends">("log");
+  useLayoutEffect(() => {
+    scrollMemberMainToTop();
+    const raf = requestAnimationFrame(() => {
+      scrollMemberMainToTop();
+      document.getElementById("mood-mobile-tabs")?.scrollIntoView({ block: "start" });
+    });
+    const timer = window.setTimeout(() => scrollMemberMainToTop(), 100);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const mainDialSize = isMobile ? 144 : 168;
   const satelliteDialSize = isMobile ? 108 : 124;
@@ -109,7 +122,7 @@ export default function MoodTracker() {
   const consistencyPct = Math.round((recordedEntries.length / 7) * 100);
 
   const leftPane = (
-    <div className="flex flex-col gap-4 h-full justify-between">
+    <div className="flex flex-col gap-4 h-full justify-start">
       {/* Header */}
       <div>
         <p className="font-cinzel text-[10.5px] font-semibold tracking-[0.24em] uppercase text-[#9e7828] dark:text-[#c9a24b] mb-1.5">
@@ -130,7 +143,7 @@ export default function MoodTracker() {
           <div className="flex items-center gap-1.5 mb-2">
             <Brain size={16} strokeWidth={1.5} className="text-[#c9a24b]" />
             <span className="font-cinzel text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[#c9a24b]">
-              {t("mood.label")} · Valence
+              {t("mood.dialKicker")}
             </span>
           </div>
           <RadialSlider
@@ -424,10 +437,13 @@ export default function MoodTracker() {
   );
 
   return (
-    <MemberPageScaffold width="wide" viewport className="min-w-0 overflow-x-hidden">
-      {/* Mobile-only Segmented Bar (<lg) */}
-      <div className="lg:hidden px-4 pt-3 pb-1">
-        <div className="flex items-center justify-between gap-1 p-1 rounded-xl bg-black/40 border border-white/10 backdrop-blur-md member-top-dock-margin-end">
+    <MemberPageScaffold width="wide" className="min-w-0 overflow-x-clip !px-0 lg:px-6">
+      {/* Mobile-only Segmented Bar (<lg) — sticky under top dock */}
+      <div
+        id="mood-mobile-tabs"
+        className="lg:hidden sticky top-0 z-30 border-b border-border/20 bg-bg-base/95 px-4 pt-2 pb-2 backdrop-blur-md"
+      >
+        <div className="flex w-full items-center justify-between gap-1 p-1 rounded-xl bg-black/40 border border-white/10 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setMobileTab("log")}
@@ -470,9 +486,8 @@ export default function MoodTracker() {
       </div>
 
       {/* Mobile Active Views (<lg) */}
-      <div className="lg:hidden px-4 pb-6">
-        {mobileTab === "log" && <div className="pt-2">{leftPane}</div>}
-        {mobileTab === "trends" && <div className="pt-2">{rightPane}</div>}
+      <div className="lg:hidden px-4 pb-6 pt-3">
+        {mobileTab === "log" ? leftPane : rightPane}
       </div>
     </MemberPageScaffold>
   );

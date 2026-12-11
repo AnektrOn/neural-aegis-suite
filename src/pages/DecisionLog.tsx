@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useMemberMainScrollOnChange } from "@/layouts/useMemberMainScroll";
 import { motion, AnimatePresence } from "framer-motion";
 import { Target, CheckCircle2, CalendarClock } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -76,9 +77,10 @@ export default function DecisionLog() {
     updateStatusMutation,
   } = useDecisionJournal(user?.id, statusLabels, dateLocale);
 
-  const [activeTab, setActiveTab] = useState<TabId>("dashboard");
+  const [activeTab, setActiveTab] = useState<TabId>(isMobile ? "journal" : "dashboard");
   const [filter, setFilter] = useState<FilterId>("pending");
   const [showQuickForm, setShowQuickForm] = useState(!isMobile);
+  useMemberMainScrollOnChange([activeTab]);
 
   const [confirmModal, setConfirmModal] = useState<{
     open: boolean;
@@ -359,7 +361,7 @@ export default function DecisionLog() {
     >
       {isMobile ? (
         <>
-          <header className="space-y-4 border-b border-border/30 pb-6">
+          <header className="sticky top-0 z-20 -mx-3 space-y-4 border-b border-border/30 bg-bg-base/95 px-3 pb-4 pt-1 backdrop-blur-md sm:-mx-5 sm:px-5">
             <MemberPageHeader
               kicker={t("decisions.cognitiveArchitecture")}
               title={t("decisions.journalTitle")}

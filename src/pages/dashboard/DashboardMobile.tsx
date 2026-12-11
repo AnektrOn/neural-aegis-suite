@@ -1,12 +1,9 @@
 import { useMemo } from "react";
+import { useDashboardPulsePreview } from "./useDashboardPulsePreview";
+import { useDashboardAssessmentPrompt } from "./useDashboardAssessmentPrompt";
 import { format } from "date-fns";
 import { fr, enUS } from "date-fns/locale";
-import { motion } from "framer-motion";
-import { Wrench } from "lucide-react";
-import { NavLink } from "react-router-dom";
 import QuickLogModal from "@/components/QuickLogModal";
-import { AssessmentCTA } from "@/features/archetype-assessment/components/AssessmentCTA";
-import PulseFeatureButton from "@/components/PulseFeatureButton";
 import { DashboardPriorityBanner } from "@/components/DashboardPriorityBanner";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { UserMaturityProfile } from "@/lib/userMaturity";
@@ -14,9 +11,10 @@ import type { AegisHealthScore } from "@/types/aegisHealth";
 import { buildBioExecutiveViewModel } from "@/features/bio-executive-dashboard/buildBioExecutiveViewModel";
 import { buildExocortexHeroUi } from "@/features/bio-executive-dashboard/bioExecutiveHeroPresentation";
 import { BioExecutiveMobileDashboard } from "@/features/bio-executive-dashboard/BioExecutiveMobileDashboard";
+import { MemberMobileSnapFeed } from "@/layouts/MemberMobileSnap";
 import { useBioExecutiveHero } from "@/features/bio-executive-dashboard/useBioExecutiveHero";
 import type { BioExecutiveHabitRow, BioExecutiveMoodVitals } from "@/features/bio-executive-dashboard/types";
-import { fadeUp, type MobileHabit, type WeeklyDigest } from "./dashboard-shared";
+import type { MobileHabit, WeeklyDigest } from "./dashboard-shared";
 
 export interface DashboardMobileProps {
   userId: string;
@@ -94,6 +92,9 @@ export function DashboardMobile(props: DashboardMobileProps) {
     desktopLayout = false,
   } = props;
 
+  const pulseCard = useDashboardPulsePreview(locale, props.userId);
+  const assessmentPrompt = useDashboardAssessmentPrompt(props.userId);
+
   const maturityCompletionScore = maturity?.completionScore ?? 0;
 
   const { heroData } = useBioExecutiveHero(desktopLayout ? props.userId : undefined);
@@ -138,6 +139,24 @@ export function DashboardMobile(props: DashboardMobileProps) {
     oldestDecisionDays,
     maxDecisionPriority,
     scoreTrendSparkline,
+    openDecisionItems: decisions.map((d) => ({
+      id: d.id,
+      name: d.name,
+      priority: d.priority,
+      ageDays: d.created_at
+        ? Math.max(0, Math.floor((Date.now() - new Date(d.created_at).getTime()) / 86400000))
+        : oldestDecisionDays,
+    })),
+    toolboxInbox: {
+      missing: toolboxTodo,
+      newer: 0,
+      favorites: 0,
+      nextItem:
+        toolboxTodo > 0
+          ? { id: toolboxFocusId ?? "toolbox-todo", title: t("dashboard.mobileToolboxTodo") }
+          : null,
+    },
+    pulseCard: pulseCard ?? undefined,
   });
 
   const aiTransparencyBody =
@@ -165,6 +184,7 @@ export function DashboardMobile(props: DashboardMobileProps) {
       exocortexUi={exocortexUi}
       immersiveAppShell
       maturityCompletionScore={maturityCompletionScore}
+      showAssessmentPrompt={!showWelcome && !showSetupBanner && assessmentPrompt}
     />
   );
 
@@ -195,8 +215,8 @@ export function DashboardMobile(props: DashboardMobileProps) {
     <div
       className={
         desktopLayout
-          ? "max-w-full p-0 pb-[calc(var(--mobile-dock-padding)+0.5rem)] lg:pb-[calc(var(--mobile-dock-padding)+1rem)]"
-          : "mobile-section-gap max-w-full pt-0 pb-4"
+          ? "max-w-full overflow-x-clip p-0 pb-[calc(var(--mobile-dock-padding)+0.5rem)] lg:pb-[calc(var(--mobile-dock-padding)+1rem)]"
+          : "mobile-section-gap max-w-full overflow-x-clip pt-0 pb-0 flex flex-col flex-1 min-h-0"
       }
     >
       <DashboardPriorityBanner
@@ -228,63 +248,10 @@ export function DashboardMobile(props: DashboardMobileProps) {
           <div className="skeleton h-[220px] rounded-2xl" />
         </div>
       ) : (
-        bioExecutiveLab
+        <MemberMobileSnapFeed variant="dashboard" className="min-h-0 flex-1">
+          {bioExecutiveLab}
+        </MemberMobileSnapFeed>
       )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 px-3 sm:px-4">
-        {toolboxTodo > 0 ? (
-          <motion.div {...fadeUp(0.04)} className="h-full">
-            <NavLink
-              to="/toolbox"
-              state={toolboxFocusId ? { openToolboxId: toolboxFocusId } : undefined}
-              className="dashboard-panel-interactive flex h-full min-h-[44px] items-center justify-between gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 no-underline"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 border border-primary/20">
-                  <Wrench size={18} className="text-primary" strokeWidth={1.5} aria-hidden />
-                </div>
-                <div className="min-w-0 text-left">
-                  <p className="font-barlow text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground/85">
-                    {t("dashboard.mobileToolboxTodo")}
-                  </p>
-                  <p className="font-barlow text-sm font-semibold text-foreground">
-                    {toolboxTodo} {t("toolbox.viewTodo").toLowerCase()}
-                  </p>
-                </div>
-              </div>
-              <span className="shrink-0 font-barlow text-[11px] uppercase tracking-wider text-primary font-medium">
-                {t("dashboard.mobileToolboxCta")} ›
-              </span>
-            </NavLink>
-          </motion.div>
-        ) : null}
-
-        {!loading && lastJournalEntry && (
-          <motion.div {...fadeUp(0.05)} className="h-full">
-            <NavLink
-              to="/journal"
-              className="dashboard-panel-interactive flex flex-col justify-between h-full rounded-2xl p-4 no-underline border border-border/20 bg-background/40"
-            >
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <p className="font-barlow text-[10.5px] font-medium uppercase tracking-[0.16em] text-muted-foreground/85">
-                  {t("dashboard.mobileLastEntry")}
-                </p>
-                <span className="font-mono text-[10px] tabular-nums text-muted-foreground/60">
-                  {timeAgoLabel(lastJournalEntry.created_at)}
-                </span>
-              </div>
-              <p className="line-clamp-2 font-cormorant text-[14px] font-light italic leading-snug text-muted-foreground">
-                &ldquo;{lastJournalEntry.content}&rdquo;
-              </p>
-            </NavLink>
-          </motion.div>
-        )}
-      </div>
-
-      <motion.div {...fadeUp(0.06)} className="px-3 sm:px-4 space-y-3">
-        <AssessmentCTA suppressIfOnboarding={showWelcome || showSetupBanner} />
-        <PulseFeatureButton className="w-full" />
-      </motion.div>
 
       <QuickLogModal open={showQuickLog} onClose={onQuickLogClose} />
     </div>

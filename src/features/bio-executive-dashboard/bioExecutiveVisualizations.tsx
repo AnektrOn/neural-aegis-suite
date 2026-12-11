@@ -316,6 +316,103 @@ type DecisionLoadVizProps = {
   load: number;
 };
 
+/** Journal — excerpt lines (dernière entrée). */
+export function JournalEntryViz({ lines = 4 }: { lines?: number }) {
+  const widths = [92, 78, 85, 62];
+  return (
+    <svg viewBox="0 0 200 72" className="w-full h-full overflow-visible opacity-95" aria-hidden>
+      <rect x="16" y="8" width="168" height="56" rx="6" fill="currentColor" fillOpacity={0.06} stroke="currentColor" strokeOpacity={0.18} strokeWidth="1" />
+      {Array.from({ length: lines }).map((_, i) => (
+        <line
+          key={i}
+          x1="28"
+          y1={22 + i * 12}
+          x2={28 + (widths[i] ?? 70)}
+          y2={22 + i * 12}
+          stroke="currentColor"
+          strokeOpacity={i === 0 ? 0.55 : 0.32}
+          strokeWidth={i === 0 ? 2 : 1.2}
+          strokeLinecap="round"
+        />
+      ))}
+      <circle cx="172" cy="54" r="2.5" fill="var(--bio-warm)" />
+    </svg>
+  );
+}
+
+/** Toolbox inbox — same bar language as habits bento. */
+export function ToolboxInboxViz({
+  pending,
+  slots = 5,
+}: {
+  pending: number;
+  slots?: number;
+}) {
+  const clampedPending = Math.max(0, pending);
+  const openSlots = Math.min(slots, clampedPending);
+
+  return (
+    <svg viewBox="0 0 120 80" className="w-full h-full overflow-visible opacity-95" aria-hidden>
+      {Array.from({ length: slots }).map((_, i) => {
+        const x = 8 + i * 22;
+        const isOpen = i < openSlots;
+        const height = isOpen ? 44 : 22;
+        return (
+          <g key={i}>
+            <rect
+              x={x}
+              y={70 - height}
+              width="14"
+              height={height}
+              rx="4"
+              fill="currentColor"
+              fillOpacity={isOpen ? 0.7 : 0.2}
+            />
+            <rect
+              x={x + 3}
+              y={70 - height - 8}
+              width="8"
+              height="5"
+              rx="1.5"
+              fill="currentColor"
+              fillOpacity={isOpen ? 0.45 : 0.12}
+            />
+          </g>
+        );
+      })}
+      <line x1="6" y1="76" x2="114" y2="76" stroke="currentColor" strokeOpacity={0.25} strokeWidth="1" />
+    </svg>
+  );
+}
+
+/** Pulse deck — stacked cards (not coherence rings). */
+export function PulseDeckViz({ layers = 3 }: { layers?: number }) {
+  return (
+    <svg viewBox="0 0 120 100" className="w-full max-h-[100px] overflow-visible opacity-95" aria-hidden>
+      {Array.from({ length: layers }).map((_, i) => {
+        const offset = (layers - 1 - i) * 6;
+        return (
+          <rect
+            key={i}
+            x={18 + offset}
+            y={14 + offset}
+            width="72"
+            height="58"
+            rx="8"
+            fill="currentColor"
+            fillOpacity={0.08 + i * 0.06}
+            stroke="currentColor"
+            strokeOpacity={0.35 + i * 0.12}
+            strokeWidth="1"
+          />
+        );
+      })}
+      <line x1="36" y1="38" x2="84" y2="38" stroke="currentColor" strokeOpacity={0.35} strokeWidth="1" />
+      <line x1="36" y1="50" x2="70" y2="50" stroke="var(--bio-warm)" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function DecisionLoadViz({ load }: DecisionLoadVizProps) {
   const selectedIdx = Math.min(8, Math.max(0, Math.round(load)));
 

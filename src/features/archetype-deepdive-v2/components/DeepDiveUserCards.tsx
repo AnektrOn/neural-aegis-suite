@@ -15,6 +15,13 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import {
   Sparkles, ShieldAlert, BookOpen, Compass, AlertTriangle, Flame,
   Clock, Play, Eye, RotateCcw,
 } from "lucide-react";
@@ -86,21 +93,28 @@ interface ArchetypeFlipCardProps {
   hideWatchOut?: boolean;
 }
 
-function ArchetypeFlipCard({
+export function ArchetypeFlipCard({
   archetype,
   rank,
   tagline,
   gives,
   watchOut,
   hideWatchOut = false,
-}: ArchetypeFlipCardProps) {
+  className,
+  fill,
+}: ArchetypeFlipCardProps & { className?: string; fill?: boolean }) {
   const { locale, t } = useLanguage();
   const [flipped, setFlipped] = useState(false);
   const a = ARCH_ACCENT[archetype] ?? DEFAULT_ACCENT;
 
   return (
     <div
-      className={`flip-card perspective-1200 cursor-pointer min-h-[340px] ${flipped ? "is-flipped" : ""}`}
+      className={cn(
+        "flip-card perspective-1200 cursor-pointer",
+        fill ? "h-full min-h-0" : "min-h-[340px]",
+        flipped && "is-flipped",
+        className,
+      )}
       onClick={() => setFlipped((f) => !f)}
       role="button"
       tabIndex={0}
@@ -112,7 +126,7 @@ function ArchetypeFlipCard({
         }
       }}
     >
-      <div className="flip-card-inner h-full min-h-[340px]">
+      <div className={cn("flip-card-inner h-full", !fill && "min-h-[340px]")}>
         {/* FRONT */}
         <div className="flip-face">
           <Card
@@ -186,6 +200,108 @@ function ArchetypeFlipCard({
 
 /* -------------------------------------------------------------------------- */
 
+function LightAllianceList({
+  blocks,
+  locale,
+  visitorResultMode,
+  primaryShadowTheme,
+}: {
+  blocks: SampleProfile["narrative"]["archetypeBlocks"];
+  locale: "fr" | "en";
+  visitorResultMode: boolean;
+  primaryShadowTheme: string;
+}) {
+  const { t } = useLanguage();
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const openBlock = blocks.find((b) => b.archetype === openKey) ?? null;
+
+  return (
+    <>
+      <p className="text-[10px] uppercase tracking-[0.22em] text-text-tertiary font-display mb-4">
+        {t("deepDive.lightAlliance")}
+      </p>
+      <ul className="space-y-2">
+        {blocks.map((b, i) => {
+          const a = ARCH_ACCENT[b.archetype] ?? DEFAULT_ACCENT;
+          return (
+            <li key={b.archetype}>
+              <button
+                type="button"
+                onClick={() => setOpenKey(b.archetype)}
+                className={cn(
+                  "flex w-full min-h-[48px] items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-left transition-colors",
+                  "hover:border-white/20 hover:bg-white/[0.06] active:scale-[0.99]",
+                )}
+              >
+                <span
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full border font-display text-xs",
+                    i === 0
+                      ? "border-[hsl(var(--aegis-warm)/0.45)] text-[hsl(var(--aegis-warm))] bg-[hsl(var(--aegis-warm-muted)/0.35)]"
+                      : "border-white/10 text-text-tertiary",
+                  )}
+                >
+                  {i + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="font-display text-sm tracking-[0.1em] uppercase text-text-primary truncate">
+                    {archLabel(b.archetype, locale)}
+                  </p>
+                  <p className="text-[11px] text-text-tertiary truncate">{b.tagline}</p>
+                </div>
+                <Badge variant="outline" className={cn("shrink-0 border-0 text-[10px]", a.chip)}>
+                  {RANK_LABEL[b.rank][locale]}
+                </Badge>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      {!visitorResultMode ? (
+        <div className="mt-5 pt-4 border-t border-white/10">
+          <p className="text-[10px] uppercase tracking-[0.2em] text-accent-warning/80 font-display mb-1">
+            {t("deepDive.dominantShadow")}
+          </p>
+          <p className="text-sm font-medium text-text-primary">{primaryShadowTheme}</p>
+        </div>
+      ) : null}
+
+      <Dialog open={!!openBlock} onOpenChange={(open) => !open && setOpenKey(null)}>
+        <DialogContent className="max-w-md border-white/10 bg-card/95 backdrop-blur-xl">
+          {openBlock ? (
+            <>
+              <DialogHeader>
+                <DialogTitle className="font-display text-lg tracking-[0.12em] uppercase">
+                  {archLabel(openBlock.archetype, locale)}
+                </DialogTitle>
+                <DialogDescription className="italic text-muted-foreground">
+                  {openBlock.tagline}
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4 pt-1">
+                <div>
+                  <p className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-text-tertiary">
+                    <Flame size={11} strokeWidth={1.5} /> {t("deepDive.whatItGives")}
+                  </p>
+                  <p className="text-sm leading-relaxed text-text-secondary">{openBlock.gives}</p>
+                </div>
+                {!visitorResultMode ? (
+                  <div className="border-t border-white/10 pt-3">
+                    <p className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-accent-warning/80">
+                      <AlertTriangle size={11} strokeWidth={1.5} /> {t("deepDive.watchOut")}
+                    </p>
+                    <p className="text-sm leading-relaxed text-text-secondary">{openBlock.watchOut}</p>
+                  </div>
+                ) : null}
+              </div>
+            </>
+          ) : null}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
 export function DeepDiveUserCards({
   profile,
   hidePractices = false,
@@ -257,45 +373,12 @@ export function DeepDiveUserCards({
         <Card className="neural-card overflow-hidden backdrop-blur-3xl bg-white/[0.04] border border-white/10 shadow-[0_0_60px_-30px_rgba(255,255,255,0.15)]">
           <div className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-0">
             <div className="relative p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10 bg-gradient-to-br from-[hsl(var(--aegis-warm-muted)/0.25)] to-transparent">
-              <p className="text-[10px] uppercase tracking-[0.22em] text-text-tertiary font-display mb-4">
-                {t("deepDive.lightAlliance")}
-              </p>
-              <ul className="space-y-3">
-                {n.archetypeBlocks.map((b, i) => {
-                  const a = ARCH_ACCENT[b.archetype] ?? DEFAULT_ACCENT;
-                  return (
-                    <li key={b.archetype} className="flex items-center gap-3">
-                      <span
-                        className={cn(
-                          "flex size-8 shrink-0 items-center justify-center rounded-full border font-display text-xs",
-                          i === 0
-                            ? "border-[hsl(var(--aegis-warm)/0.45)] text-[hsl(var(--aegis-warm))] bg-[hsl(var(--aegis-warm-muted)/0.35)]"
-                            : "border-white/10 text-text-tertiary",
-                        )}
-                      >
-                        {i + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-display text-sm tracking-[0.1em] uppercase text-text-primary truncate">
-                          {archLabel(b.archetype, locale)}
-                        </p>
-                        <p className="text-[11px] text-text-tertiary truncate">{b.tagline}</p>
-                      </div>
-                      <Badge variant="outline" className={cn("ml-auto shrink-0 border-0 text-[10px]", a.chip)}>
-                        {RANK_LABEL[b.rank][locale]}
-                      </Badge>
-                    </li>
-                  );
-                })}
-              </ul>
-              {!visitorResultMode ? (
-                <div className="mt-5 pt-4 border-t border-white/10">
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-accent-warning/80 font-display mb-1">
-                    {t("deepDive.dominantShadow")}
-                  </p>
-                  <p className="text-sm font-medium text-text-primary">{n.primaryShadowTheme}</p>
-                </div>
-              ) : null}
+              <LightAllianceList
+                blocks={n.archetypeBlocks}
+                locale={locale}
+                visitorResultMode={visitorResultMode}
+                primaryShadowTheme={n.primaryShadowTheme}
+              />
             </div>
 
             <div className="p-6 sm:p-8 space-y-4">

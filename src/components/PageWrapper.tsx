@@ -17,7 +17,7 @@ export function PageWrapper({
   return (
     <div
       className={cn(
-        memberShell && "min-h-[100dvh] w-full",
+        memberShell && "w-full flex flex-1 flex-col min-h-0",
         isMobile && !memberShell && "pb-3",
         className,
       )}

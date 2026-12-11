@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Sparkles, ArrowRight } from "lucide-react";
@@ -9,8 +10,10 @@ import { getLatestSubmittedSessionForUser } from "@/features/archetype-assessmen
 
 export function AssessmentCTA({
   suppressIfOnboarding = false,
+  className = "",
 }: {
   suppressIfOnboarding?: boolean;
+  className?: string;
 }) {
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -37,7 +40,7 @@ export function AssessmentCTA({
   if (done || suppressIfOnboarding) return null;
 
   return (
-    <Card className="p-5 backdrop-blur-3xl bg-card/40 border-border/40">
+    <Card className={cn("p-5 backdrop-blur-3xl bg-card/40 border-border/40", className)}>
       <div className="flex items-start gap-3">
         <Sparkles className="w-5 h-5 text-primary mt-1" />
         <div className="flex-1">

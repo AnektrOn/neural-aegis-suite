@@ -152,6 +152,7 @@ export default function Welcome() {
         t={t}
         onDashboard={goDashboard}
         onVoiceAgent={goVoiceAgent}
+        showVoiceAgent={!logosLoading && hasLogos}
       />
       <WelcomePostTourModals />
       <LogosAmbassadorOfferDialog open={logosOfferOpen} onOpenChange={setLogosOfferOpen} />

@@ -1,5 +1,7 @@
 import type { ReactNode, TouchEvent } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollMemberMainToTop } from "@/layouts/useMemberMainScroll";
 import { cn } from "@/lib/utils";
 import { PageWrapper } from "@/components/PageWrapper";
 import { MobileAppDockBar } from "@/components/MobileAppDockBar";
@@ -45,6 +47,12 @@ export function MemberAppShell({
 }: MemberAppShellProps) {
   const location = useLocation();
   const isDashboard = location.pathname === "/dashboard";
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!mobile) return;
+    scrollMemberMainToTop();
+  }, [location.pathname, mobile]);
 
   return (
     <div
@@ -55,8 +63,9 @@ export function MemberAppShell({
       )}
     >
       <main
+        ref={mainRef}
         className={cn(
-          mobile ? "mobile-main-scroll flex-1 overflow-y-auto" : "flex-1 min-h-0 overflow-y-auto",
+          mobile ? "mobile-main-scroll flex-1 overflow-y-auto overflow-x-clip max-w-full" : "flex-1 min-h-0 overflow-y-auto",
           mobile && !online && "mobile-main-scroll--offline",
           "px-0",
         )}

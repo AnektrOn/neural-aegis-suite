@@ -140,13 +140,13 @@ export default function Persona() {
     displayName,
   };
 
+  if (isMobile) {
+    return <PersonaProfileScreen {...screenProps} />;
+  }
+
   return (
     <div className="min-h-full bg-aegis-gradient">
-      {isMobile ? (
-        <PersonaProfileScreen {...screenProps} />
-      ) : (
-        <PersonaDesktopScreen {...screenProps} />
-      )}
+      <PersonaDesktopScreen {...screenProps} />
     </div>
   );
 }

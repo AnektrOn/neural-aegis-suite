@@ -37,7 +37,6 @@ export function getPersonaContent(profile: SampleProfile, displayName?: string) 
   const glimpseLine = n.strengths[0]
     ? n.strengths[0].replace(/\*\*(.+?)\*\*/g, "$1").slice(0, 160)
     : n.closingNarrativeUser.slice(0, 160);
-
   return {
     n,
     triad,
@@ -142,26 +141,35 @@ export function PersonaTriadStrip({
   profile,
   headingId,
   embedded,
+  fill,
 }: {
   profile: SampleProfile;
   headingId: string;
   embedded?: boolean;
+  /** Stretch cells to fill parent height (snap / bento). */
+  fill?: boolean;
 }) {
   const { locale, t } = useLanguage();
   const triad = profile.narrative.archetypeBlocks;
 
   return (
     <section
-      className={cn(!embedded && "aegis-dock-tile rounded-2xl p-4 sm:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.3)]")}
+      className={cn(
+        !embedded && "aegis-dock-tile rounded-2xl p-4 sm:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.3)]",
+        fill && "flex h-full min-h-0 flex-col",
+      )}
       aria-labelledby={headingId}
     >
       <p
         id={headingId}
-        className="mb-3 font-cinzel text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9e7828] dark:text-[#c9a24b]"
+        className={cn(
+          "font-cinzel text-[10px] font-semibold uppercase tracking-[0.22em] text-[#9e7828] dark:text-[#c9a24b] shrink-0",
+          fill ? "mb-2" : "mb-3",
+        )}
       >
         {t("persona.glimpse.triad")}
       </p>
-      <div className="flex gap-2 sm:gap-3">
+      <div className={cn("flex gap-2 sm:gap-3", fill && "min-h-0 flex-1")}>
         {triad.map((b) => {
           const th = themeFor(b.archetype);
           const Icon = th.icon;
@@ -170,14 +178,37 @@ export function PersonaTriadStrip({
           return (
             <div
               key={b.archetype}
-              className="flex flex-1 flex-col items-center gap-1 rounded-xl border border-white/10 bg-black/25 px-2 py-3 min-h-[80px] justify-center"
+              className={cn(
+                "flex flex-1 flex-col items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-black/25 px-2",
+                fill ? "h-full min-h-0 py-4" : "min-h-[5.5rem] py-3",
+              )}
+              style={
+                fill
+                  ? {
+                      borderColor: `color-mix(in srgb, ${th.color} 35%, transparent)`,
+                      background: `color-mix(in srgb, ${th.color} 10%, transparent)`,
+                    }
+                  : undefined
+              }
             >
-              <Icon size={18} strokeWidth={1.25} style={{ color: th.color }} aria-hidden />
-              <span className="font-cinzel text-[9px] font-semibold uppercase tracking-wider text-center text-foreground/90 leading-tight sm:text-[10px]">
+              <Icon size={fill ? 28 : 18} strokeWidth={1.25} style={{ color: th.color }} aria-hidden />
+              <span
+                className={cn(
+                  "font-cinzel font-semibold uppercase tracking-wider text-center text-foreground/90 leading-tight",
+                  fill ? "text-[11px]" : "text-[9px] sm:text-[10px]",
+                )}
+              >
                 {archName(b.archetype, locale)}
               </span>
               {pct !== null ? (
-                <span className="font-cormorant text-base font-light tabular-nums text-[#c9a24b]">{pct}%</span>
+                <span
+                  className={cn(
+                    "font-cormorant font-light tabular-nums text-[#c9a24b]",
+                    fill ? "text-3xl leading-none" : "text-base",
+                  )}
+                >
+                  {pct}%
+                </span>
               ) : null}
             </div>
           );

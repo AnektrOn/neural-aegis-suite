@@ -5,12 +5,15 @@ import { MemberPageScaffold } from "@/layouts/MemberPageScaffold";
 import { MemberPageHeader } from "@/components/ui/MemberPageHeader";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { PersonaPortraitLibrary } from "@/features/persona/components/PersonaPortraitLibrary";
+import { PersonaPortraitsMobileSnap } from "@/features/persona/components/PersonaPortraitsMobileSnap";
 import { usePersonaPortraitLenses } from "@/features/persona/hooks/usePersonaPortraitLenses";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function PersonaPortraits() {
   const { t, locale } = useLanguage();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const isMobile = useIsMobile();
   const isFR = locale === "fr";
   const initialLensId = searchParams.get("lens") ?? undefined;
 
@@ -94,6 +97,22 @@ export default function PersonaPortraits() {
   }
 
   const publishedCount = portraitLenses.filter((l) => l.status === "ready" || l.status === "partial").length;
+
+  if (isMobile) {
+    return (
+      <PersonaPortraitsMobileSnap
+        lenses={portraitLenses}
+        profile={profile}
+        v4Analysis={v4Analysis}
+        taoSummary={taoSummary}
+        taoParts={taoParts}
+        displayName={displayName}
+        initialLensId={initialLensId}
+        loading={portraitsLoading}
+        clinicalReports={clinicalReports}
+      />
+    );
+  }
 
   return (
     <MemberPageScaffold width="full" bleed className="space-y-4 pb-10">

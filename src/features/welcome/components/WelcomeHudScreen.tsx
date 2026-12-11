@@ -10,6 +10,8 @@ interface WelcomeHudScreenProps {
   t: (key: string, vars?: Record<string, string>) => string;
   onDashboard: () => void;
   onVoiceAgent: () => void;
+  /** LOGOS / Aegis+ voice entitlement — hide CTA for Solo freemium. */
+  showVoiceAgent?: boolean;
 }
 
 export function WelcomeHudScreen({
@@ -17,6 +19,7 @@ export function WelcomeHudScreen({
   t,
   onDashboard,
   onVoiceAgent,
+  showVoiceAgent = false,
 }: WelcomeHudScreenProps) {
   const { fadeUp } = useAegisMotion();
   const { locale, setLocale } = useLanguage();
@@ -87,14 +90,16 @@ export function WelcomeHudScreen({
                 aria-hidden
               />
             </button>
-            <button
-              type="button"
-              onClick={onVoiceAgent}
-              className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-5 py-2.5 font-display text-[10px] uppercase tracking-[0.22em] text-primary backdrop-blur-sm transition-colors duration-200 hover:border-primary/40 hover:bg-primary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <Mic size={12} strokeWidth={1.75} className="opacity-80" aria-hidden />
-              {t("welcome.choice.voiceAgentCta")}
-            </button>
+            {showVoiceAgent ? (
+              <button
+                type="button"
+                onClick={onVoiceAgent}
+                className="group inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-5 py-2.5 font-display text-[10px] uppercase tracking-[0.22em] text-primary backdrop-blur-sm transition-colors duration-200 hover:border-primary/40 hover:bg-primary/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <Mic size={12} strokeWidth={1.75} className="opacity-80" aria-hidden />
+                {t("welcome.choice.voiceAgentCta")}
+              </button>
+            ) : null}
           </div>
         </footer>
       </div>

@@ -1,4 +1,5 @@
 import { useState, useMemo } from "react";
+import { useMemberMainScrollOnChange } from "@/layouts/useMemberMainScroll";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -23,7 +24,6 @@ import {
   practicesHubTileDataLine,
   practicesHubTileMetric,
 } from "@/features/practices-hub/practicesHubTileCopy";
-import { PracticesHubArmillary } from "@/features/practices-hub/components/PracticesHubArmillary";
 import { cn } from "@/lib/utils";
 
 export default function PracticesHub() {
@@ -31,6 +31,7 @@ export default function PracticesHub() {
   const navigate = useNavigate();
   const { stats, loading, dailyScore } = usePracticesHubData();
   const [mobileTab, setMobileTab] = useState<"stations" | "cadence">("stations");
+  useMemberMainScrollOnChange([mobileTab]);
 
   const scoreMain = useMemo(() => {
     if (loading || !dailyScore) return "…";
@@ -74,7 +75,7 @@ export default function PracticesHub() {
   }, [t]);
 
   const leftPane = (
-    <div className="flex flex-col gap-5 h-full justify-between">
+    <div className="flex flex-col gap-5 h-full justify-start">
       {/* Header */}
       <div>
         <p className="font-cinzel text-[10.5px] font-semibold tracking-[0.26em] uppercase text-[#9e7828] dark:text-[#c9a24b] mb-1.5">
@@ -112,18 +113,14 @@ export default function PracticesHub() {
               : "text-muted-foreground hover:text-foreground",
           )}
         >
-          {t("hub.cadenceSphere")}
+          {t("hub.dailyCadenceScore")}
         </button>
       </div>
 
       {/* Armillary Visual Stage & Daily Score */}
       <div className={cn("space-y-4 flex-1 flex flex-col justify-between", mobileTab !== "cadence" && "hidden lg:flex", "pb-[calc(var(--mobile-dock-padding,5rem)+1.5rem)] lg:pb-0")}>
-        <div className="aegis-dock-tile relative rounded-2xl overflow-hidden h-[230px] sm:h-[270px] flex flex-col justify-end p-5 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
-          <div className="absolute inset-0 pointer-events-none opacity-85">
-            <PracticesHubArmillary className="w-full h-full" />
-          </div>
-
-          <div className="relative z-10 p-4 rounded-xl backdrop-blur-md bg-black/35 border border-white/10 flex items-center justify-between">
+        <div className="aegis-dock-tile relative rounded-2xl overflow-hidden p-4 sm:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+          <div className="flex items-center justify-between gap-3">
             <div>
               <p className="font-cinzel text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
                 {t("hub.dailyCadenceScore")}

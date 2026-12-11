@@ -1,10 +1,13 @@
-import { ArrowUpRight, ChevronRight, MessageSquare, Sparkles, Wrench } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { ArrowUpRight, ChevronRight, MessageSquare } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { BioExecutiveViewModel } from "./types";
 import { BioExecutivePreviewTileDots, type PreviewSlideChrome } from "./BioExecutivePreviewTileDots";
 import { mergeCarouselSlideArticleProps } from "./bioExecutiveCarouselSlide";
+import { JournalEntryViz, PulseDeckViz, ScoreViz, ToolboxInboxViz } from "./bioExecutiveVisualizations";
+import { SacredGeometry } from "@/features/aegis-pulse/components/SacredGeometry";
+import type { RunePrincipleCode } from "@/features/aegis-pulse/domain/types";
 
 type ActionTileProps = {
   viewModel: BioExecutiveViewModel;
@@ -104,28 +107,36 @@ export function BioExecutivePulseActionTile({ viewModel, className, slideProps, 
   return (
     <article
       {...mergeCarouselSlideArticleProps(slideProps)}
-      className={actionTileClass("aegis-bio-exec-lab__color-tile--pulse min-h-[148px]", className)}
+      className={actionTileClass("aegis-bio-exec-lab__color-tile--pulse min-h-[210px]", className)}
     >
       <div className="z-10 flex items-center justify-between aegis-bio-exec-lab__type-body opacity-90">
         <span className="font-medium">{t("bioExec.pulseOfTheDay")}</span>
-        <Sparkles size={14} className="opacity-80" aria-hidden />
+        {card?.isNew ? (
+          <span className="rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-2 py-0.5 aegis-bio-exec-lab__type-label-caps">
+            {t("bioExec.newBadge")}
+          </span>
+        ) : null}
       </div>
 
       {card ? (
-        <>
-          <div className="z-10 mt-2 flex flex-wrap items-center gap-2">
-            {card.isNew ? (
-              <span className="rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-2 py-0.5 aegis-bio-exec-lab__type-label-caps">
-                {t("bioExec.newBadge")}
-              </span>
-            ) : null}
-            <span className="aegis-bio-exec-lab__type-label opacity-70">{card.addedLabel}</span>
-          </div>
-          <p className="z-10 mt-2 line-clamp-3 aegis-bio-exec-lab__type-body font-medium leading-snug">{card.title}</p>
-        </>
+        <p className="z-10 mt-1 line-clamp-2 aegis-bio-exec-lab__type-body text-[15px] font-medium leading-snug">{card.title}</p>
       ) : (
-        <p className="z-10 my-auto aegis-bio-exec-lab__type-label opacity-75">{t("bioExec.noCardsToday")}</p>
+        <p className="z-10 mt-1 aegis-bio-exec-lab__type-label opacity-75">{t("bioExec.noCardsToday")}</p>
       )}
+
+      <div className="relative z-0 flex flex-1 items-center justify-center py-1 min-h-[72px]" aria-hidden>
+        {card?.principleCode ? (
+          <div className="h-[88px] w-[88px]">
+            <SacredGeometry type={card.principleCode as RunePrincipleCode} glowIntensity={0.85} />
+          </div>
+        ) : (
+          <PulseDeckViz />
+        )}
+      </div>
+
+      {card ? (
+        <p className="z-10 aegis-bio-exec-lab__type-label opacity-70 line-clamp-1">{card.addedLabel}</p>
+      ) : null}
 
       <NavLink
         to="/pulse"
@@ -133,6 +144,41 @@ export function BioExecutivePulseActionTile({ viewModel, className, slideProps, 
       >
         <span>{t("bioExec.openDeck")}</span>
         <ChevronRight size={14} />
+      </NavLink>
+      {previewSlideChrome ? <BioExecutivePreviewTileDots {...previewSlideChrome} /> : null}
+    </article>
+  );
+}
+
+export function BioExecutiveJournalActionTile({ viewModel, className, slideProps, previewSlideChrome }: ActionTileProps) {
+  const { t } = useLanguage();
+  const snippet = viewModel.journalSnippet?.trim();
+
+  return (
+    <article
+      {...mergeCarouselSlideArticleProps(slideProps)}
+      className={actionTileClass("aegis-bio-exec-lab__color-tile--sessions min-h-[210px]", className)}
+    >
+      <div className="z-10 aegis-bio-exec-lab__type-body opacity-90">
+        <span className="font-medium">{t("dashboard.mobileLastEntry")}</span>
+      </div>
+
+      {snippet ? (
+        <p className="z-10 mt-1 line-clamp-2 aegis-bio-exec-lab__type-body font-medium leading-snug">« {snippet} »</p>
+      ) : (
+        <p className="z-10 mt-1 aegis-bio-exec-lab__type-label opacity-75">{t("bioExec.inboxClear")}</p>
+      )}
+
+      <div className="relative z-0 flex flex-1 items-center justify-center py-1 min-h-[64px] max-h-[72px]" aria-hidden>
+        <JournalEntryViz lines={snippet ? 4 : 3} />
+      </div>
+
+      <NavLink
+        to="/journal"
+        className="z-10 mt-2 inline-flex min-h-[44px] items-center gap-1 aegis-bio-exec-lab__type-label font-semibold aegis-bio-exec-lab__accent-text no-underline"
+      >
+        <span>{t("bioExec.openAction")}</span>
+        <ArrowUpRight size={14} />
       </NavLink>
       {previewSlideChrome ? <BioExecutivePreviewTileDots {...previewSlideChrome} /> : null}
     </article>
@@ -147,18 +193,21 @@ export function BioExecutiveToolboxActionTile({ viewModel, className, slideProps
   return (
     <article
       {...mergeCarouselSlideArticleProps(slideProps)}
-      className={actionTileClass("aegis-bio-exec-lab__color-tile--toolbox min-h-[148px]", className)}
+      className={actionTileClass("aegis-bio-exec-lab__color-tile--toolbox min-h-[210px]", className)}
     >
-      <div className="z-10 flex items-center justify-between aegis-bio-exec-lab__type-body opacity-90">
+      <div className="z-10 aegis-bio-exec-lab__type-body opacity-90">
         <span className="font-medium">Toolbox</span>
-        <Wrench size={14} className="opacity-80" aria-hidden />
       </div>
 
-      <p className="z-10 mt-2 line-clamp-2 aegis-bio-exec-lab__type-body font-medium">
+      <p className="z-10 mt-1 line-clamp-2 aegis-bio-exec-lab__type-body font-medium">
         {nextTitle ?? (inbox.missing > 0 ? t("bioExec.pendingToolsCount", { count: inbox.missing }) : t("bioExec.inboxClear"))}
       </p>
 
-      <div className="z-10 mt-2 flex flex-wrap gap-x-2 gap-y-1 aegis-bio-exec-lab__type-label opacity-75">
+      <div className="relative z-0 flex flex-1 items-center justify-center py-1 min-h-[64px] max-h-[72px]" aria-hidden>
+        <ToolboxInboxViz pending={inbox.missing} />
+      </div>
+
+      <div className="z-10 flex flex-wrap gap-x-2 gap-y-1 aegis-bio-exec-lab__type-label opacity-75">
         <span>{t("bioExec.inboxNew", { count: inbox.newer })}</span>
         <span>·</span>
         <span>{t("bioExec.inboxPending", { count: inbox.missing })}</span>
@@ -173,6 +222,41 @@ export function BioExecutiveToolboxActionTile({ viewModel, className, slideProps
         <span>{t("bioExec.openAction")}</span>
         <ArrowUpRight size={14} />
       </NavLink>
+      {previewSlideChrome ? <BioExecutivePreviewTileDots {...previewSlideChrome} /> : null}
+    </article>
+  );
+}
+
+export function BioExecutiveAssessmentActionTile({
+  className,
+  slideProps,
+  previewSlideChrome,
+}: {
+  className?: string;
+  slideProps?: { "data-bento-slide"?: number };
+  previewSlideChrome?: PreviewSlideChrome;
+}) {
+  const { t } = useLanguage();
+
+  return (
+    <article
+      {...mergeCarouselSlideArticleProps(slideProps)}
+      className={actionTileClass("aegis-bio-exec-lab__color-tile--amber min-h-[210px] aegis-bio-exec-lab__color-tile--vivid", className)}
+    >
+      <div className="z-10 aegis-bio-exec-lab__type-body opacity-90">
+        <span className="font-medium">{t("assessmentCta.title")}</span>
+      </div>
+      <p className="z-10 mt-1 line-clamp-2 aegis-bio-exec-lab__type-label opacity-85">{t("assessmentCta.body")}</p>
+      <div className="relative z-0 flex flex-1 items-center justify-center py-1 min-h-[56px] max-h-[72px]" aria-hidden>
+        <ScoreViz sparkline={[]} calmMode />
+      </div>
+      <Link
+        to="/onboarding/assessment"
+        className="z-10 mt-2 inline-flex min-h-[44px] items-center gap-1 aegis-bio-exec-lab__type-label font-semibold aegis-bio-exec-lab__accent-text no-underline"
+      >
+        <span>{t("assessmentCta.start")}</span>
+        <ArrowUpRight size={14} />
+      </Link>
       {previewSlideChrome ? <BioExecutivePreviewTileDots {...previewSlideChrome} /> : null}
     </article>
   );

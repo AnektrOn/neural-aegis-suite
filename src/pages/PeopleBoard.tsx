@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/sheet";
 import { PeoplePlacesPanel } from "@/components/PeoplePlacesPanel";
 import { cn } from "@/lib/utils";
+import { useMemberMainScrollOnChange } from "@/layouts/useMemberMainScroll";
 
 const NeuralMap = lazy(() => import("@/components/NeuralMap"));
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -713,6 +714,7 @@ export default function PeopleBoard() {
 
   const [rightTab, setRightTab] = useState<"contacts" | "places">("contacts");
   const [mobileTab, setMobileTab] = useState<"map" | "contacts" | "places">("contacts");
+  useMemberMainScrollOnChange([mobileTab]);
   const [people, setPeople] = useState<Person[]>([]);
   const [showAddSheet, setShowAddSheet] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -889,11 +891,11 @@ export default function PeopleBoard() {
   }));
 
   const leftPane = (
-    <div className="flex flex-col gap-4 h-full justify-between">
+    <div className="flex flex-col gap-4 h-full justify-start">
       {/* Header */}
       <div>
         <p className="font-cinzel text-[10.5px] font-semibold tracking-[0.26em] uppercase text-[#9e7828] dark:text-[#c9a24b] mb-1.5">
-          {t("people.relationalIntelligence")} · CARTOGRAPHIE NEURALE
+          {t("people.relationalIntelligence")}
         </p>
         <h1 className="font-cormorant text-3xl sm:text-4xl lg:text-5xl font-light text-foreground tracking-tight">
           {t("people.boardTitle")}
@@ -1103,7 +1105,7 @@ export default function PeopleBoard() {
     <MemberPageScaffold width="wide" viewport className="min-w-0 overflow-x-hidden">
       {/* Mobile-only Segmented Bar (<lg) */}
       <div className="lg:hidden px-4 pt-3 pb-1">
-        <div className="flex items-center justify-between gap-1 p-1 rounded-xl bg-black/40 border border-white/10 backdrop-blur-md member-top-dock-margin-end">
+        <div className="flex w-full items-center justify-between gap-1 p-1 rounded-xl bg-black/40 border border-white/10 backdrop-blur-md">
           <button
             type="button"
             onClick={() => setMobileTab("contacts")}

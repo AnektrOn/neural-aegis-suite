@@ -14,7 +14,7 @@ export default function PulseFeatureButton({ className = "" }: { className?: str
     <NavLink
       to="/pulse"
       aria-label={t("pulseAnnounce.cta")}
-      className={`group flex items-center gap-3 rounded-2xl border border-accent-primary/25 bg-accent-primary/[0.07] px-4 py-3.5 no-underline transition-colors hover:bg-accent-primary/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`}
+      className={`group flex items-center gap-3 rounded-2xl border border-accent-primary/25 bg-accent-primary/[0.07] px-4 py-3.5 no-underline transition-colors hover:bg-accent-primary/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${className}`.trim()}
     >
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent-primary/30 bg-accent-primary/10">
         <Sparkles size={16} strokeWidth={1.25} className="text-accent-primary" aria-hidden />

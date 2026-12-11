@@ -122,7 +122,10 @@
 }
 
 .aegis-bio-exec-lab__shell-carousel-slide {
-  min-width: var(--bio-shell-carousel-slide-vw);
+  flex: 0 0 var(--bio-shell-carousel-slide-vw);
+  width: var(--bio-shell-carousel-slide-vw);
+  max-width: var(--bio-shell-carousel-slide-vw);
+  scroll-snap-stop: always;
 }
 
 .aegis-bio-exec-lab__shell-carousel-label {
@@ -1215,6 +1218,12 @@ html.light .aegis-bio-exec-lab__desktop-hero {
   --tile-a: var(--tile-toolbox-a);
   --tile-b: var(--tile-toolbox-b);
   --tile-line: var(--tile-toolbox-line);
+}
+
+.aegis-bio-exec-lab__color-tile--sessions {
+  --tile-a: var(--tile-warm-a);
+  --tile-b: var(--tile-warm-b);
+  --tile-line: var(--tile-warm-line);
 }
 
 .aegis-bio-exec-lab__signal-banner {
