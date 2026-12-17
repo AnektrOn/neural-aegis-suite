@@ -26,6 +26,10 @@ import {
   type BreathingOrbDrive,
 } from "./ToolboxBreathingOrbEngine";
 import { ToolboxOverlayChrome } from "./ToolboxOverlayChrome";
+import {
+  toolboxNebulaModalCanvasClass,
+  toolboxNebulaModalShellClass,
+} from "@/features/toolbox/ui/toolboxNebulaOverlayClasses";
 
 type Phase = OrbBreathPhase;
 
@@ -133,10 +137,11 @@ export function ToolboxParticleBreathwork({
     }),
   );
 
+  const isModal = variant === "modal";
   const frameClass = cn(
     "relative overflow-hidden bg-[#05070d]",
-    variant === "modal"
-      ? "h-full min-h-[100dvh] rounded-none"
+    isModal
+      ? cn(toolboxNebulaModalShellClass, "rounded-none")
       : cn(
           "rounded-xl border border-border/20",
           embedded ? "min-h-[min(52dvh,520px)]" : "min-h-[min(72dvh,680px)]",
@@ -145,28 +150,27 @@ export function ToolboxParticleBreathwork({
 
   const showCenterGuide = isRunning && !completed;
 
-  return (
-    <div className={frameClass}>
-      <ToolboxBreathingOrbEngine driveRef={driveRef} className="absolute inset-0 h-full w-full">
-        {showCenterGuide ? (
-          <div
-            className={cn(
-              "pointer-events-none absolute inset-0 z-[1] flex flex-col items-center justify-center pb-[min(38%,20rem)] text-center",
-              toolboxNebulaOverlayTextShadowClass,
-            )}
-            aria-live="polite"
-          >
-            <p className="font-cinzel text-2xl text-foreground sm:text-3xl">
-              {t(PHASE_LABEL_KEYS[currentPhase])}
-            </p>
-            <p className="mt-1 text-5xl font-extralight tabular-nums text-foreground/90">
-              {remainingSec}
-            </p>
-          </div>
-        ) : null}
+  const centerGuide = showCenterGuide ? (
+    <div
+      className={cn(
+        "pointer-events-none absolute inset-x-0 z-[1] flex flex-col items-center text-center",
+        isModal ? "top-[10%]" : "inset-0 justify-center pb-[min(28%,14rem)]",
+        toolboxNebulaOverlayTextShadowClass,
+      )}
+      aria-live="polite"
+    >
+      <p className="font-cinzel text-xl text-foreground sm:text-2xl">
+        {t(PHASE_LABEL_KEYS[currentPhase])}
+      </p>
+      <p className="mt-0.5 text-4xl font-extralight tabular-nums text-foreground/90 sm:text-5xl">
+        {remainingSec}
+      </p>
+    </div>
+  ) : null;
 
-        <ToolboxOverlayChrome>
-          <div className={toolboxNebulaOverlayRootClass}>
+  const controls = (
+    <ToolboxOverlayChrome variant={isModal ? "modal" : "panel"}>
+      <div className={toolboxNebulaOverlayRootClass}>
             <ToolboxNebulaOverlayHeader
               title={title}
               headline={
@@ -203,8 +207,28 @@ export function ToolboxParticleBreathwork({
                 resetLabel={t("toolbox.restart")}
               />
             </div>
-          </div>
-        </ToolboxOverlayChrome>
+      </div>
+    </ToolboxOverlayChrome>
+  );
+
+  if (isModal) {
+    return (
+      <div className={frameClass}>
+        <div className={cn(toolboxNebulaModalCanvasClass, "overflow-hidden")}>
+          <ToolboxBreathingOrbEngine driveRef={driveRef} className="absolute inset-0 h-full w-full">
+            {centerGuide}
+          </ToolboxBreathingOrbEngine>
+        </div>
+        {controls}
+      </div>
+    );
+  }
+
+  return (
+    <div className={frameClass}>
+      <ToolboxBreathingOrbEngine driveRef={driveRef} className="absolute inset-0 h-full w-full">
+        {centerGuide}
+        {controls}
       </ToolboxBreathingOrbEngine>
     </div>
   );

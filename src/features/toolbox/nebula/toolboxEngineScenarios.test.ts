@@ -7,7 +7,15 @@ import {
   scenarioForSlug,
 } from "./toolboxNebulaVisuals";
 import { driveForBreathwork, driveForStopStep } from "./toolboxParticleDrives";
-import { buildLungLobesTargets, lungAnatomyColorAtPosition, lungInflateWeightAtPosition } from "./toolboxParticleShapes";
+import {
+  buildCompassTargets,
+  buildLungLobesTargets,
+  buildSphereCageTargets,
+  buildSpiralFlatTargets,
+  buildTorusTargets,
+  lungAnatomyColorAtPosition,
+  lungInflateWeightAtPosition,
+} from "./toolboxParticleShapes";
 
 describe("toolbox engine scenarios", () => {
   it("assigns exactly one visual language per engine", () => {
@@ -16,24 +24,31 @@ describe("toolbox engine scenarios", () => {
     for (const scenario of ENGINE_SCENARIOS) {
       if (scenario.engine === "listen") {
         expect(scenario.visual).toBe("audio");
+      } else if (scenario.engine === "interrupt" || scenario.engine === "link") {
+        expect(scenario.visual).toBe("none");
       } else {
         expect(["matter", "particles"]).toContain(scenario.visual);
       }
     }
   });
 
-  it("maps breath to particle lungs and body family to matter", () => {
+  it("maps product slugs to matter except STOP (widget) and meditation (audio)", () => {
     expect(engineIdForSlug("breathwork")).toBe("breath");
-    expect(isParticleVisualSlug("breathwork")).toBe(true);
-    expect(isMatterVisualSlug("breathwork")).toBe(false);
-    expect(isParticleVisualSlug("stop_protocol")).toBe(true);
+    expect(isMatterVisualSlug("breathwork")).toBe(true);
+    expect(isParticleVisualSlug("breathwork")).toBe(false);
+    expect(isParticleVisualSlug("stop_protocol")).toBe(false);
     expect(scenarioForSlug("stop_protocol")?.engine).toBe("interrupt");
-    expect(isParticleVisualSlug("open_monitoring")).toBe(true);
+    expect(scenarioForSlug("stop_protocol")?.visual).toBe("none");
+    expect(isMatterVisualSlug("visualization")).toBe(true);
+    expect(isMatterVisualSlug("open_monitoring")).toBe(true);
+    expect(isMatterVisualSlug("gratitude")).toBe(true);
     expect(isMatterVisualSlug("body_scan")).toBe(true);
-    expect(isMatterVisualSlug("progressive_relax")).toBe(true);
     expect(isMatterVisualSlug("shake_release")).toBe(true);
-    expect(isParticleVisualSlug("body_scan")).toBe(false);
-    expect(isParticleVisualSlug("shake_release")).toBe(false);
+    expect(isMatterVisualSlug("external_link")).toBe(false);
+    expect(isMatterVisualSlug("course")).toBe(false);
+    expect(isMatterVisualSlug("ritual_sequence")).toBe(true);
+    expect(isParticleVisualSlug("meditation")).toBe(false);
+    expect(scenarioForSlug("meditation")?.visual).toBe("audio");
   });
 
   it("builds wireframe lung lobes with trachea and separated sides", () => {
@@ -104,14 +119,33 @@ describe("toolbox engine scenarios", () => {
     expect(hold.freeze ?? 0).toBeGreaterThan(0.4);
   });
 
-  it("makes STOP S chaotic and O a hard freeze", () => {
+  it("maps STOP to spiral / compass / cage / torus with O hard freeze", () => {
+    const idle = driveForStopStep(-1, 0, false, 0);
+    expect(idle.shape).toBe("spiral_flat");
+    expect(idle.coherence ?? 0).toBeGreaterThan(0.5);
+
     const s = driveForStopStep(0, 0.5, true, 1);
+    const t = driveForStopStep(1, 0.5, true, 1);
     const o = driveForStopStep(2, 0.5, true, 1);
-    expect(s.noiseForce ?? 0).toBeGreaterThan(2);
-    expect(s.freeze ?? 1).toBe(0);
-    expect(s.shape).toBe("vortex");
-    expect(o.shape).toBe("rings");
+    const p = driveForStopStep(3, 0.5, true, 1);
+    expect(s.shape).toBe("spiral_flat");
+    expect(t.shape).toBe("compass");
+    expect(o.shape).toBe("sphere_cage");
+    expect(p.shape).toBe("torus");
+    expect(s.noiseForce ?? 0).toBeGreaterThan(o.noiseForce ?? 0);
     expect(o.freeze ?? 0).toBeGreaterThan(0.9);
-    expect(o.noiseForce ?? 1).toBeLessThan(0.1);
+  });
+
+  it("builds STOP figurative targets with expected point counts", () => {
+    const n = 4000;
+    const r = 1.85;
+    for (const builder of [
+      buildSpiralFlatTargets,
+      buildCompassTargets,
+      buildSphereCageTargets,
+      buildTorusTargets,
+    ]) {
+      expect(builder(n, r).length).toBe(n * 3);
+    }
   });
 });

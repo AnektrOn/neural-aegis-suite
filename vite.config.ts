@@ -44,6 +44,9 @@ export default defineConfig(({ mode }) => {
   server: {
     host: "::",
     port: 8080,
+    fs: {
+      allow: [path.resolve(__dirname, "."), path.resolve(__dirname, "aegis-video")],
+    },
     hmr: {
       overlay: false,
     },
@@ -55,7 +58,7 @@ export default defineConfig(({ mode }) => {
         find: /^(?:\.\.\/)+assets\/hdri\/moonless_golf_1k\.hdr\?url$/,
         replacement: path.resolve(__dirname, "./src/assets/moonless-golf-url.ts"),
       },
-      { find: "@", replacement: path.resolve(__dirname, "./src") },
+      { find: /^@\//, replacement: `${path.resolve(__dirname, "./src")}/` },
     ],
   },
   assetsInclude: ["**/*.glb", "**/*.gltf", "**/*.fbx"],

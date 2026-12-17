@@ -10,7 +10,7 @@ import {
   toolboxNebulaOverlayRootClass,
 } from "@/features/toolbox/ui";
 import { TOOLBOX_PHASE_COLORS } from "@/features/toolbox/ui/toolboxPhaseColors";
-import { driveForMatterBreath } from "../toolboxMatterDrives";
+import { driveForMatterBreath, withMatterAmbient } from "../toolboxMatterDrives";
 import { useLiveCyclicPosition, useLiveElapsedSec } from "../useLiveExerciseElapsed";
 import { useToolboxParticleDriveRef } from "../useToolboxParticleDriveRef";
 import type { ToolboxNebulaPilotProps } from "./toolboxNebulaPilotTypes";
@@ -93,7 +93,8 @@ export function ToolboxMatterBreathwork({
   const driveRef = useToolboxParticleDriveRef<ToolboxMatterDrive>(() => {
     const pos = resolvePosition();
     const active = sessionHotRef.current.isRunning && !sessionHotRef.current.completed;
-    return driveForMatterBreath(pos.phase as Phase, pos.phaseProgress, active);
+    const base = driveForMatterBreath(pos.phase as Phase, pos.phaseProgress, active);
+    return withMatterAmbient(base, liveElapsedRef.current, active ? 1 : 0.35);
   });
 
   const position = useMemo(
@@ -110,9 +111,10 @@ export function ToolboxMatterBreathwork({
   const formatTime = (s: number) =>
     `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
+  const cycleOneBased = position.completed ? config.cycles : position.cycle + 1;
   const meta = `${formatTime(elapsed)} / ${formatTime(totalTime)}${
     config.cycles > 1
-      ? ` · ${t("toolbox.breath.cycle", { current: position.cycle, total: config.cycles })}`
+      ? ` · ${t("toolbox.breath.cycle", { current: cycleOneBased, total: config.cycles })}`
       : ""
   }${isRunning ? ` · ${remainingSec}s` : ""}`;
 

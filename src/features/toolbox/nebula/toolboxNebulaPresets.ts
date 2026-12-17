@@ -156,15 +156,15 @@ const SLUG_PRESETS: Record<string, ToolboxNebulaPreset> = {
   stop_protocol: {
     state: "repos",
     implementationNote: {
-      fr: "S : agité (mouvement) → T/O/P : retour progressif vers repos.",
-      en: "S: agitated (mouvement) → T/O/P: gradual return to repos.",
+      fr: "Widget STOP natif (pas de particules) — léger CPU/GPU.",
+      en: "Native STOP widget (no particles) — light CPU/GPU.",
     },
   },
   stop_rumination: {
-    state: "mouvement",
+    state: "repos",
     implementationNote: {
-      fr: "Commencer en mouvement, calmer à chaque lettre STOP.",
-      en: "Start in mouvement, calm down with each STOP letter.",
+      fr: "Même widget STOP que stop_protocol.",
+      en: "Same native STOP widget as stop_protocol.",
     },
   },
   intention: CATEGORY_PRESETS.intentionality,

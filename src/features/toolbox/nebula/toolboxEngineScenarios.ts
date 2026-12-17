@@ -14,17 +14,17 @@ export interface EngineScenario {
 export const ENGINE_SCENARIOS: EngineScenario[] = [
   {
     engine: "breath",
-    visual: "particles",
-    gesture: "Deux poumons en particules.",
+    visual: "matter",
+    gesture: "Blob organique — inspire / freeze / expire.",
     sequence:
-      "Inspire : les deux lobes gonflent (scale 0.78→1.06). Hold : freeze. Expire : dégonfle. Pas une patate matière, pas une sphère.",
+      "Même langage matière que corps & mouvement. Scale + freeze par phase, overlay compact (play/pause, pas de grille de presets).",
   },
   {
     engine: "interrupt",
-    visual: "particles",
-    gesture: "Tempête puis coupure nette.",
+    visual: "none",
+    gesture: "STOP widget — lettres, timer, zéro WebGL.",
     sequence:
-      "S : vortex en tempête. T : morph colonne (souffle). O : morph anneaux + SNAP freeze. P : jet stream. Tu dois LIRE la lettre dans la forme.",
+      "Widget natif StopProtocolWidget (S/T/O/P colorés, framer-motion léger). Pas de nuage de points.",
   },
   {
     engine: "scan",
@@ -42,96 +42,97 @@ export const ENGINE_SCENARIOS: EngineScenario[] = [
   },
   {
     engine: "visualize",
-    visual: "particles",
+    visual: "matter",
     gesture: "Changer de lieu sans changer de moteur.",
     sequence:
       "Ancre : lotus. Lieu : dôme. Scène : tunnel. Succès : anneaux. Retour : lotus. Overlay une ligne d’instruction.",
   },
   {
     engine: "attend",
-    visual: "particles",
+    visual: "matter",
     gesture: "Un méditant quasi immobile.",
     sequence:
       "Silhouette lotus, coherence haute, noise quasi mort. La souris est le seul événement. Pas une boule de matière.",
   },
   {
     engine: "stream",
-    visual: "particles",
+    visual: "matter",
     gesture: "Colonne d’encre, panneau d’écriture séparé.",
     sequence:
       "Figure colonne calme. L’éditeur n’est plus un overlay : il prend le bas du modal, le nuage reste lisible au-dessus.",
   },
   {
     engine: "savor",
-    visual: "particles",
+    visual: "matter",
     gesture: "Dôme chaud qui s’allume.",
     sequence: "Dome, bloom or, légère ouverture. Overlay compact pour laisser voir la figure.",
   },
   {
     engine: "affirm",
-    visual: "particles",
+    visual: "matter",
     gesture: "Anneaux qui battent la phrase.",
     sequence: "Rings + micro scale. Un beat = une affirmation. Overlay compact.",
   },
   {
     engine: "intend",
-    visual: "particles",
+    visual: "matter",
     gesture: "Tore qui se pose.",
     sequence: "Torus : une inflation lente puis hold. Pas un poumon de matière.",
   },
   {
     engine: "sequence",
-    visual: "particles",
+    visual: "matter",
     gesture: "Anneau qui cligne à chaque step.",
     sequence: "Idle rings. Spike de noise court à chaque coche.",
   },
   {
     engine: "reframe",
-    visual: "particles",
+    visual: "matter",
     gesture: "Vortex puis anneaux nets.",
     sequence: "Croyance = vortex. Rewrite = morph rings + freeze court.",
   },
   {
     engine: "weigh",
-    visual: "particles",
+    visual: "matter",
     gesture: "Tore en balance.",
     sequence: "Torus stable, léger wobble. Quand un côté gagne, freeze.",
   },
   {
     engine: "voices",
-    visual: "particles",
+    visual: "matter",
     gesture: "Colonne vs anneaux.",
     sequence: "Voix A = column. Voix B = rings. Switch net.",
   },
   {
     engine: "bridge",
-    visual: "particles",
+    visual: "matter",
     gesture: "Tunnel de perspective.",
     sequence: "Tunnel : profondeur gauche→droite. Overlay compact.",
   },
   {
     engine: "edge",
-    visual: "particles",
+    visual: "matter",
     gesture: "Coque, pas un blob.",
     sequence: "Dome creux, freeze haut. La souris teste le bord.",
   },
   {
     engine: "gauge",
-    visual: "particles",
+    visual: "matter",
     gesture: "Corps dont l’intensité change.",
     sequence: "Silhouette body. Scale/noise suivent le score. Overlay compact.",
   },
   {
     engine: "ledger",
-    visual: "particles",
+    visual: "matter",
     gesture: "Colonne chaude ou froide.",
     sequence: "Column. Overlay compact en bas.",
   },
   {
     engine: "link",
-    visual: "particles",
-    gesture: "Petite sphère de veille.",
-    sequence: "Sphere minimale. CTA au-dessus, pas un mur de widget.",
+    visual: "none",
+    gesture: "CTA ou player — zéro WebGL.",
+    sequence:
+      "Cours ou lien externe : carte centrée (ToolboxNebulaShellPanel). Pas de matière décorative.",
   },
   {
     engine: "listen",

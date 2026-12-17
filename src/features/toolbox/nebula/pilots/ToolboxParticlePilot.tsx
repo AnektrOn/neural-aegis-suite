@@ -1,4 +1,3 @@
-import type { StopProtocolConfig } from "@/components/widgets/StopProtocolWidget";
 import type { VisualizationConfig } from "@/components/widgets/VisualizationWidget";
 import type { ToolboxRenderableItem } from "@/lib/toolbox-renderer-registry";
 import { JOURNAL_NEBULA_SLUGS } from "../toolboxJournalNebula";
@@ -7,7 +6,6 @@ import type { ToolboxNebulaPilotProps } from "./toolboxNebulaPilotTypes";
 import { ToolboxParticleBreathwork } from "./ToolboxParticleBreathwork";
 import { ToolboxParticleGeneric } from "./ToolboxParticleGeneric";
 import { ToolboxParticleJournal } from "./ToolboxParticleJournal";
-import { ToolboxParticleStop } from "./ToolboxParticleStop";
 import { ToolboxParticleVisualization } from "./ToolboxParticleVisualization";
 
 const BREATH_SLUGS = new Set([
@@ -17,7 +15,6 @@ const BREATH_SLUGS = new Set([
   "physiological_sigh",
   "vagal_hum",
 ]);
-const STOP_SLUGS = new Set(["stop_protocol", "stop_rumination"]);
 const VIZ_SLUGS = new Set(["visualization", "safe_place"]);
 
 interface ToolboxParticlePilotProps extends ToolboxNebulaPilotProps {
@@ -42,16 +39,6 @@ export function ToolboxParticlePilot({
     return (
       <ToolboxParticleBreathwork
         config={resolveMatterBreathConfig(slug, cfg)}
-        title={title}
-        {...shared}
-      />
-    );
-  }
-
-  if (STOP_SLUGS.has(slug)) {
-    return (
-      <ToolboxParticleStop
-        config={cfg as unknown as StopProtocolConfig}
         title={title}
         {...shared}
       />

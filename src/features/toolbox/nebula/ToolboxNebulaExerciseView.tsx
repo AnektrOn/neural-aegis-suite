@@ -15,6 +15,9 @@ import {
 } from "@/features/toolbox/nebula/toolboxNebulaVisuals";
 import { ToolboxParticlePilot } from "@/features/toolbox/nebula/pilots/ToolboxParticlePilot";
 import { ToolboxMatterPilot } from "@/features/toolbox/nebula/pilots/ToolboxMatterPilot";
+import { ToolboxNebulaShellPanel } from "@/features/toolbox/nebula/ToolboxNebulaShellPanel";
+
+const SHELL_LINK_SLUGS = new Set(["course", "external_link"]);
 
 const MeditationNebula = lazy(() =>
   import("@/features/meditation/components/MeditationNebula").then((mod) => ({
@@ -60,6 +63,17 @@ export function ToolboxNebulaExerciseView({
     onAbandon,
   };
 
+  if (SHELL_LINK_SLUGS.has(slug)) {
+    return (
+      <ToolboxNebulaShellPanel
+        item={item}
+        title={title}
+        locale={locale}
+        className="bg-black"
+      />
+    );
+  }
+
   if (isParticleVisualSlug(slug)) {
     return <ToolboxParticlePilot {...pilotProps} />;
   }
@@ -85,17 +99,26 @@ export function ToolboxNebulaExerciseView({
   }
 
   if (canRenderToolboxWidget(item)) {
+    const isFullscreen = variant === "modal" && !embedded;
     return (
-      <div className="min-h-[min(70dvh,560px)] rounded-[inherit] border border-border/30 bg-background/90 p-4">
-        {renderToolboxWidget({
-          item,
-          locale,
-          title,
-          hideTitle: true,
-          sessionKey,
-          onComplete,
-          onAbandon,
-        })}
+      <div
+        className={
+          isFullscreen
+            ? "flex h-full min-h-0 w-full items-start justify-center overflow-y-auto bg-black px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-12"
+            : "min-h-[min(70dvh,560px)] rounded-[inherit] border border-border/30 bg-background/90 p-4"
+        }
+      >
+        <div className={isFullscreen ? "w-full max-w-md" : "w-full"}>
+          {renderToolboxWidget({
+            item,
+            locale,
+            title,
+            hideTitle: true,
+            sessionKey,
+            onComplete,
+            onAbandon,
+          })}
+        </div>
       </div>
     );
   }

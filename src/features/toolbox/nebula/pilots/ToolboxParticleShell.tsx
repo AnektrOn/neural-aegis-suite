@@ -1,7 +1,10 @@
 import type { ReactNode, MutableRefObject } from "react";
-import { useEffect, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
+import {
+  toolboxNebulaModalCanvasClass,
+  toolboxNebulaModalShellClass,
+} from "@/features/toolbox/ui/toolboxNebulaOverlayClasses";
 import {
   ToolboxParticleEngine,
   type ToolboxV3Drive,
@@ -38,17 +41,17 @@ export function ToolboxParticleShell({
   headerControls,
 }: ToolboxParticleShellProps) {
   const isModal = variant === "modal";
-  const splitPanelRef = useRef<HTMLDivElement | null>(null);
   const isLungAnatomy = initialShape === "lungs";
   const frameClass = cn(
     "relative overflow-hidden",
     isModal
-      ? "h-full min-h-[100dvh] rounded-none"
+      ? cn(toolboxNebulaModalShellClass, "h-full rounded-none")
       : cn(
           "rounded-xl border border-violet-500/25",
           embedded ? "min-h-[min(52dvh,520px)]" : "min-h-[min(72dvh,680px)]",
         ),
-    overlay === "split" && "flex flex-col",
+    overlay === "split" && !isModal && "flex flex-col",
+    overlay === "split" && isModal && toolboxNebulaModalShellClass,
     className,
   );
 
@@ -61,74 +64,70 @@ export function ToolboxParticleShell({
     />
   );
 
-  useEffect(() => {
-    if (overlay !== "split") return;
-    const node = splitPanelRef.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    // #region agent log
-    fetch("http://127.0.0.1:7734/ingest/5c724db7-3dd7-4e14-aa0c-d7fe395f7450", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "X-Debug-Session-Id": "c757ff" },
-      body: JSON.stringify({
-        sessionId: "c757ff",
-        runId: "journal-panel-pre",
-        hypothesisId: "H2-H4",
-        location: "ToolboxParticleShell.tsx:splitPanel",
-        message: "split bottom panel geometry",
-        data: {
-          overlay,
-          variant,
-          embedded,
-          panelHeight: Math.round(rect.height),
-          panelWidth: Math.round(rect.width),
-          childCount: node.childElementCount,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, [overlay, variant, embedded, children]);
+  const engineChrome = (
+    <>
+      {headerControls ? (
+        <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-between gap-3 px-4">
+          {headerControls}
+        </div>
+      ) : null}
+      <div
+        className={cn(
+          "absolute left-1/2 z-10 -translate-x-1/2",
+          headerControls ? "top-12" : "top-2",
+        )}
+      >
+        <Badge
+          variant="secondary"
+          className="border-violet-400/25 bg-black/40 text-[10px] uppercase tracking-wider text-violet-100 backdrop-blur-sm"
+        >
+          {label}
+        </Badge>
+      </div>
+    </>
+  );
+
+  const engine = (
+    <ToolboxParticleEngine
+      driveRef={driveRef}
+      className="absolute inset-0 z-[1]"
+      baseHue={baseHue}
+      hueVariance={hueVariance}
+      initialShape={initialShape}
+    >
+      {engineChrome}
+    </ToolboxParticleEngine>
+  );
 
   if (overlay === "split") {
+    const canvasClass = isModal
+      ? cn(toolboxNebulaModalCanvasClass, "overflow-hidden")
+      : "relative min-h-0 flex-1";
+    const panelClass = isModal
+      ? "relative z-10 min-h-[min(30dvh,12rem)] flex-[1_1_auto] overflow-y-auto border-t border-border/25 bg-background/75 p-2.5 backdrop-blur-md sm:p-3 [-webkit-overflow-scrolling:touch]"
+      : "relative z-10 flex-[0_0_min(48%,28rem)] min-h-[14rem] max-h-[52%] shrink-0 overflow-y-auto border-t border-border/25 bg-background/70 p-3 backdrop-blur-md sm:p-4 [-webkit-overflow-scrolling:touch]";
+
     return (
       <div className={frameClass}>
-        <div className="relative min-h-0 flex-1">
+        <div className={canvasClass}>
           {underlay}
-          <ToolboxParticleEngine
-            driveRef={driveRef}
-            className="z-[1]"
-            baseHue={baseHue}
-            hueVariance={hueVariance}
-            initialShape={initialShape}
-          >
-            {headerControls ? (
-              <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-between gap-3 px-4">
-                {headerControls}
-              </div>
-            ) : null}
-            <div
-              className={cn(
-                "absolute left-1/2 z-10 -translate-x-1/2",
-                headerControls ? "top-12" : "top-2",
-              )}
-            >
-              <Badge
-                variant="secondary"
-                className="border-violet-400/25 bg-black/40 text-[10px] uppercase tracking-wider text-violet-100 backdrop-blur-sm"
-              >
-                {label}
-              </Badge>
-            </div>
-          </ToolboxParticleEngine>
+          {engine}
         </div>
-        <div
-          ref={splitPanelRef}
-          data-slot="toolbox-split-panel"
-          className="relative z-10 flex-[0_0_min(48%,28rem)] min-h-[14rem] max-h-[52%] shrink-0 overflow-y-auto border-t border-border/25 bg-background/70 p-3 backdrop-blur-md sm:p-4 [-webkit-overflow-scrolling:touch]"
-        >
+        <div data-slot="toolbox-split-panel" className={panelClass}>
           {children}
         </div>
+      </div>
+    );
+  }
+
+  if (isModal) {
+    return (
+      <div className={frameClass}>
+        <div className={cn(toolboxNebulaModalCanvasClass, "overflow-hidden")}>
+          {underlay}
+          {engine}
+        </div>
+        <ToolboxOverlayChrome variant="modal">{children}</ToolboxOverlayChrome>
       </div>
     );
   }
@@ -143,25 +142,8 @@ export function ToolboxParticleShell({
         hueVariance={hueVariance}
         initialShape={initialShape}
       >
-        {headerControls ? (
-          <div className="pointer-events-none absolute inset-x-0 top-3 z-20 flex justify-between gap-3 px-4">
-            {headerControls}
-          </div>
-        ) : null}
-        <div
-          className={cn(
-            "absolute left-1/2 z-10 -translate-x-1/2",
-            headerControls ? "top-12" : "top-2",
-          )}
-        >
-          <Badge
-            variant="secondary"
-            className="border-violet-400/25 bg-black/40 text-[10px] uppercase tracking-wider text-violet-100 backdrop-blur-sm"
-          >
-            {label}
-          </Badge>
-        </div>
-        <ToolboxOverlayChrome>{children}</ToolboxOverlayChrome>
+        {engineChrome}
+        <ToolboxOverlayChrome variant="panel">{children}</ToolboxOverlayChrome>
       </ToolboxParticleEngine>
     </div>
   );

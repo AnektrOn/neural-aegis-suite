@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "video:dev": "cd aegis-video && npm run dev",
+    "video:css": "npx tailwindcss -i src/index.css -o aegis-video/public/aegis-app.css --minify",
     "guides:emit-condensed": "npx tsx scripts/emit-condensed-guide-html.ts",
     "guides:emit-ceo-7d": "npm run guides:emit-condensed",
     "build": "npm run guides:emit-condensed && vite build",
@@ -28,7 +30,9 @@
     "qa:member": "node scripts/member-routes-audit.mjs --out .cursor/member-routes-audit.json",
     "qa:paths": "npm run qa:public && npm run qa:member",
     "sitemap": "npx tsx scripts/generate-sitemap.ts",
-    "qa:member:auto": "node scripts/qa-member-authenticated.mjs"
+    "qa:member:auto": "node scripts/qa-member-authenticated.mjs",
+    "validate:toolbox-type-design": "npx tsx scripts/validate-toolbox-type-design.ts",
+    "validate:toolbox-matter": "bash scripts/validate-toolbox-matter.sh"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",

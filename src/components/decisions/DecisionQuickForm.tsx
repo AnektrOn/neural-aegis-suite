@@ -13,13 +13,25 @@ interface Props {
     priority: string;
     save: string;
   };
+  /** Remotion / marketing: valeurs affichées sans interaction submit. */
+  previewName?: string;
+  previewPriority?: number;
 }
 
 const PRIORITY_LEVELS = [1, 2, 3, 4, 5] as const;
 
-export function DecisionQuickForm({ onSubmit, isPending, labels }: Props) {
-  const [name, setName] = useState("");
-  const [priority, setPriority] = useState(3);
+export function DecisionQuickForm({
+  onSubmit,
+  isPending,
+  labels,
+  previewName,
+  previewPriority,
+}: Props) {
+  const [name, setName] = useState(previewName ?? "");
+  const [priority, setPriority] = useState(previewPriority ?? 3);
+
+  const displayName = previewName !== undefined ? previewName : name;
+  const displayPriority = previewPriority !== undefined ? previewPriority : priority;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,8 +60,9 @@ export function DecisionQuickForm({ onSubmit, isPending, labels }: Props) {
         <input
           id="decision-quick-name"
           type="text"
-          value={name}
+          value={displayName}
           onChange={(e) => setName(e.target.value)}
+          readOnly={previewName !== undefined}
           required
           placeholder={labels.placeholder}
           className={decisionFieldClass}
@@ -64,10 +77,10 @@ export function DecisionQuickForm({ onSubmit, isPending, labels }: Props) {
               key={p}
               type="button"
               onClick={() => setPriority(p)}
-              aria-pressed={priority === p}
+              aria-pressed={displayPriority === p}
               className={cn(
                 "min-h-10 min-w-10 cursor-pointer rounded-xl border px-3 font-mono text-xs font-semibold tabular-nums transition-all",
-                priority === p
+                displayPriority === p
                   ? "border-[color:var(--aegis-gold)]/60 bg-[color:var(--aegis-gold)]/15 text-[color:var(--aegis-gold)] shadow-sm"
                   : "border-border bg-muted/40 text-muted-foreground hover:border-[color:var(--aegis-gold)]/35 hover:text-foreground dark:border-white/10 dark:bg-black/25",
               )}

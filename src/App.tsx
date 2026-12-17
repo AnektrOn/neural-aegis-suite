@@ -127,6 +127,10 @@ const LiquidGlassDemoPage = lazy(() => import("./pages/dev/liquid-glass/LiquidGl
 const AegisCorePreview = lazy(() => import("./pages/dev/AegisCorePreview"));
 const QuantumNebulaDemo = lazy(() => import("./pages/dev/QuantumNebulaDemo"));
 const ToolboxNebulaDemo = lazy(() => import("./pages/dev/ToolboxNebulaDemo"));
+const ToolboxMemberLabPage = lazy(() => import("./pages/dev/toolbox-member/ToolboxMemberLabPage"));
+const ToolboxTypeDesignLabPage = lazy(
+  () => import("./pages/dev/toolbox-type-design/ToolboxTypeDesignLabPage"),
+);
 const LogosChoicesLabPage = lazy(() => import("./pages/dev/logos-choices/LogosChoicesLabPage"));
 const LogosWorkflowLabPage = lazy(() => import("./pages/dev/logos-workflow/LogosWorkflowLabPage"));
 const LogosDevPage = lazy(() => import("./pages/dev/logos/LogosDevPage"));
@@ -413,6 +417,9 @@ const App = () => (
                     <Route path="/dev/aegis-core" element={<DevGate><AegisCorePreview /></DevGate>} />
                     <Route path="/dev/quantum-nebula" element={<DevGate><QuantumNebulaDemo /></DevGate>} />
                     <Route path="/dev/toolbox-nebula" element={<DevGate><ToolboxNebulaDemo /></DevGate>} />
+                    <Route path="/dev/toolbox-member" element={<DevGate><ToolboxMemberLabPage /></DevGate>} />
+                    <Route path="/dev/toolbox-type-design" element={<DevGate><ToolboxTypeDesignLabPage /></DevGate>} />
+                    <Route path="/dev/toolbox-type-design/:slug" element={<DevGate><ToolboxTypeDesignLabPage /></DevGate>} />
                     <Route path="/dev/logos" element={<DevGate><LogosDevPage /></DevGate>} />
                     <Route
                       path="/dev/logos-onboarding-report"

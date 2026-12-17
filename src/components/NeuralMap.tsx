@@ -74,6 +74,8 @@ interface NeuralMapProps {
   viewControlsRef?: MutableRefObject<NeuralMapViewControls | null>;
   /** Carte pleine expérience (bloom sur le graphe contacts) — non utilisé sur Dashboard */
   immersive?: boolean;
+  /** Marketing / Remotion : ne pas interroger Supabase pour l'historique qualité. */
+  presentationMode?: boolean;
 }
 
 function createGlowTexture(): THREE.CanvasTexture {
@@ -172,6 +174,7 @@ export default function NeuralMap({
   qualityById,
   viewControlsRef,
   immersive = false,
+  presentationMode = false,
 }: NeuralMapProps) {
   const { user } = useAuth();
   const { t } = useLanguage();
@@ -225,11 +228,14 @@ export default function NeuralMap({
     const baseline = Object.fromEntries(people.map((p) => [p.id, qualityById?.[p.id] ?? p.quality]));
     periodQRef.current = baseline;
     setPeriodQualities(baseline);
+    if (presentationMode) {
+      return;
+    }
     fetchPeriodQualities(people, activePeriod, user.id).then((q) => {
       setPeriodQualities(q);
       periodQRef.current = q;
     });
-  }, [people, activePeriod, user, qualityById]);
+  }, [people, activePeriod, user, qualityById, presentationMode]);
 
   useEffect(() => {
     const el = mountRef.current;

@@ -116,6 +116,61 @@ function fmtTime(sec: number) {
   return `${m}:${String(s).padStart(2, "0")}`;
 }
 
+function StopMiniLetterRow({
+  steps,
+  currentIdx,
+  completedSteps,
+  sessionDone,
+}: {
+  steps: Step[];
+  currentIdx: number;
+  completedSteps: Set<number>;
+  sessionDone: boolean;
+}) {
+  return (
+    <div
+      className="flex items-end justify-center gap-1.5 sm:gap-2"
+      aria-hidden={sessionDone}
+    >
+      {steps.map((step, i) => {
+        const isDone = completedSteps.has(i);
+        const isActive = currentIdx === i && !sessionDone;
+        return (
+          <motion.div
+            key={step.letter + String(i)}
+            layout
+            className="flex flex-col items-center gap-0.5"
+            animate={{ opacity: isActive ? 1 : isDone ? 0.85 : 0.55 }}
+          >
+            <motion.div
+              layout
+              className="flex h-9 w-9 items-center justify-center rounded-lg font-cinzel text-sm font-bold sm:h-10 sm:w-10 sm:text-base"
+              style={{
+                background: isDone || isActive ? hslWithAlpha(step.color, 0.1) : "hsl(220 15% 10%)",
+                border: `1px solid ${
+                  isDone
+                    ? hslWithAlpha(step.color, 0.35)
+                    : isActive
+                      ? hslWithAlpha(step.color, 0.5)
+                      : "hsl(220 15% 18%)"
+                }`,
+                color: isDone
+                  ? hslWithAlpha(step.color, 0.8)
+                  : isActive
+                    ? step.color
+                    : "hsl(220 10% 38%)",
+              }}
+            >
+              {isDone ? <Check size={14} style={{ color: step.color }} aria-hidden /> : step.letter}
+            </motion.div>
+          </motion.div>
+        );
+      })}
+    </div>
+  );
+}
+
+
 export default function StopProtocolWidget({ config, title, hideTitle, sessionKey, onComplete, onAbandon }: Props) {
   const { t, locale } = useLanguage();
   const [expressActive, setExpressActive] = useState(false);
@@ -318,8 +373,10 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
   const budgetRemaining = budgetMode ? Math.max(0, budgetSec - timer.elapsedSec) : 0;
   const sessionDone = completed || completedRef.current || (budgetMode && timer.completed);
 
+  const inActiveStep = started && !sessionDone && currentStep;
+
   return (
-    <ToolboxWidgetRoot className="items-center space-y-5">
+    <ToolboxWidgetRoot className="w-full max-w-md items-center space-y-5 px-1">
       {hideTitle === false ? (
         <ToolboxWidgetHeader title={title} icon={ShieldAlert} iconClassName="text-destructive" />
       ) : null}
@@ -329,43 +386,124 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
         locale={locale === "en" ? "en" : "fr"}
       />
 
-      <div className="flex items-center gap-3">
-        {steps.map((step, i) => {
-          const isDone = completedSteps.has(i);
-          const isActive = currentIdx === i && !sessionDone;
-          return (
-            <motion.div
-              key={step.letter + String(i)}
-              className="flex flex-col items-center gap-1"
-              animate={isActive ? { y: [0, -3, 0] } : { y: 0 }}
-              transition={{ duration: 1.5, repeat: isActive ? Infinity : 0 }}
-            >
-              <motion.div
-                className="w-12 h-12 rounded-2xl flex items-center justify-center font-cinzel text-xl font-bold transition-all duration-300"
+      {!started && !sessionDone ? (
+        <div className="flex items-center justify-center gap-3 sm:gap-4">
+          {steps.map((step, i) => (
+            <div key={step.letter + String(i)} className="flex flex-col items-center gap-1">
+              <div
+                className="flex h-14 w-14 items-center justify-center rounded-2xl font-cinzel text-2xl font-bold sm:h-16 sm:w-16"
                 style={{
-                  background: isDone || isActive ? hslWithAlpha(step.color, 0.12) : "hsl(220 15% 10%)",
-                  border: `1.5px solid ${
-                    isDone ? hslWithAlpha(step.color, 0.35) : isActive ? step.color : "hsl(220 15% 18%)"
-                  }`,
-                  color: isDone ? hslWithAlpha(step.color, 0.75) : isActive ? step.color : "hsl(220 10% 35%)",
-                  boxShadow: isActive ? `0 0 20px ${hslWithAlpha(step.color, 0.2)}` : "none",
-                }}
-                layout
-              >
-                {isDone ? <Check size={18} style={{ color: step.color }} /> : step.letter}
-              </motion.div>
-              <span
-                className="text-[8px] uppercase tracking-[0.1em] transition-all duration-300"
-                style={{
-                  color: isActive ? step.color : isDone ? hslWithAlpha(step.color, 0.55) : "hsl(220 10% 30%)",
+                  background: hslWithAlpha(step.color, 0.1),
+                  border: `1.5px solid ${hslWithAlpha(step.color, 0.35)}`,
+                  color: hslWithAlpha(step.color, 0.85),
                 }}
               >
+                {step.letter}
+              </div>
+              <span className="max-w-[4.5rem] text-center text-[9px] uppercase leading-tight tracking-[0.08em] text-muted-foreground sm:text-[10px]">
                 {step.caption}
               </span>
+            </div>
+          ))}
+        </div>
+      ) : inActiveStep ? (
+        <div className="flex w-full flex-col items-center gap-5">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`hero-${currentIdx}`}
+              className="flex w-full flex-col items-center gap-2"
+              initial={{ opacity: 0, scale: 0.72, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: -12 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              role="status"
+              aria-live="polite"
+            >
+              <motion.div
+                className="flex h-[7.5rem] w-[7.5rem] items-center justify-center rounded-[1.75rem] font-cinzel text-7xl font-bold sm:h-[8.5rem] sm:w-[8.5rem] sm:text-8xl"
+                style={{
+                  background: hslWithAlpha(currentStep.color, 0.14),
+                  border: `2px solid ${currentStep.color}`,
+                  color: currentStep.color,
+                  boxShadow: `0 0 48px ${hslWithAlpha(currentStep.color, 0.22)}`,
+                }}
+                animate={{ scale: [1, 1.03, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              >
+                {currentStep.letter}
+              </motion.div>
+              <span
+                className="max-w-[280px] text-center font-cinzel text-xs uppercase tracking-[0.2em] sm:text-sm"
+                style={{ color: currentStep.color }}
+              >
+                {currentStep.caption}
+              </span>
             </motion.div>
-          );
-        })}
-      </div>
+          </AnimatePresence>
+
+          <motion.div
+            key={`card-${currentIdx}`}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.06, duration: 0.3 }}
+            className="w-full rounded-2xl border p-5 sm:p-6"
+            style={{
+              background: hslWithAlpha(currentStep.color, 0.07),
+              borderColor: hslWithAlpha(currentStep.color, 0.28),
+            }}
+          >
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
+                {t("toolbox.stopV2.stepFraction", {
+                  current: currentIdx + 1,
+                  total: steps.length,
+                })}
+              </span>
+              {mode === "timed" && !budgetMode ? (
+                <span className="font-cinzel text-base tabular-nums" style={{ color: currentStep.color }}>
+                  {remaining}s
+                </span>
+              ) : null}
+              {budgetMode ? (
+                <span className="font-mono text-base tabular-nums" style={{ color: currentStep.color }}>
+                  {fmtTime(budgetRemaining)}
+                </span>
+              ) : null}
+            </div>
+            <p
+              className="font-cormorant-display text-xl font-semibold leading-snug sm:text-2xl"
+              style={{ color: currentStep.color }}
+            >
+              {currentStep.subtitle}
+            </p>
+            <p className="mt-4 border-t border-white/10 pt-4 font-barlow text-base leading-relaxed text-foreground sm:text-lg">
+              {currentStep.instruction}
+            </p>
+            {mode === "timed" && !budgetMode ? (
+              <div className="mt-4 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{ backgroundColor: currentStep.color }}
+                  animate={{ width: `${phaseProgress * 100}%` }}
+                  transition={{ duration: 0.1 }}
+                />
+              </div>
+            ) : null}
+          </motion.div>
+
+          <div className="w-full space-y-2 pt-1">
+            <p className="text-center font-cinzel text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+              {t("toolbox.stopV2.stripLabel")}
+            </p>
+            <StopMiniLetterRow
+              steps={steps}
+              currentIdx={currentIdx}
+              completedSteps={completedSteps}
+              sessionDone={sessionDone}
+            />
+          </div>
+        </div>
+      ) : null}
 
       <AnimatePresence mode="wait">
         {!started && !sessionDone ? (
@@ -374,10 +512,10 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="text-center space-y-1 max-w-[260px]"
+            className="max-w-[300px] space-y-1 text-center"
           >
-            <p className="text-sm text-muted-foreground">{t("toolbox.stopV2.idleTitle")}</p>
-            <p className="text-xs text-muted-foreground/50">
+            <p className="font-barlow text-base text-muted-foreground">{t("toolbox.stopV2.idleTitle")}</p>
+            <p className="text-sm text-muted-foreground/60">
               {budgetMode
                 ? t("toolbox.micro.totalBudget", { time: fmtTime(budgetSec) })
                 : t("toolbox.stopV2.idleMeta", { n: steps.length, min: totalMinRounded })}
@@ -388,65 +526,26 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
             key="done"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="text-center space-y-2"
+            className="space-y-2 text-center"
           >
-            <p className="text-sm font-cinzel text-primary">{t("toolbox.stopV2.doneTitle")}</p>
-            <p className="text-xs text-muted-foreground/60">{t("toolbox.stopV2.doneSubtitle")}</p>
-            {budgetMode && (
-              <p className="text-xs text-muted-foreground">{t("toolbox.micro.elapsed", { time: fmtTime(timer.elapsedSec) })}</p>
-            )}
-          </motion.div>
-        ) : currentStep ? (
-          <motion.div
-            key={`${currentStep.letter}-${currentIdx}`}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.35 }}
-            className="w-full max-w-[320px] rounded-2xl p-4 space-y-2.5"
-            style={{
-              background: hslWithAlpha(currentStep.color, 0.06),
-              border: `1px solid ${hslWithAlpha(currentStep.color, 0.2)}`,
-            }}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground">
-                {currentIdx + 1} / {steps.length}
-              </span>
-              {mode === "timed" && !budgetMode && (
-                <span className="text-[10px] font-cinzel" style={{ color: currentStep.color }}>
-                  {remaining}s
-                </span>
-              )}
-              {budgetMode && (
-                <span className="text-[10px] font-mono" style={{ color: currentStep.color }}>
-                  {fmtTime(budgetRemaining)}
-                </span>
-              )}
-            </div>
-            <p className="text-sm font-semibold tracking-tight leading-snug" style={{ color: currentStep.color }}>
-              {currentStep.subtitle}
-            </p>
-            <p className="border-t border-white/10 pt-2 text-xs text-foreground/85 leading-relaxed">
-              {currentStep.instruction}
-            </p>
-            {mode === "timed" && !budgetMode && (
-              <div className="w-full h-0.5 rounded-full bg-white/5 overflow-hidden mt-2">
-                <motion.div
-                  className="h-full rounded-full"
-                  style={{ backgroundColor: currentStep.color }}
-                  animate={{ width: `${phaseProgress * 100}%` }}
-                  transition={{ duration: 0.1 }}
-                />
-              </div>
-            )}
+            <StopMiniLetterRow
+              steps={steps}
+              currentIdx={currentIdx}
+              completedSteps={completedSteps}
+              sessionDone={sessionDone}
+            />
+            <p className="font-cinzel text-lg text-primary">{t("toolbox.stopV2.doneTitle")}</p>
+            <p className="font-barlow text-base text-muted-foreground/80">{t("toolbox.stopV2.doneSubtitle")}</p>
+            {budgetMode ? (
+              <p className="text-sm text-muted-foreground">{t("toolbox.micro.elapsed", { time: fmtTime(timer.elapsedSec) })}</p>
+            ) : null}
           </motion.div>
         ) : null}
       </AnimatePresence>
 
       {(mode === "timed" || budgetMode) && started && !sessionDone && (
-        <div className="w-full max-w-[260px] space-y-1">
-          <div className="flex justify-between text-[9px] text-muted-foreground">
+        <div className="w-full max-w-md space-y-1.5">
+          <div className="flex justify-between text-xs text-muted-foreground">
             <span>{t("toolbox.stopV2.stepOverall", { current: currentIdx + 1, total: steps.length })}</span>
             <span>
               {budgetMode
@@ -482,7 +581,7 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
                 className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
               >
                 <FastForward className="size-3.5 text-primary" />
-                {locale === "en" ? `⚡ Express Mode (${fallbackSec}s)` : `⚡ Mode Express (${fallbackSec}s)`}
+                {t("toolbox.stopV2.expressMode", { sec: fallbackSec })}
               </button>
             ) : null}
           </>
@@ -493,7 +592,7 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
             onReset={reset}
             playLabel={t("toolbox.launch")}
             pauseLabel={t("toolbox.pause")}
-            resetLabel="Reset"
+            resetLabel={t("toolbox.stopV2.reset")}
           />
         ) : (
           <>
@@ -504,29 +603,18 @@ export default function StopProtocolWidget({ config, title, hideTitle, sessionKe
                 onReset={reset}
                 playLabel={t("toolbox.launch")}
                 pauseLabel={t("toolbox.pause")}
-                resetLabel="Reset"
+                resetLabel={t("toolbox.stopV2.reset")}
               />
             )}
             <ToolboxWidgetSecondaryButton type="button" onClick={advance} className="font-medium">
               {currentIdx === steps.length - 1
-                ? (locale === "en" ? "Protocol completed →" : "Étape accomplie →")
-                : (locale === "en" ? "Next step →" : "Étape accomplie →")}
+                ? t("toolbox.stopV2.completeProtocol")
+                : t("toolbox.stopV2.stepDone")}
               <ChevronRight size={14} />
             </ToolboxWidgetSecondaryButton>
-            {fallbackSec > 0 && !expressActive ? (
-              <button
-                type="button"
-                onClick={activateExpress}
-                data-slot="toolbox-express-fallback"
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
-              >
-                <FastForward className="size-3.5 text-primary" />
-                {locale === "en" ? `⚡ Express Mode (${fallbackSec}s)` : `⚡ Mode Express (${fallbackSec}s)`}
-              </button>
-            ) : null}
             {mode === "manual" && !budgetMode ? (
               <ToolboxWidgetSecondaryButton type="button" onClick={reset}>
-                Reset
+                {t("toolbox.stopV2.reset")}
               </ToolboxWidgetSecondaryButton>
             ) : null}
           </>

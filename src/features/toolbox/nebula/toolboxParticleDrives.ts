@@ -76,72 +76,87 @@ export function driveForBreathwork(
   }
 }
 
+/** S=spiral · T=compass · O=sphere cage · P=torus */
+const STOP_SPIRAL_TILT = 48;
+const STOP_COMPASS_TILT = 38;
+const STOP_CAGE_TILT = 18;
+const STOP_TORUS_TILT = 42;
+
 export function driveForStopStep(
   stepIndex: number,
-  _progress: number,
+  progress: number,
   isActive: boolean,
   _elapsedSec: number,
 ): ToolboxV3Drive {
+  const ramp = Math.min(1, Math.max(0, progress));
+
   if (!isActive || stepIndex < 0) {
     return {
-      shape: "vortex",
+      shape: "spiral_flat",
       cloudScale: 1,
-      coherence: 0.22,
-      noiseForce: 1.7,
-      noiseSpeed: 1.7,
-      mouseRepulsion: 1.15,
-      radialPush: 0.28,
+      coherence: 0.78,
+      noiseForce: 0.35,
+      noiseSpeed: 0.45,
+      mouseRepulsion: 0.65,
+      radialPush: 0.05,
       freeze: 0,
-      bloomStrength: 0.62,
+      tiltX: STOP_SPIRAL_TILT,
+      bloomStrength: 0.38,
     };
   }
 
   switch (stepIndex) {
-    case 0:
+    case 0: {
       return {
-        shape: "vortex",
-        cloudScale: 1.04,
-        coherence: 0.05,
-        noiseForce: 2.85,
-        noiseSpeed: 2.6,
-        mouseRepulsion: 1.7,
-        radialPush: 0.55,
+        shape: "spiral_flat",
+        cloudScale: 1.02 + ramp * 0.03,
+        coherence: 0.68 - ramp * 0.14,
+        noiseForce: 0.55 + ramp * 0.45,
+        noiseSpeed: 0.65 + ramp * 0.35,
+        mouseRepulsion: 0.95,
+        radialPush: 0.08 + ramp * 0.1,
         freeze: 0,
-        bloomStrength: 0.82,
+        tiltX: STOP_SPIRAL_TILT,
+        bloomStrength: 0.48 + ramp * 0.1,
       };
+    }
     case 1:
       return {
-        shape: "column",
+        shape: "compass",
         cloudScale: 1,
-        coherence: 0.62,
-        noiseForce: 0.7,
-        noiseSpeed: 0.85,
+        coherence: 0.88 + ramp * 0.06,
+        noiseForce: 0.22 - ramp * 0.08,
+        noiseSpeed: 0.35,
         freeze: 0,
-        mouseRepulsion: 0.7,
-        bloomStrength: 0.5,
+        tiltX: STOP_COMPASS_TILT,
+        mouseRepulsion: 0.5,
+        bloomStrength: 0.4,
       };
     case 2:
       return {
-        shape: "rings",
+        shape: "sphere_cage",
         cloudScale: 1,
-        coherence: 0.96,
-        noiseForce: 0.02,
-        noiseSpeed: 0.04,
-        freeze: 0.97,
-        mouseRepulsion: 0.04,
+        coherence: 0.95 + ramp * 0.03,
+        noiseForce: Math.max(0.01, 0.05 - ramp * 0.03),
+        noiseSpeed: 0.03,
+        freeze: 0.94 + ramp * 0.03,
+        mouseRepulsion: 0.03,
+        tiltX: STOP_CAGE_TILT,
         bloomStrength: 0.32,
       };
   }
 
   return {
-    shape: "stream",
+    shape: "torus",
     cloudScale: 1,
-    coherence: 0.7,
-    noiseForce: 0.55,
-    noiseSpeed: 0.8,
-    radialPush: 0.18,
+    coherence: 0.82 + ramp * 0.08,
+    noiseForce: 0.2 - ramp * 0.06,
+    noiseSpeed: 0.4,
+    radialPush: 0.06,
     freeze: 0,
-    bloomStrength: 0.58,
+    tiltX: STOP_TORUS_TILT,
+    mouseRepulsion: 0.4,
+    bloomStrength: 0.44,
   };
 }
 

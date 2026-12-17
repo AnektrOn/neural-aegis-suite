@@ -7,11 +7,13 @@ export interface BreathingOrbDrive {
 }
 
 const ORB_CONFIG = {
-  radius: { min: 1.1, max: 1.9 },
+  radius: { min: 1.15, max: 2.05 },
   colors: { inhaleHue: 195, exhaleHue: 260 },
-  camera: { distance: 5.2, parallaxIntensity: 0.6 },
+  camera: { distance: 5.0, parallaxIntensity: 0.55 },
   jitter: 0.15,
-  pointSize: 0.03,
+  pointSize: 0.032,
+  /** Lift orb in shorter modal canvas (mobile). */
+  verticalOffset: 0.42,
 };
 
 function resolveParticleCount(): number {
@@ -113,6 +115,8 @@ export function ToolboxBreathingOrbEngine({
     });
 
     const particleSystem = new THREE.Points(particleGeometry, particleMaterial);
+    const compactCanvas = container.clientHeight > 0 && container.clientHeight < 520;
+    particleSystem.position.y = compactCanvas ? ORB_CONFIG.verticalOffset : 0.12;
     scene.add(particleSystem);
 
     const mouse = new THREE.Vector2(0, 0);
@@ -123,11 +127,13 @@ export function ToolboxBreathingOrbEngine({
       const w = container.clientWidth;
       const h = container.clientHeight;
       if (w === 0 || h === 0) return;
+      const compact = h < 520;
+      particleSystem.position.y = compact ? ORB_CONFIG.verticalOffset : 0.12;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
       particleMaterial.uniforms.u_pointSize.value =
-        ORB_CONFIG.pointSize * renderer.getPixelRatio() * 100;
+        ORB_CONFIG.pointSize * renderer.getPixelRatio() * (compact ? 110 : 100);
     };
 
     const onMouseMove = (e: MouseEvent) => {
@@ -174,7 +180,7 @@ export function ToolboxBreathingOrbEngine({
         (mouse.x * ORB_CONFIG.camera.parallaxIntensity - camera.position.x) * 0.02;
       camera.position.y +=
         (-mouse.y * ORB_CONFIG.camera.parallaxIntensity - camera.position.y) * 0.02;
-      camera.lookAt(scene.position);
+      camera.lookAt(0, particleSystem.position.y, 0);
 
       renderer.render(scene, camera);
     };

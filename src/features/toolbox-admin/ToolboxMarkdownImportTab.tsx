@@ -206,8 +206,8 @@ function ToolboxMarkdownImportPanel({ onImported }: Props) {
         if (summary.issues.length > 0) {
           throw new Error(summary.issues.map((i) => i.message).join(" · "));
         }
-        templates += summary.createdToolboxTemplates;
-        assignments += summary.createdToolboxAssignments;
+        templates += summary.createdToolboxTemplates + summary.updatedToolboxTemplates;
+        assignments += summary.createdToolboxAssignments + summary.updatedToolboxAssignments;
         skipped += summary.skippedDuplicateToolboxAssignments;
       }
 

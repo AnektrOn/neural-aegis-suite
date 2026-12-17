@@ -292,7 +292,7 @@ function ToolboxExerciseModalLayer({
           onInteractOutside={(e) => e.preventDefault()}
           onEscapeKeyDown={(e) => e.preventDefault()}
           className={cn(
-            "fixed inset-0 left-0 top-0 !z-[220] h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 gap-0 overflow-hidden rounded-none border-0 bg-black p-0",
+            "!fixed !inset-0 !left-0 !top-0 !z-[220] flex h-[100dvh] max-h-[100dvh] w-[100dvw] max-w-[100dvw] !translate-x-0 !translate-y-0 flex-col gap-0 overflow-hidden rounded-none border-0 bg-black p-0 data-[state=open]:!zoom-in-100",
           )}
         >
           <div className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-start justify-between gap-3 p-3 sm:p-4">
@@ -344,7 +344,7 @@ function ToolboxExerciseModalLayer({
               </button>
             </div>
           </div>
-          <div className="relative h-full min-h-0 w-full">
+          <div className="relative min-h-0 w-full flex-1">
             {item ? (
               renderExerciseBody(item)
             ) : (

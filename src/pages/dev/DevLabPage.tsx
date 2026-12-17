@@ -21,6 +21,8 @@ import { cn } from "@/lib/utils";
 
 type DevFeature = {
   path: string;
+  /** Lien externe (ex. Remotion Studio) — prioritaire sur `path`. */
+  externalHref?: string;
   title: string;
   titleEn: string;
   blurb: string;
@@ -220,6 +222,18 @@ const FEATURES: DevFeature[] = [
     accent: "from-rose-500/20 to-pink-500/5",
   },
   {
+    path: "",
+    externalHref: "http://localhost:3000",
+    title: "AEGIS Video — Remotion Studio",
+    titleEn: "AEGIS Video — Remotion Studio",
+    blurb: "Preview / export : `npm run video:dev` → Scenes → Scene-* (layout chargé depuis dev/layouts/*.json).",
+    blurbEn: "Preview / export: `npm run video:dev` → Scenes → Scene-* (layout from dev/layouts/*.json).",
+    status: "film",
+    tags: ["remotion", "studio"],
+    icon: Film,
+    accent: "from-stone-600/25 to-stone-900/40",
+  },
+  {
     path: "/dev/quantum-nebula",
     title: "Quantum Nebula",
     titleEn: "Quantum Nebula",
@@ -240,6 +254,28 @@ const FEATURES: DevFeature[] = [
     tags: ["toolbox", "presets", "widgets"],
     icon: Sparkles,
     accent: "from-violet-500/20 to-fuchsia-500/5",
+  },
+  {
+    path: "/dev/toolbox-member",
+    title: "Toolbox Membre — Cercle",
+    titleEn: "Member Toolbox — Circle",
+    blurb: "Refonte UX (Cercle → Sceau → Opération). Lab hors /toolbox prod.",
+    blurbEn: "UX redesign (Circle → Seal → Operation). Lab outside prod /toolbox.",
+    status: "playground",
+    tags: ["toolbox", "member", "ux"],
+    icon: ListChecks,
+    accent: "from-amber-500/25 to-yellow-500/10",
+  },
+  {
+    path: "/dev/toolbox-type-design",
+    title: "Toolbox — Design par type",
+    titleEn: "Toolbox — Per-type design",
+    blurb: "Un slug à la fois (plein écran), familles séparées — revue design avant prod.",
+    blurbEn: "One slug at a time (fullscreen), split by family — design review before prod.",
+    status: "playground",
+    tags: ["toolbox", "design", "presets"],
+    icon: Sparkles,
+    accent: "from-emerald-500/20 to-teal-500/5",
   },
   {
     path: "/dev/logos",
@@ -347,7 +383,20 @@ export default function DevLabPage() {
           {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
-              <li key={feature.path}>
+              <li key={feature.externalHref ?? feature.path}>
+                {feature.externalHref ? (
+                  <a
+                    href={feature.externalHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(
+                      "group relative flex h-full flex-col overflow-hidden rounded-xl border border-border/70 bg-card/40 p-4 transition",
+                      "hover:border-primary/40 hover:bg-card/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    )}
+                  >
+                    {cardInner(feature, Icon, isFR)}
+                  </a>
+                ) : (
                 <Link
                   to={feature.path}
                   className={cn(
@@ -355,6 +404,25 @@ export default function DevLabPage() {
                     "hover:border-primary/40 hover:bg-card/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   )}
                 >
+                  {cardInner(feature, Icon, isFR)}
+                </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </main>
+    </div>
+  );
+}
+
+function cardInner(
+  feature: DevFeature,
+  Icon: DevFeature["icon"],
+  isFR: boolean,
+) {
+  return (
+                <>
                   <div
                     aria-hidden
                     className={cn(
@@ -393,18 +461,12 @@ export default function DevLabPage() {
                           </span>
                         ))}
                         <span className="ml-auto inline-flex items-center gap-0.5 text-[10px] text-muted-foreground opacity-0 transition group-hover:opacity-100">
-                          {feature.path}
+                          {feature.externalHref ?? feature.path}
                           <ArrowUpRight className="h-3 w-3" />
                         </span>
                       </div>
                     </div>
                   </div>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </main>
-    </div>
+                </>
   );
 }

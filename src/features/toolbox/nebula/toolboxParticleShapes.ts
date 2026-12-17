@@ -244,12 +244,13 @@ export function buildVortexTargets(particleCount: number, radius: number): Float
   const rand = mulberry32(17);
   const samples: number[] = [];
   const arms = 3;
-  for (let i = 0; i < 9000; i++) {
+  for (let i = 0; i < 9500; i++) {
     const arm = i % arms;
     const t = rand();
-    const r = Math.pow(t, 0.65) * radius * 0.95;
-    const ang = arm * ((Math.PI * 2) / arms) + t * Math.PI * 3.2 + (rand() - 0.5) * 0.25;
-    const y = (rand() - 0.5) * radius * 0.18 * (1 - t * 0.6);
+    const r = Math.pow(t, 0.58) * radius * 0.96;
+    const ang =
+      arm * ((Math.PI * 2) / arms) + t * Math.PI * 3.6 + (rand() - 0.5) * 0.18;
+    const y = (rand() - 0.5) * radius * 0.28 * (1 - t * 0.45);
     samples.push(Math.cos(ang) * r, y, Math.sin(ang) * r);
   }
   return assignSamples(samples, particleCount, rand);
@@ -267,10 +268,10 @@ export function buildColumnTargets(particleCount: number, radius: number): Float
     samples.push(Math.cos(a) * r, y, Math.sin(a) * r);
   }
   // crossbar
-  for (let i = 0; i < 2200; i++) {
-    const x = (rand() - 0.5) * radius * 1.35;
-    const y = radius * 0.55 + (rand() - 0.5) * 0.08 * radius;
-    const z = (rand() - 0.5) * 0.1 * radius;
+  for (let i = 0; i < 2800; i++) {
+    const x = (rand() - 0.5) * radius * 1.45;
+    const y = radius * 0.55 + (rand() - 0.5) * 0.05 * radius;
+    const z = (rand() - 0.5) * 0.06 * radius;
     samples.push(x, y, z);
   }
   return assignSamples(samples, particleCount, rand);
@@ -280,16 +281,16 @@ export function buildColumnTargets(particleCount: number, radius: number): Float
 export function buildRingsTargets(particleCount: number, radius: number): Float32Array {
   const rand = mulberry32(41);
   const samples: number[] = [];
-  const rings = [0.28, 0.48, 0.68, 0.9];
+  const rings = [0.24, 0.46, 0.7, 0.92];
   for (const rr of rings) {
     const ringR = radius * rr;
-    const count = Math.floor(1800 + rr * 1600);
+    const count = Math.floor(2000 + rr * 1800);
     for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + rand() * 0.02;
-      const wobble = 1 + (rand() - 0.5) * 0.04;
+      const a = (i / count) * Math.PI * 2 + rand() * 0.015;
+      const wobble = 1 + (rand() - 0.5) * 0.025;
       samples.push(
         Math.cos(a) * ringR * wobble,
-        (rand() - 0.5) * 0.06 * radius,
+        (rand() - 0.5) * 0.035 * radius,
         Math.sin(a) * ringR * wobble,
       );
     }
@@ -301,10 +302,10 @@ export function buildRingsTargets(particleCount: number, radius: number): Float3
 export function buildStreamTargets(particleCount: number, radius: number): Float32Array {
   const rand = mulberry32(53);
   const samples: number[] = [];
-  for (let i = 0; i < 8500; i++) {
+  for (let i = 0; i < 9000; i++) {
     const t = rand();
-    const z = (t - 0.35) * radius * 1.6;
-    const flare = 0.06 * radius + t * 0.55 * radius;
+    const z = (t - 0.28) * radius * 2.05;
+    const flare = 0.05 * radius + t * 0.48 * radius;
     const a = rand() * Math.PI * 2;
     const r = flare * Math.pow(rand(), 0.7);
     samples.push(Math.cos(a) * r, Math.sin(a) * r * 0.7, z);
@@ -428,6 +429,103 @@ export function buildSphereTargets(particleCount: number, radius: number): Float
   return assignSamples(samples, particleCount, rand);
 }
 
+/** Points along a 3D segment (wireframe primitives). */
+function pushLine3D(
+  samples: number[],
+  ax: number,
+  ay: number,
+  az: number,
+  bx: number,
+  by: number,
+  bz: number,
+  count: number,
+  rand: () => number,
+  thickness = 0.012,
+) {
+  for (let i = 0; i < count; i++) {
+    const t = rand();
+    const j = (rand() - 0.5) * thickness;
+    samples.push(
+      ax + (bx - ax) * t + j,
+      ay + (by - ay) * t + j,
+      az + (bz - az) * t + j,
+    );
+  }
+}
+
+/** Archimedes spiral in XZ — STOP « S » (flat, reads clearly when tilted). */
+export function buildSpiralFlatTargets(particleCount: number, radius: number): Float32Array {
+  const rand = mulberry32(137);
+  const samples: number[] = [];
+  const turns = 3.2;
+  const maxTheta = turns * Math.PI * 2;
+  const b = (radius * 0.92) / maxTheta;
+  for (let i = 0; i < 10500; i++) {
+    const t = rand();
+    const theta = t * maxTheta;
+    const r = b * theta * (0.92 + rand() * 0.06);
+    const x = Math.cos(theta) * r;
+    const z = Math.sin(theta) * r;
+    const y = (rand() - 0.5) * radius * 0.04;
+    samples.push(x, y, z);
+  }
+  return assignSamples(samples, particleCount, rand, 0.008);
+}
+
+/** Rose des vents — 8 axes + hub (STOP « T » orientation). */
+export function buildCompassTargets(particleCount: number, radius: number): Float32Array {
+  const rand = mulberry32(149);
+  const samples: number[] = [];
+  const hubR = radius * 0.14;
+  for (let i = 0; i < 1600; i++) {
+    const a = rand() * Math.PI * 2;
+    const r = hubR * Math.pow(rand(), 0.5);
+    samples.push(Math.cos(a) * r, (rand() - 0.5) * radius * 0.03, Math.sin(a) * r);
+  }
+  for (let arm = 0; arm < 8; arm++) {
+    const ang = (arm / 8) * Math.PI * 2 - Math.PI / 2;
+    const isCardinal = arm % 2 === 0;
+    const len = radius * (isCardinal ? 0.92 : 0.62);
+    const cx = 0;
+    const cz = 0;
+    const ex = Math.cos(ang) * len;
+    const ez = Math.sin(ang) * len;
+    pushLine3D(samples, cx, 0, cz, ex, 0, ez, isCardinal ? 1100 : 750, rand, 0.01);
+  }
+  return assignSamples(samples, particleCount, rand, 0.008);
+}
+
+/** Sphère fil de fer — méridiens + parallèles (STOP « O » observation). */
+export function buildSphereCageTargets(particleCount: number, radius: number): Float32Array {
+  const rand = mulberry32(161);
+  const samples: number[] = [];
+  const R = radius * 0.88;
+  const meridians = 10;
+  const parallels = 7;
+  for (let m = 0; m < meridians; m++) {
+    const phi0 = (m / meridians) * Math.PI;
+    for (let i = 0; i < 520; i++) {
+      const theta = (i / 519) * Math.PI * 2;
+      const x = R * Math.sin(phi0) * Math.cos(theta);
+      const y = R * Math.cos(phi0);
+      const z = R * Math.sin(phi0) * Math.sin(theta);
+      const j = (rand() - 0.5) * 0.012 * radius;
+      samples.push(x + j, y + j, z + j);
+    }
+  }
+  for (let p = 1; p < parallels; p++) {
+    const phi = (p / parallels) * Math.PI;
+    const ringR = R * Math.sin(phi);
+    const y = R * Math.cos(phi);
+    for (let i = 0; i < 480; i++) {
+      const theta = (i / 479) * Math.PI * 2;
+      const j = (rand() - 0.5) * 0.012 * radius;
+      samples.push(Math.cos(theta) * ringR + j, y + j, Math.sin(theta) * ringR + j);
+    }
+  }
+  return assignSamples(samples, particleCount, rand, 0.006);
+}
+
 /** Soft torus — breath hold / coherence. */
 export function buildTorusTargets(particleCount: number, radius: number): Float32Array {
   const rand = mulberry32(101);
@@ -458,6 +556,9 @@ export const TOOLBOX_SHAPE_LIBRARY = {
   dome: buildDomeTargets,
   tunnel: buildTunnelTargets,
   torus: buildTorusTargets,
+  spiral_flat: buildSpiralFlatTargets,
+  compass: buildCompassTargets,
+  sphere_cage: buildSphereCageTargets,
   body: buildBodyTargets,
   lotus: buildLotusTargets,
 } as const;

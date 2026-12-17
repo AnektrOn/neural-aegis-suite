@@ -10,6 +10,11 @@ import {
 } from "@/lib/toolbox-template-bilingual";
 import { lookupCatalogFrToEn } from "@/lib/toolbox-widget-i18n";
 import { getBuiltinToolboxContentTypeDefinition } from "@/lib/toolbox-content-type-definitions";
+import {
+  type CatalogImportPlanEntry,
+  diffCatalogFields,
+  planAssignmentRefreshPatch,
+} from "@/services/toolboxCatalogImportGuards";
 
 export function isKnownToolboxContentType(contentType: string): boolean {
   if (!contentType?.trim()) return false;
@@ -180,11 +185,15 @@ export interface ToolboxCatalogImportPayload {
 export interface ImportExecutionSummary {
   dryRun: boolean;
   createdToolboxTemplates: number;
+  updatedToolboxTemplates: number;
   createdToolboxAssignments: number;
+  updatedToolboxAssignments: number;
   createdHabitTemplates: number;
   createdJournalPromptTemplates: number;
   skippedDuplicates: number;
   skippedDuplicateToolboxAssignments: number;
+  /** Field-by-field preview (always filled for toolbox items; dry-run does not write). */
+  plan: CatalogImportPlanEntry[];
   issues: ValidationIssue[];
 }
 
@@ -652,21 +661,10 @@ export async function assignHabitTemplateToUser(params: {
   return { skipped: false as const, data };
 }
 
-export async function assignToolboxTemplateToUser(params: {
-  actorId: string;
-  userId: string;
-  templateId: string;
-  userDeliveryStatus?: ToolboxUserDeliveryStatus;
-  customWidgetConfig?: Record<string, unknown>;
-}) {
-  const { actorId, userId, templateId, userDeliveryStatus = "active", customWidgetConfig } = params;
-  const { data: template, error: tErr } = await supabase
-    .from("toolbox_templates" as any)
-    .select("*")
-    .eq("id", templateId)
-    .single();
-  if (tErr) throw tErr;
-
+async function buildAssignmentFieldsFromTemplate(
+  template: Record<string, unknown>,
+  customWidgetConfig?: Record<string, unknown>,
+) {
   const rawTplCfg = ((template as any).widget_config || {}) as Record<string, unknown>;
   const enrichedTplCfg: Record<string, unknown> = {
     ...rawTplCfg,
@@ -692,8 +690,7 @@ export async function assignToolboxTemplateToUser(params: {
     );
   }
 
-  const assignment = {
-    user_id: userId,
+  return {
     content_type: (template as any).content_type,
     title: (template as any).title,
     title_i18n: hasIndependentFrEn((template as any).title_i18n)
@@ -706,6 +703,111 @@ export async function assignToolboxTemplateToUser(params: {
       : mergeI18nObject((template as any).description_i18n ?? null, null, null, (template as any).description ?? null),
     external_url: (template as any).external_url,
     widget_config: customWidgetConfig ? { ...widget_config, ...customWidgetConfig } : widget_config,
+  };
+}
+
+/** Update an existing assignment from its template without deleting the row (keeps completion history). */
+export async function refreshToolboxAssignmentFromTemplate(params: {
+  assignmentId: string;
+  templateId: string;
+  actorId: string;
+  userDeliveryStatus?: ToolboxUserDeliveryStatus;
+  customWidgetConfig?: Record<string, unknown>;
+  /** When omitted, the current assignment row is loaded. */
+  existingAssignment?: {
+    widget_config?: Record<string, unknown> | null;
+    user_delivery_status?: string | null;
+    title?: string;
+    title_i18n?: unknown;
+    description?: string | null;
+    description_i18n?: unknown;
+    duration?: string | null;
+    external_url?: string | null;
+    content_type?: string;
+  } | null;
+}) {
+  const { assignmentId, templateId, actorId, userDeliveryStatus = "active", customWidgetConfig } = params;
+  const { data: template, error: tErr } = await supabase
+    .from("toolbox_templates" as any)
+    .select("*")
+    .eq("id", templateId)
+    .single();
+  if (tErr) throw tErr;
+
+  let existing = params.existingAssignment ?? null;
+  if (!existing) {
+    const { data: row, error: aErr } = await supabase
+      .from("toolbox_assignments" as any)
+      .select(
+        "widget_config,user_delivery_status,title,title_i18n,description,description_i18n,duration,external_url,content_type",
+      )
+      .eq("id", assignmentId)
+      .single();
+    if (aErr) throw aErr;
+    existing = row as any;
+  }
+
+  const fields = await buildAssignmentFieldsFromTemplate(template as any, customWidgetConfig);
+  const planned = planAssignmentRefreshPatch({
+    templateFields: fields as Record<string, unknown>,
+    existingAssignment: existing || {},
+    desiredStatus: userDeliveryStatus,
+  });
+
+  if (planned.fields.length === 0) {
+    const { data } = await supabase
+      .from("toolbox_assignments" as any)
+      .select("*")
+      .eq("id", assignmentId)
+      .single();
+    return data;
+  }
+
+  const { data, error } = await supabase
+    .from("toolbox_assignments" as any)
+    .update(planned.patch as any)
+    .eq("id", assignmentId)
+    .select("*")
+    .single();
+  if (error) throw error;
+
+  await logProgramEvent({
+    actor_id: actorId,
+    user_id: (data as any).user_id,
+    entity_type: "toolbox_assignment",
+    entity_id: assignmentId,
+    event_type: "assignment_refreshed_from_template",
+    metadata: {
+      template_id: templateId,
+      content_type: (template as any).content_type,
+      preserved_personalization: planned.preservedPersonalizationKeys,
+      skipped_status_inactive: planned.skippedStatusBecauseInactive,
+    },
+  });
+
+  return data;
+}
+
+export async function assignToolboxTemplateToUser(params: {
+  actorId: string;
+  userId: string;
+  templateId: string;
+  userDeliveryStatus?: ToolboxUserDeliveryStatus;
+  customWidgetConfig?: Record<string, unknown>;
+}) {
+  const { actorId, userId, templateId, userDeliveryStatus = "active", customWidgetConfig } = params;
+  const { data: template, error: tErr } = await supabase
+    .from("toolbox_templates" as any)
+    .select("*")
+    .eq("id", templateId)
+    .single();
+  if (tErr) throw tErr;
+
+  const fields = await buildAssignmentFieldsFromTemplate(template as any, customWidgetConfig);
+
+  const assignment = {
+    user_id: userId,
+    ...fields,
     assigned_by: actorId,
     template_id: (template as any).id,
     user_delivery_status: userDeliveryStatus,
@@ -1341,79 +1443,254 @@ export async function runToolboxCatalogImport(params: {
   const summary: ImportExecutionSummary = {
     dryRun,
     createdToolboxTemplates: 0,
+    updatedToolboxTemplates: 0,
     createdToolboxAssignments: 0,
+    updatedToolboxAssignments: 0,
     createdHabitTemplates: 0,
     createdJournalPromptTemplates: 0,
     skippedDuplicates: 0,
     skippedDuplicateToolboxAssignments: 0,
+    plan: [],
     issues,
   };
 
   if (issues.length > 0) return summary;
-  if (dryRun) return summary;
 
   for (const t of payload.toolbox_items || []) {
     let templateId: string | null = null;
     const key = normalizeKey(t.external_key);
+    const titleMerged = mergeI18nObject(t.title_i18n ?? null, t.title_fr ?? null, t.title_en ?? null, t.title);
+    const descriptionMerged = mergeI18nObject(
+      t.description_i18n ?? null,
+      t.description_fr ?? null,
+      t.description_en ?? null,
+      t.description ?? null
+    );
+    const { title_i18n: titleI18n, description_i18n: descriptionI18n } = finalizeToolboxTemplateI18nChunks(
+      titleMerged,
+      descriptionMerged,
+    );
+    const { widget_config: hydratedWidget } = hydrateToolboxWidgetConfigForPersistence(
+      t.content_type,
+      (t.widget_config || {}) as Record<string, unknown>
+    );
+    const templateInput: ToolboxTemplateInput = {
+      external_key: t.external_key,
+      content_type: t.content_type,
+      title: t.title,
+      title_i18n: titleMerged,
+      duration: t.duration,
+      description: t.description,
+      description_i18n: descriptionMerged,
+      external_url: t.external_url,
+      widget_config: t.widget_config,
+      is_active: t.is_active ?? true,
+      archetype_targets: t.archetype_targets,
+      shadow_targets: t.shadow_targets,
+    };
+
+    let existingTemplate: Record<string, unknown> | null = null;
     if (key) {
       const { data: existing } = await supabase
         .from("toolbox_templates" as any)
-        .select("id")
+        .select(
+          "id,content_type,title,title_i18n,description,description_i18n,duration,external_url,widget_config,is_active,archetype_targets,shadow_targets,external_key",
+        )
         .eq("external_key", key)
         .maybeSingle();
       if ((existing as any)?.id) {
         templateId = (existing as any).id as string;
-        summary.skippedDuplicates += 1;
+        existingTemplate = existing as any;
       }
     }
 
-    if (!templateId) {
-      const created = await createToolboxTemplate(
-        {
-          external_key: t.external_key,
+    if (existingTemplate && templateId) {
+      const afterTemplate: Record<string, unknown> = {
+        content_type: t.content_type,
+        title: t.title.trim(),
+        title_i18n: titleI18n,
+        description: t.description?.trim() || null,
+        description_i18n: descriptionI18n,
+        duration: t.duration?.trim() || null,
+        external_url: t.external_url?.trim() || null,
+        widget_config: hydratedWidget,
+        is_active: t.is_active ?? true,
+        archetype_targets: asArray(t.archetype_targets),
+        shadow_targets: asArray(t.shadow_targets),
+      };
+      const beforeTemplate: Record<string, unknown> = {
+        content_type: existingTemplate.content_type,
+        title: existingTemplate.title,
+        title_i18n: existingTemplate.title_i18n,
+        description: existingTemplate.description ?? null,
+        description_i18n: existingTemplate.description_i18n,
+        duration: existingTemplate.duration ?? null,
+        external_url: existingTemplate.external_url ?? null,
+        widget_config: existingTemplate.widget_config || {},
+        is_active: existingTemplate.is_active ?? true,
+        archetype_targets: asArray(existingTemplate.archetype_targets as string[] | undefined),
+        shadow_targets: asArray(existingTemplate.shadow_targets as string[] | undefined),
+      };
+      const templateFields = diffCatalogFields(beforeTemplate, afterTemplate);
+      if (templateFields.length === 0) {
+        summary.plan.push({
+          entity: "toolbox_template",
+          action: "skip",
+          external_key: key,
+          id: templateId,
+          reason: "aucune différence",
+          fields: [],
+        });
+      } else {
+        summary.plan.push({
+          entity: "toolbox_template",
+          action: "update",
+          external_key: key,
+          id: templateId,
+          fields: templateFields,
+        });
+        if (!dryRun) {
+          await updateToolboxTemplate(templateId, templateInput, actorId);
+        }
+        summary.updatedToolboxTemplates += 1;
+      }
+    } else {
+      summary.plan.push({
+        entity: "toolbox_template",
+        action: "create",
+        external_key: key,
+        fields: diffCatalogFields({}, {
           content_type: t.content_type,
           title: t.title,
-          title_i18n: mergeI18nObject(t.title_i18n ?? null, t.title_fr ?? null, t.title_en ?? null, t.title),
-          duration: t.duration,
-          description: t.description,
-          description_i18n: mergeI18nObject(
-            t.description_i18n ?? null,
-            t.description_fr ?? null,
-            t.description_en ?? null,
-            t.description ?? null
-          ),
-          external_url: t.external_url,
-          widget_config: t.widget_config,
-          is_active: t.is_active ?? true,
-          archetype_targets: t.archetype_targets,
-          shadow_targets: t.shadow_targets,
-        },
-        actorId
-      );
-      templateId = (created as any).id as string;
+          widget_config: hydratedWidget,
+        }),
+      });
+      if (!dryRun) {
+        const created = await createToolboxTemplate(templateInput, actorId);
+        templateId = (created as any).id as string;
+      }
       summary.createdToolboxTemplates += 1;
     }
 
     const targets = resolveToolboxItemAssignments(t, payload);
     for (const { userId, status } of targets) {
+      if (!templateId && dryRun) {
+        summary.plan.push({
+          entity: "toolbox_assignment",
+          action: "create",
+          external_key: key,
+          user_id: userId,
+          reason: "nouveau gabarit (dry-run) → nouvelle assignation",
+          fields: [
+            { path: "user_delivery_status", from: null, to: status },
+            { path: "user_id", from: null, to: userId },
+          ],
+        });
+        summary.createdToolboxAssignments += 1;
+        continue;
+      }
+
       const { data: dup } = await supabase
         .from("toolbox_assignments" as any)
-        .select("id")
+        .select(
+          "id,widget_config,user_delivery_status,title,title_i18n,description,description_i18n,duration,external_url,content_type",
+        )
         .eq("user_id", userId)
         .eq("template_id", templateId)
         .maybeSingle();
+
       if ((dup as any)?.id) {
-        summary.skippedDuplicateToolboxAssignments += 1;
+        // Prefer freshly hydrated catalog widget; after a real template update the DB matches.
+        const templateFields = {
+          content_type: t.content_type,
+          title: t.title.trim(),
+          title_i18n: titleI18n,
+          description: t.description?.trim() || null,
+          description_i18n: descriptionI18n,
+          duration: t.duration?.trim() || null,
+          external_url: t.external_url?.trim() || null,
+          widget_config: hydratedWidget,
+        };
+        const planned = planAssignmentRefreshPatch({
+          templateFields,
+          existingAssignment: dup as any,
+          desiredStatus: status,
+        });
+
+        if (planned.fields.length === 0) {
+          summary.plan.push({
+            entity: "toolbox_assignment",
+            action: "skip",
+            external_key: key,
+            id: (dup as any).id,
+            user_id: userId,
+            reason: planned.skippedStatusBecauseInactive
+              ? "inactive préservé · aucune autre différence"
+              : "aucune différence",
+            fields: [],
+          });
+          summary.skippedDuplicateToolboxAssignments += 1;
+          continue;
+        }
+
+        const reasonParts: string[] = [];
+        if (planned.skippedStatusBecauseInactive) {
+          reasonParts.push("statut inactive non réactivé");
+        }
+        if (planned.preservedPersonalizationKeys.length) {
+          reasonParts.push(
+            `personnalisation préservée: ${planned.preservedPersonalizationKeys.join(", ")}`,
+          );
+        }
+
+        summary.plan.push({
+          entity: "toolbox_assignment",
+          action: "update",
+          external_key: key,
+          id: (dup as any).id,
+          user_id: userId,
+          reason: reasonParts.length ? reasonParts.join(" · ") : undefined,
+          fields: planned.fields,
+        });
+
+        if (!dryRun) {
+          await refreshToolboxAssignmentFromTemplate({
+            assignmentId: (dup as any).id as string,
+            templateId: templateId!,
+            actorId,
+            userDeliveryStatus: status,
+            existingAssignment: dup as any,
+          });
+        }
+        summary.updatedToolboxAssignments += 1;
         continue;
       }
-      await assignToolboxTemplateToUser({
-        actorId,
-        userId,
-        templateId,
-        userDeliveryStatus: status,
+
+      summary.plan.push({
+        entity: "toolbox_assignment",
+        action: "create",
+        external_key: key,
+        user_id: userId,
+        fields: [
+          { path: "user_delivery_status", from: null, to: status },
+          { path: "user_id", from: null, to: userId },
+          { path: "template_id", from: null, to: templateId },
+        ],
       });
+      if (!dryRun && templateId) {
+        await assignToolboxTemplateToUser({
+          actorId,
+          userId,
+          templateId,
+          userDeliveryStatus: status,
+        });
+      }
       summary.createdToolboxAssignments += 1;
     }
+  }
+
+  if (dryRun) {
+    return summary;
   }
 
   for (const h of payload.habit_items || []) {
@@ -1496,7 +1773,9 @@ export async function runToolboxCatalogImport(params: {
     event_type: "catalog_import_completed",
     metadata: {
       created_toolbox: summary.createdToolboxTemplates,
+      updated_toolbox: summary.updatedToolboxTemplates,
       created_toolbox_assignments: summary.createdToolboxAssignments,
+      updated_toolbox_assignments: summary.updatedToolboxAssignments,
       created_habits: summary.createdHabitTemplates,
       created_journal: summary.createdJournalPromptTemplates,
       skipped: summary.skippedDuplicates,

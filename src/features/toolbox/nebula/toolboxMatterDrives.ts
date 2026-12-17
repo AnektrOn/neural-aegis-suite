@@ -2,9 +2,31 @@ import type { ToolboxMatterDrive } from "./pilots/ToolboxMatterEngine";
 import type { BreathPhase } from "./toolboxNebulaSync";
 import type { MicroHeroPreset } from "@/lib/toolbox-slug-themes";
 import { engineIdForSlug } from "./toolboxNebulaVisuals";
+import { MATTER_MOTION_FACTOR } from "./pilots/toolboxMatterTuning";
 
 function easeInOut(t: number): number {
   return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+/** Subtle living motion so idle matter never looks frozen. */
+export function withMatterAmbient(
+  drive: ToolboxMatterDrive,
+  elapsedSec: number,
+  strength = 1,
+): ToolboxMatterDrive {
+  const t = elapsedSec * MATTER_MOTION_FACTOR;
+  const beat = 0.5 + 0.5 * Math.sin(t * 1.08);
+  const wobble = 0.5 + 0.5 * Math.sin(t * 0.43 + 0.9);
+  const s = Math.max(0, strength);
+  const freeze = drive.freeze ?? 0;
+  const live = 1 - Math.min(1, freeze * 0.85);
+  return {
+    ...drive,
+    displace: (drive.displace ?? 0.07) + (beat * 0.028 + wobble * 0.018) * s * live,
+    timeScale: Math.max(0.14, (drive.timeScale ?? 0.22) + beat * 0.14 * s * live),
+    rotation: Math.max(0.12, (drive.rotation ?? 0.28) + wobble * 0.22 * s * live),
+    fresnel: (drive.fresnel ?? 0.52) + beat * 0.05 * s,
+  };
 }
 
 function clamp01(t: number): number {
@@ -19,14 +41,15 @@ export function driveForMatterBreath(
 ): ToolboxMatterDrive {
   if (!isRunning) {
     return {
-      meshScale: 0.5,
-      displace: 0.07,
-      freeze: 0.15,
-      fresnel: 0.55,
-      timeScale: 0.2,
-      rotation: 0.35,
+      meshScale: 0.82,
+      displace: 0.06,
+      freeze: 0.12,
+      fresnel: 0.62,
+      timeScale: 0.22,
+      rotation: 0.32,
       hue: 175,
-      opacity: 0.9,
+      noiseScale: 1.85,
+      opacity: 0.92,
     };
   }
 
@@ -35,49 +58,51 @@ export function driveForMatterBreath(
   switch (phase) {
     case "breath_in":
       return {
-        meshScale: 0.42 + t * 0.3,
-        displace: 0.05 + t * 0.1,
+        meshScale: 0.78 + t * 0.22,
+        displace: 0.06 + t * 0.09,
         freeze: 0,
-        fresnel: 0.4 + t * 0.2,
-        timeScale: 0.35,
-        rotation: 0.45,
+        fresnel: 0.48 + t * 0.28,
+        timeScale: 0.32,
+        rotation: 0.42,
         hue: 175,
-        noiseScale: 1.9,
-        opacity: 0.92,
+        noiseScale: 1.95,
+        opacity: 0.94,
       };
     case "pause1":
       return {
-        meshScale: 0.72,
-        displace: 0.03,
+        meshScale: 1.02,
+        displace: 0.04,
         freeze: 0.92,
-        fresnel: 1.05,
+        fresnel: 1.08,
         timeScale: 0.05,
         rotation: 0.05,
         hue: 168,
-        noiseScale: 1.4,
-        opacity: 0.95,
+        noiseScale: 1.45,
+        opacity: 0.96,
       };
     case "breath_out":
       return {
-        meshScale: 0.72 - t * 0.3,
-        displace: 0.14 - t * 0.1,
+        meshScale: 1.02 - t * 0.24,
+        displace: 0.12 - t * 0.08,
         freeze: 0,
-        fresnel: 0.55,
-        timeScale: 0.28,
-        rotation: 0.4,
+        fresnel: 0.58,
+        timeScale: 0.26,
+        rotation: 0.38,
         hue: 185,
-        opacity: 0.9,
+        noiseScale: 1.8,
+        opacity: 0.92,
       };
     case "pause2":
       return {
-        meshScale: 0.42,
-        displace: 0.03,
-        freeze: 0.65,
-        fresnel: 0.7,
+        meshScale: 0.78,
+        displace: 0.04,
+        freeze: 0.62,
+        fresnel: 0.72,
         timeScale: 0.08,
-        rotation: 0.12,
+        rotation: 0.14,
         hue: 190,
-        opacity: 0.85,
+        noiseScale: 1.6,
+        opacity: 0.9,
       };
     default:
       return { meshScale: 1, freeze: 0 };
@@ -210,23 +235,109 @@ export function driveForMatterMovement(
   }
 }
 
+function easeScene(t: number): number {
+  return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+}
+
+/** Visualisation guidée — matière qui change d’humeur par scène. */
+export function driveForMatterVisualizationScene(
+  sceneId: string,
+  progress: number,
+  isRunning: boolean,
+  elapsedSec: number,
+): ToolboxMatterDrive {
+  if (!isRunning) {
+    return {
+      meshScale: 0.9,
+      displace: 0.05,
+      freeze: 0.35,
+      fresnel: 0.65,
+      timeScale: 0.1,
+      rotation: 0.15,
+      hue: 178,
+      opacity: 0.9,
+    };
+  }
+  const t = easeScene(clamp01(progress));
+  const pulse = 0.5 + 0.5 * Math.sin(elapsedSec * 0.5);
+  switch (sceneId) {
+    case "anchor":
+      return {
+        meshScale: 0.88 + t * 0.08,
+        displace: 0.04,
+        freeze: 0.45 + t * 0.35,
+        fresnel: 0.7 + t * 0.25,
+        timeScale: 0.08,
+        rotation: 0.1,
+        hue: 175,
+        opacity: 0.92,
+      };
+    case "place":
+      return {
+        meshScale: 0.95 + pulse * 0.06,
+        displace: 0.06 + t * 0.04,
+        freeze: 0.2,
+        fresnel: 0.55 + pulse * 0.2,
+        timeScale: 0.18,
+        rotation: 0.28,
+        hue: 198,
+        opacity: 0.9,
+      };
+    case "scene":
+      return {
+        meshScale: 1.02 + t * 0.1,
+        displace: 0.1 + t * 0.08,
+        freeze: 0.08,
+        fresnel: 0.48,
+        timeScale: 0.32,
+        rotation: 0.55,
+        hue: 210 + t * 20,
+        opacity: 0.88,
+      };
+    case "success":
+      return {
+        meshScale: 1.08 + pulse * 0.08,
+        displace: 0.05,
+        freeze: 0.15,
+        fresnel: 0.65 + pulse * 0.35,
+        timeScale: 0.24,
+        rotation: 0.35,
+        hue: 42,
+        opacity: 0.94,
+      };
+    case "return":
+    default:
+      return {
+        meshScale: 0.92 - t * 0.06,
+        displace: 0.04,
+        freeze: 0.5 + t * 0.4,
+        fresnel: 0.72,
+        timeScale: 0.06,
+        rotation: 0.08,
+        hue: 168,
+        opacity: 0.9,
+      };
+  }
+}
+
 export function driveForMatterEngine(slug: string, elapsedSec: number): ToolboxMatterDrive {
   const engine = engineIdForSlug(slug) ?? slug;
   const pulse = 0.5 + 0.5 * Math.sin(elapsedSec * 0.35);
   const beat = 0.5 + 0.5 * Math.sin(elapsedSec * 2.2);
 
-  switch (engine) {
+  const base: ToolboxMatterDrive = (() => {
+    switch (engine) {
     case "attend":
       return {
-        displace: 0.035,
-        noiseScale: 1.45,
-        fresnel: 0.88,
-        timeScale: 0.12,
-        meshScale: 1.08,
+        displace: 0.04,
+        noiseScale: 1.5,
+        fresnel: 0.82,
+        timeScale: 0.2,
+        meshScale: 0.92,
         opacity: 0.92,
-        hue: 270,
-        rotation: 0.18,
-        freeze: 0.35,
+        hue: 268,
+        rotation: 0.26,
+        freeze: 0.1,
       };
     case "intend":
       return {
@@ -382,5 +493,8 @@ export function driveForMatterEngine(slug: string, elapsedSec: number): ToolboxM
         hue: 200,
         freeze: 0.1,
       };
-  }
+    }
+  })();
+
+  return withMatterAmbient(base, elapsedSec);
 }

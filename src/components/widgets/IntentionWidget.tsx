@@ -58,7 +58,7 @@ const RINGS = [
 
 type Phase = "idle" | "reflecting" | "noting" | "done";
 
-function normalizeIntentionConfig(
+export function normalizeIntentionConfig(
   raw: IntentionConfig | undefined,
   t: (k: TranslationKey, p?: Record<string, string | number>) => string,
   locale: Locale

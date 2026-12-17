@@ -1,0 +1,332 @@
+{
+  "version": "toolbox-catalog-v1",
+  "default_user_ids": [
+    "25d80046-d3f4-43f2-933a-ade961f20e28"
+  ],
+  "default_assignment_status": "active",
+  "toolbox_items": [
+    {
+      "external_key": "note-myss-saboteur-001",
+      "content_type": "stop_protocol",
+      "title": "Désamorçage du Saboteur",
+      "title_fr": "Désamorçage du Saboteur",
+      "title_en": "Saboteur Disarming",
+      "widget_config": {
+        "mode": "timed",
+        "step_duration_sec": 10,
+        "distribution_mode": "individual",
+        "why_this_for_you": "Cet exercice cible le réflexe d'auto-sabotage : nommer la pensée, respirer, puis choisir une action alignée.",
+        "why_this_for_you_i18n": {
+          "fr": "Cet exercice cible le réflexe d'auto-sabotage : nommer la pensée, respirer, puis choisir une action alignée.",
+          "en": "This exercise targets the self-sabotage reflex: name the thought, breathe, then choose an aligned action."
+        },
+        "steps": [
+          {
+            "title": "S — Stop",
+            "hint": "Identifie la pensée d'auto-sabotage.",
+            "title_i18n": { "fr": "S — Stop", "en": "S — Stop" },
+            "hint_i18n": {
+              "fr": "Identifie la pensée d'auto-sabotage.",
+              "en": "Identify the self-sabotaging thought."
+            }
+          },
+          {
+            "title": "T — Take a breath",
+            "hint": "Respire.",
+            "title_i18n": { "fr": "T — Respire", "en": "T — Take a breath" },
+            "hint_i18n": {
+              "fr": "Respire.",
+              "en": "Breathe."
+            }
+          },
+          {
+            "title": "O — Observe",
+            "hint": "Observe la pensée d'auto-sabotage.",
+            "title_i18n": { "fr": "O — Observe", "en": "O — Observe" },
+            "hint_i18n": {
+              "fr": "Observe la pensée d'auto-sabotage.",
+              "en": "Observe the self-sabotaging thought."
+            }
+          },
+          {
+            "title": "P — Proceed",
+            "hint": "Choisis une action alignée sur ta souveraineté.",
+            "title_i18n": { "fr": "P — Poursuis", "en": "P — Proceed" },
+            "hint_i18n": {
+              "fr": "Choisis une action alignée sur ta souveraineté.",
+              "en": "Choose an action aligned with your sovereignty."
+            }
+          }
+        ]
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-prostitute-002",
+      "content_type": "journal_prompt",
+      "title": "Bilan de la Prostituée",
+      "title_fr": "Bilan de la Prostituée",
+      "title_en": "Prostitute Audit",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Ce prompt ouvre un bilan sur les moments où l'intégrité a été négociée contre un sentiment de sécurité.",
+        "why_this_for_you_i18n": {
+          "fr": "Ce prompt ouvre un bilan sur les moments où l'intégrité a été négociée contre un sentiment de sécurité.",
+          "en": "This prompt opens a review of moments when integrity was negotiated for a sense of security."
+        },
+        "prompt": "Dans quelle situation aujourd'hui as-tu négocié ton intégrité pour un sentiment de sécurité ?",
+        "prompt_i18n": {
+          "fr": "Dans quelle situation aujourd'hui as-tu négocié ton intégrité pour un sentiment de sécurité ?",
+          "en": "In what situation today did you negotiate your integrity for a sense of security?"
+        }
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-victim-003",
+      "content_type": "affirmations",
+      "title": "Sortie de la Victime",
+      "title_fr": "Sortie de la Victime",
+      "title_en": "Exiting the Victim",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Ces affirmations soutiennent le passage hors de la posture de victime vers la responsabilité et l'agency.",
+        "why_this_for_you_i18n": {
+          "fr": "Ces affirmations soutiennent le passage hors de la posture de victime vers la responsabilité et l'agency.",
+          "en": "These affirmations support moving out of a victim posture toward responsibility and agency."
+        },
+        "affirmations": [
+          "Je suis l'architecte souverain de ma réalité.",
+          "Je transforme mes défis en opportunités de croissance.",
+          "Ma puissance réside dans ma responsabilité totale."
+        ],
+        "affirmations_i18n": [
+          {
+            "fr": "Je suis l'architecte souverain de ma réalité.",
+            "en": "I am the sovereign architect of my reality."
+          },
+          {
+            "fr": "Je transforme mes défis en opportunités de croissance.",
+            "en": "I transform my challenges into growth opportunities."
+          },
+          {
+            "fr": "Ma puissance réside dans ma responsabilité totale.",
+            "en": "My power lies in my total responsibility."
+          }
+        ],
+        "duration_min": 1
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-mystic-004",
+      "content_type": "focus_introspectif",
+      "title": "Ancrage du Mystique",
+      "title_fr": "Ancrage du Mystique",
+      "title_en": "Mystic Grounding",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Ce focus propose un ancrage pour stabiliser le canal de réception (intention M1 du titre).",
+        "why_this_for_you_i18n": {
+          "fr": "Ce focus propose un ancrage pour stabiliser le canal de réception (intention M1 du titre).",
+          "en": "This focus offers grounding to stabilize the reception channel (M1 intention from the title)."
+        },
+        "duration_sec": 600,
+        "intention": "Stabiliser le canal de réception divine (M1).",
+        "intention_i18n": {
+          "fr": "Stabiliser le canal de réception divine (M1).",
+          "en": "Stabilize the divine reception channel (M1)."
+        }
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-sage-005",
+      "content_type": "journal_prompt",
+      "title": "Conseil du Sage",
+      "title_fr": "Conseil du Sage",
+      "title_en": "Sage's Counsel",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Ce prompt invite à extraire une leçon impersonnelle du Sage à partir des interactions du jour.",
+        "why_this_for_you_i18n": {
+          "fr": "Ce prompt invite à extraire une leçon impersonnelle du Sage à partir des interactions du jour.",
+          "en": "This prompt invites extracting an impersonal Sage lesson from today's interactions."
+        },
+        "prompt": "Quelle leçon impersonnelle ton Sage a-t-il extraite de tes interactions aujourd'hui ?",
+        "prompt_i18n": {
+          "fr": "Quelle leçon impersonnelle ton Sage a-t-il extraite de tes interactions aujourd'hui ?",
+          "en": "What impersonal lesson did your Sage extract from your interactions today?"
+        }
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-healer-006",
+      "content_type": "micro_practice",
+      "title": "Main du Guérisseur",
+      "title_fr": "Main du Guérisseur",
+      "title_en": "Healer's Hand",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Cette micro-pratique active le geste du Guérisseur : mains, plexus, respiration de lumière verte.",
+        "why_this_for_you_i18n": {
+          "fr": "Cette micro-pratique active le geste du Guérisseur : mains, plexus, respiration de lumière verte.",
+          "en": "This micro-practice activates the Healer gesture: hands, solar plexus, green healing light breath."
+        },
+        "instructions": "Frotte tes mains, place-les sur ton plexus solaire. Respire la lumière verte de la guérison.",
+        "instructions_i18n": {
+          "fr": "Frotte tes mains, place-les sur ton plexus solaire. Respire la lumière verte de la guérison.",
+          "en": "Rub your hands together, place them on your solar plexus. Breathe in the green light of healing."
+        },
+        "duration_sec": 180
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-warrior-007",
+      "content_type": "micro_practice",
+      "title": "Limites du Guerrier",
+      "title_fr": "Limites du Guerrier",
+      "title_en": "Warrior's Boundaries",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Cette micro-pratique affirme les limites du Guerrier avec un cercle de protection, fermeté et grâce.",
+        "why_this_for_you_i18n": {
+          "fr": "Cette micro-pratique affirme les limites du Guerrier avec un cercle de protection, fermeté et grâce.",
+          "en": "This micro-practice affirms Warrior boundaries with a protection circle, firmness and grace."
+        },
+        "instructions": "Visualise un cercle de protection. Affirme silencieusement tes limites avec fermeté et grâce.",
+        "instructions_i18n": {
+          "fr": "Visualise un cercle de protection. Affirme silencieusement tes limites avec fermeté et grâce.",
+          "en": "Visualize a circle of protection. Silently affirm your boundaries with firmness and grace."
+        },
+        "duration_sec": 60
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-sovereign-008",
+      "content_type": "visualization",
+      "title": "Trône du Souverain",
+      "title_fr": "Trône du Souverain",
+      "title_en": "Sovereign's Throne",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Cette visualisation incarne le Souverain : s'asseoir sur le trône intérieur et commander le royaume avec sagesse.",
+        "why_this_for_you_i18n": {
+          "fr": "Cette visualisation incarne le Souverain : s'asseoir sur le trône intérieur et commander le royaume avec sagesse.",
+          "en": "This visualization embodies the Sovereign: sitting on the inner throne and commanding the kingdom with wisdom."
+        },
+        "mode": "timed",
+        "scenes": [
+          {
+            "id": "seat",
+            "label": "Assise",
+            "label_i18n": { "fr": "Assise", "en": "Seating" },
+            "instruction": "Visualise-toi assis.",
+            "instruction_i18n": {
+              "fr": "Visualise-toi assis.",
+              "en": "Visualize yourself sitting."
+            },
+            "duration_sec": 60
+          },
+          {
+            "id": "throne",
+            "label": "Trône intérieur",
+            "label_i18n": { "fr": "Trône intérieur", "en": "Inner throne" },
+            "instruction": "Visualise-toi assis sur ton trône intérieur.",
+            "instruction_i18n": {
+              "fr": "Visualise-toi assis sur ton trône intérieur.",
+              "en": "Visualize yourself sitting on your inner throne."
+            },
+            "duration_sec": 90
+          },
+          {
+            "id": "kingdom",
+            "label": "Royaume",
+            "label_i18n": { "fr": "Royaume", "en": "Kingdom" },
+            "instruction": "Commandant ton royaume.",
+            "instruction_i18n": {
+              "fr": "Commandant ton royaume.",
+              "en": "Commanding your kingdom."
+            },
+            "duration_sec": 90
+          },
+          {
+            "id": "wisdom",
+            "label": "Sagesse",
+            "label_i18n": { "fr": "Sagesse", "en": "Wisdom" },
+            "instruction": "Commandant ton royaume avec sagesse.",
+            "instruction_i18n": {
+              "fr": "Commandant ton royaume avec sagesse.",
+              "en": "Commanding your kingdom with wisdom."
+            },
+            "duration_sec": 60
+          }
+        ]
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-child-009",
+      "content_type": "micro_practice",
+      "title": "Jeu de l'Enfant",
+      "title_fr": "Jeu de l'Enfant",
+      "title_en": "Child's Play",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Cette micro-pratique rouvre le Jeu de l'Enfant : une action inutile et joyeuse, sans performance.",
+        "why_this_for_you_i18n": {
+          "fr": "Cette micro-pratique rouvre le Jeu de l'Enfant : une action inutile et joyeuse, sans performance.",
+          "en": "This micro-practice reopens Child's Play: a useless and joyful action, without performance."
+        },
+        "instructions": "Prends 5 minutes pour faire une action totalement inutile et joyeuse.",
+        "instructions_i18n": {
+          "fr": "Prends 5 minutes pour faire une action totalement inutile et joyeuse.",
+          "en": "Take 5 minutes to do a totally useless and joyful action."
+        },
+        "duration_sec": 300
+      },
+      "assignment_status": "active"
+    },
+    {
+      "external_key": "note-myss-contract-010",
+      "content_type": "affirmations",
+      "title": "Grâce du Contrat",
+      "title_fr": "Grâce du Contrat",
+      "title_en": "Grace of the Contract",
+      "widget_config": {
+        "distribution_mode": "individual",
+        "why_this_for_you": "Ces affirmations rappellent l'alignement sur le contrat sacré et le service du divin à travers l'humanité.",
+        "why_this_for_you_i18n": {
+          "fr": "Ces affirmations rappellent l'alignement sur le contrat sacré et le service du divin à travers l'humanité.",
+          "en": "These affirmations recall alignment with the sacred contract and serving the divine through humanity."
+        },
+        "affirmations": [
+          "Je suis aligné sur mon contrat sacré.",
+          "Chaque rencontre est une leçon prévue par mon âme.",
+          "Je sers le divin à travers mon humanité."
+        ],
+        "affirmations_i18n": [
+          {
+            "fr": "Je suis aligné sur mon contrat sacré.",
+            "en": "I am aligned with my sacred contract."
+          },
+          {
+            "fr": "Chaque rencontre est une leçon prévue par mon âme.",
+            "en": "Every encounter is a lesson planned by my soul."
+          },
+          {
+            "fr": "Je sers le divin à travers mon humanité.",
+            "en": "I serve the divine through my humanity."
+          }
+        ],
+        "duration_min": 1
+      },
+      "assignment_status": "active"
+    }
+  ],
+  "habit_items": [],
+  "journal_items": []
+}

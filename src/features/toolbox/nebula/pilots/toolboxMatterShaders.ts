@@ -78,8 +78,8 @@ export const MATTER_FRAGMENT = `
     float diffuse = max(dot(normal, lightDir), 0.0);
     vec3 viewDir = normalize(cameraPosition - vWorldPos);
     float fresnel = pow(1.0 - max(dot(normal, viewDir), 0.0), 2.0);
-    vec3 finalColor = u_color * (0.18 + diffuse * 0.85) + u_color * fresnel * u_fresnel;
-    float alpha = u_opacity * (0.22 + fresnel * 0.65 + diffuse * 0.2);
+    vec3 finalColor = u_color * (0.28 + diffuse * 0.95) + u_color * fresnel * u_fresnel * 1.1;
+    float alpha = u_opacity * (0.35 + fresnel * 0.55 + diffuse * 0.28);
     gl_FragColor = vec4(finalColor, alpha);
   }
 `;

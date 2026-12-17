@@ -24,6 +24,11 @@ export const TOOLBOX_VISUAL_LANGUAGES: ToolboxVisualSpec[] = [
     label_fr: "Spectre audio",
     dna: "MeditationNebula — listen seulement.",
   },
+  {
+    id: "none",
+    label_fr: "Widget seul",
+    dna: "Pas de pilote 3D — renderToolboxWidget (STOP, liens, etc.).",
+  },
 ];
 
 const SLUG_ENGINE: Record<string, string> = {
