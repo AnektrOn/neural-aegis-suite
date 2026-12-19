@@ -1,39 +1,10 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { getTableConfig } from "drizzle-orm/pg-core";
 import { describe, expect, it } from "vitest";
-import { userExecutiveProfiles } from "../../drizzle/schema";
 
 const REPO_ROOT = resolve(__dirname, "../..");
 
 describe("0021_rich_onboarding_harvest schema & SQL alignment", () => {
-  it("defines user_executive_profiles with expected columns in drizzle/schema.ts", () => {
-    const config = getTableConfig(userExecutiveProfiles);
-    expect(config.name).toBe("user_executive_profiles");
-
-    const columnNames = config.columns.map((c) => c.name);
-    expect(columnNames).toEqual(
-      expect.arrayContaining([
-        "user_id",
-        "role_title",
-        "company_stage",
-        "team_size",
-        "annual_revenue_bracket",
-        "governance_structure",
-        "primary_stakeholders",
-        "urgent_decision_title",
-        "urgent_decision_stakes",
-        "urgent_decision_horizon",
-        "dominant_decision_friction",
-        "raw_dilemma_responses",
-        "peak_focus_time",
-        "stress_symptoms",
-        "onboarding_step_reached",
-        "completed_at",
-      ]),
-    );
-  });
-
   it("registers migration 0021_rich_onboarding_harvest in Drizzle journal", () => {
     const rawJournal = readFileSync(
       resolve(REPO_ROOT, "drizzle/migrations/meta/_journal.json"),

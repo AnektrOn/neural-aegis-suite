@@ -31,6 +31,8 @@ Deno.serve(async (req) => {
     const { data: userData, error: userErr } = await admin.auth.getUser(jwt);
     const user = userData?.user;
     if (userErr || !user) return json({ error: "Unauthorized" }, 401);
+    // Voice sessions are metered: anonymous sessions never receive a conversation token.
+    if (user.is_anonymous || !user.email) return json({ error: "Unauthorized" }, 401);
 
     const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
     if (body?.action === "preview_onboarding_pack") {

@@ -101,11 +101,6 @@ export async function createAndUploadRelease(
 
   const sha = await sha256Hex(input.apkFile);
 
-  // Initial signed URL (will be refreshed on publish)
-  const { data: signed } = await supabase.storage
-    .from(BUCKET)
-    .createSignedUrl(path, 60 * 60 * 24 * 365);
-
   const { data: userRes } = await supabase.auth.getUser();
 
   const { data, error } = await supabase
@@ -115,7 +110,8 @@ export async function createAndUploadRelease(
       version_code: input.versionCode,
       version_name: input.versionName,
       apk_storage_path: path,
-      apk_public_url: signed?.signedUrl ?? "",
+      // The download link is issued only when the release is published.
+      apk_public_url: "",
       release_notes: input.releaseNotes ?? undefined,
       force_update: !!input.forceUpdate,
       min_version_code: input.minVersionCode ?? undefined,

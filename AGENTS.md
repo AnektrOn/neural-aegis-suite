@@ -63,3 +63,7 @@
 - SEO prerender: a build-only Vite plugin (scripts/seoPrerender.ts) writes static HTML and dist/sitemap.xml for /, /pricing (authored copy) plus every tool and blog article read from their registries; new registry entries are indexed automatically without a headless browser.
 - Prerender blog bodies inside StaticRouter at each article path so registry content containing router links renders during builds.
 - Database-to-function calls authenticate with `internal_call_headers()` (private random secret checked by service-only `check_internal_secret`); never commit internal secrets or trust anon-key callers for push, email, queue or export actions.
+- Role helper functions (`is_superadmin`, `is_company_admin`, `can_view_employee`) answer only for the caller's own ID or a service context, and deny disabled accounts; company-admin access derives from `company_memberships`, so revocation takes effect at once.
+- Checkout reuses a Stripe customer only when a confirmed payment already links it to the account, never by e-mail match; seat quantities require an administered company and a fixed ceiling.
+- Mobile release publication goes only through `publish-app-release`, which moves retired APK files so earlier download links stop working; the database rejects direct publication changes.
+- Admins cannot manage their own ambassador record or commissions (superadmin excepted); keep this in both the RPCs and the table policies.

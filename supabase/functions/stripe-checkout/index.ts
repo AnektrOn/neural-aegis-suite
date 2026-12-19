@@ -32,6 +32,8 @@ function catalogStripePriceId(
   return undefined;
 }
 
+const MAX_COMPANY_SEATS = 500;
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -110,14 +112,21 @@ Deno.serve(async (req) => {
       if (canManage !== true) return json({ error: 'Forbidden' }, 403);
     }
 
-    const seats =
-      typeof seatQuantity === 'number' && Number.isFinite(seatQuantity) && seatQuantity > 0
-        ? Math.floor(seatQuantity)
-        : 1;
-    const companyMeta: Record<string, string> =
-      typeof companyId === 'string' && companyId.length > 0
-        ? { companyId, seatQuantity: String(seats) }
-        : {};
+    // Seats are only sold to a company the caller administers, within a fixed ceiling.
+    const hasCompany = typeof companyId === 'string' && companyId.length > 0;
+    if (
+      seatQuantity != null &&
+      (!Number.isInteger(seatQuantity) || seatQuantity < 1 || seatQuantity > MAX_COMPANY_SEATS)
+    ) {
+      return json({ error: 'Invalid seatQuantity' }, 400);
+    }
+    if (!hasCompany && seatQuantity != null && seatQuantity !== 1) {
+      return json({ error: 'Seats require a company' }, 400);
+    }
+    const seats = hasCompany ? (seatQuantity ?? 1) : 1;
+    const companyMeta: Record<string, string> = hasCompany
+      ? { companyId: companyId as string, seatQuantity: String(seats) }
+      : {};
 
     // Seules les origines officielles sont acceptées : l'iframe de preview
     // renverrait l'utilisateur sur un domaine jetable après paiement.
@@ -138,17 +147,33 @@ Deno.serve(async (req) => {
     });
     const catalogPriceId = catalogStripePriceId(priceId, plan, stripeSecretKey);
 
-    // Réutilise le client Stripe existant si l'email est déjà connu.
+    // Réutilise uniquement le client Stripe déjà rattaché à ce compte par un paiement confirmé :
+    // une adresse e-mail saisie à l'inscription ne suffit pas à désigner le client d'un tiers.
     let customerId: string | undefined;
-    if (user?.email) {
-      const found = await stripe.customers.list({ email: user.email, limit: 1 });
-      customerId = found.data[0]?.id;
+    if (user) {
+      const { data: knownSub } = await supabase
+        .from('subscriptions')
+        .select('paddle_customer_id')
+        .eq('user_id', user.id)
+        .like('paddle_customer_id', 'cus_%')
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const knownCustomerId = knownSub?.paddle_customer_id as string | undefined;
+      if (knownCustomerId) {
+        try {
+          const existing = await stripe.customers.retrieve(knownCustomerId);
+          if (!existing.deleted) customerId = existing.id;
+        } catch {
+          // Client d'un autre environnement ou supprimé : Stripe en créera un nouveau.
+        }
+      }
     }
 
     const session = await stripe.checkout.sessions.create({
       mode: plan.interval ? 'subscription' : 'payment',
       customer: customerId,
-      customer_email: customerId ? undefined : (user?.email ?? undefined),
+      customer_email: customerId ? undefined : (user?.email || undefined),
       client_reference_id: user?.id,
       ...(!user ? { payment_method_types: ['card'] as Stripe.Checkout.SessionCreateParams.PaymentMethodType[] } : {}),
       ...(plan.interval ? {} : { customer_creation: 'always' as const }),

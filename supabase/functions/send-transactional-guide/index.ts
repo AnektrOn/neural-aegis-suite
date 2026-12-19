@@ -54,7 +54,11 @@ Deno.serve(async (req) => {
     })
   }
 
-  const firstName = typeof body.firstName === 'string' ? body.firstName.slice(0, 80) : undefined
+  // Names only: letters, spaces, hyphens and apostrophes, so the email carries no caller-written message or link.
+  const cleanedFirstName = typeof body.firstName === 'string'
+    ? body.firstName.replace(/[^\p{L}\p{M} '’-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40)
+    : ''
+  const firstName = cleanedFirstName || undefined
   const locale = body.locale === 'en' ? 'en' : 'fr'
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL')
@@ -71,7 +75,7 @@ Deno.serve(async (req) => {
 
   const claim = await claimGuideDelivery(admin, eventKey, email)
   if (claim.state === 'sent') {
-    return new Response(JSON.stringify({ success: true, alreadySent: true }), {
+    return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })

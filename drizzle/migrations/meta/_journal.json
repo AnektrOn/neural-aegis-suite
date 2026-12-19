@@ -155,6 +155,20 @@
       "when": 1795481746396,
       "tag": "0021_rich_onboarding_harvest",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1797640193334,
+      "tag": "0022_harden_roles_affiliates_voice_budget",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797640233801,
+      "tag": "0023_app_release_publish_guard",
+      "breakpoints": true
     }
   ]
 }

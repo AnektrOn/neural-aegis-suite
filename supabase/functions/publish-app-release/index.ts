@@ -43,12 +43,52 @@ Deno.serve(async (req) => {
       return json({ ok: false, error: "invalid_release_id" }, 400);
     }
 
+    // Releases live before this publish: their download links must stop working afterwards.
+    const { data: target } = await admin
+      .from("app_releases")
+      .select("platform")
+      .eq("id", releaseId)
+      .maybeSingle();
+    const { data: previouslyLive } = target
+      ? await admin
+          .from("app_releases")
+          .select("id")
+          .eq("platform", target.platform)
+          .eq("is_published", true)
+          .neq("id", releaseId)
+      : { data: [] };
+    const previouslyLiveIds = new Set((previouslyLive ?? []).map((r) => r.id as string));
+
     // 1. Publish in DB (via user client so RLS/owner is preserved)
     const { data: published, error: pubErr } = await userClient.rpc(
       "publish_app_release",
       { p_release_id: releaseId },
     );
     if (pubErr) return json({ ok: false, error: pubErr.message }, 400);
+
+    // 1b. Retire every other release: moving the file invalidates download links issued earlier.
+    const { data: retired } = await admin
+      .from("app_releases")
+      .select("id, apk_storage_path")
+      .eq("platform", published.platform)
+      .eq("is_published", false)
+      .neq("id", releaseId);
+    for (const old of retired ?? []) {
+      const oldPath = old.apk_storage_path as string;
+      if (!oldPath) continue;
+      // Already moved since it was last live: no link issued for its current location.
+      if (oldPath.startsWith("retired/") && !previouslyLiveIds.has(old.id as string)) continue;
+      const newPath = `retired/${crypto.randomUUID()}-${oldPath.split("/").pop()}`;
+      const { error: moveErr } = await admin.storage.from("app-releases").move(oldPath, newPath);
+      if (moveErr) {
+        console.error("publish-app-release: could not retire", old.id, moveErr.message);
+        continue;
+      }
+      await admin
+        .from("app_releases")
+        .update({ apk_storage_path: newPath, apk_public_url: "" })
+        .eq("id", old.id);
+    }
 
     // 2. Generate long-lived signed URL for APK (1 year)
     const oneYear = 60 * 60 * 24 * 365;

@@ -240,7 +240,7 @@ export default function ToolboxTypeDesignLabPage() {
               </button>
             </div>
           ) : (
-            <motionlessPreviewPanel
+            <MotionlessPreviewPanel
               loc={loc}
               t={t}
               title={title}
@@ -326,7 +326,7 @@ export default function ToolboxTypeDesignLabPage() {
   );
 }
 
-function motionlessPreviewPanel({
+function MotionlessPreviewPanel({
   loc,
   t,
   title,
