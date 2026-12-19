@@ -4672,6 +4672,10 @@ export type Database = {
         Returns: boolean
       }
       internal_call_headers: { Args: Record<PropertyKey, never>; Returns: Json }
+      invite_guest_account_async: {
+        Args: { p_locale?: string; p_resend?: boolean; p_user_id: string }
+        Returns: undefined
+      }
       is_company_admin: { Args: { _uid?: string }; Returns: boolean }
       is_company_admin_of: {
         Args: { _company_id: string; _uid: string }
